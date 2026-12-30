@@ -1,0 +1,47 @@
+{
+  "description": "為不同用途選擇供應商與模型。",
+  "scope": "選擇模型後會自動儲存。檢查會使用固定範例實際呼叫服務，結果僅代表本次請求。",
+  "providersLink": "管理供應商",
+  "model": "選擇模型",
+  "modelNamed": "{{name}}的模型",
+  "enableNamed": "啟用{{name}}",
+  "enabledOnly": "已啟用且能力相符",
+  "unassigned": "未設定",
+  "unavailable": "原模型不可用",
+  "unavailableHint": "模型已停用、刪除或能力不符，請重新選擇或關閉。",
+  "noModels": "尚無可用模型，請先在模型供應商中新增模型並設定能力。",
+  "loadFailed": "讀取失敗，請重試。",
+  "conflict": "配置已變更，草稿已保留，請重新載入。",
+  "invalidModel": "請選擇已啟用且能力相符的模型。",
+  "saveFailed": "儲存失敗，編輯內容已保留。",
+  "title": "AI 服務",
+  "purposes": {
+    "basic": {
+      "title": "基礎模型",
+      "description": "通用文字與對話的預設模型。"
+    },
+    "title_summary": {
+      "title": "標題與摘要",
+      "description": "內容標題與摘要使用的模型。"
+    },
+    "image_generation": {
+      "title": "圖片生成",
+      "description": "圖片生成用途使用的模型。"
+    },
+    "document_translation": {
+      "title": "文稿翻譯",
+      "description": "產生文稿的目標語言版本。"
+    }
+  },
+  "configured": "已綁定，未檢查",
+  "paused": "已停用",
+  "pending": "待儲存",
+  "passed": "本次檢查通過",
+  "failed": "本次檢查失敗",
+  "checkNamed": "檢查{{name}}",
+  "runCheck": "檢查服務",
+  "imageCost": "將產生一張測試圖，可能產生費用。僅驗證格式與尺寸，測試圖不會儲存。",
+  "textCost": "將向已儲存的模型傳送固定測試文字，可能產生費用。不會傳送站內文件或修改內容。",
+  "elapsed": "{{ms}} 毫秒",
+  "missingCapability": "請在供應商中啟用支援「{{capability}}」的模型。"
+}

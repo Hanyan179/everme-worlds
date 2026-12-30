@@ -1,0 +1,27 @@
+{
+  "expand": "Expand sidebar",
+  "collapse": "Collapse sidebar",
+  "profileMenu": "Settings and preferences",
+  "personalization": "Personalization",
+  "siteSettings": "Site settings",
+  "accounts": "Accounts",
+  "viewSite": "View website",
+  "preferencesDescription": "Choose your admin appearance and language.",
+  "appearance": "Appearance",
+  "appearanceDescription": "Applies immediately without changing your public website.",
+  "languageDescription": "Changes the admin interface language only, not published content.",
+  "light": "Light",
+  "dark": "Dark",
+  "system": "System",
+  "savedAutomatically": "Changes are saved automatically in this browser",
+  "accent": "Accent color",
+  "accentDescription": "Choose an accent shared by light and dark modes, saved in this browser.",
+  "accents": {
+    "graphite": "Graphite",
+    "blue": "Blue",
+    "violet": "Violet",
+    "teal": "Teal",
+    "amber": "Amber",
+    "rose": "Rose"
+  }
+}

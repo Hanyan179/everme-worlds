@@ -1,0 +1,133 @@
+/* Everme 专属换页动效 —— 清风流光丝带 + 轻景深对焦淡换（零收圆黑洞） */
+
+.pt-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.main-content-container > main {
+  transition: opacity var(--dur-300) var(--easing-out);
+}
+
+/* Camera handles spatial movement. DOM fades without trapping fixed scenery in a filter layer. */
+html[data-pt="leave"] .main-content-container > main {
+  opacity: 0;
+  transition-duration: var(--dur-200);
+}
+
+/* 新页挂入前就位下方微隐 */
+html[data-pt="enter"] .main-content-container > main {
+  opacity: 0;
+  transition: none;
+}
+
+/* 新页随清风对焦浮现 */
+html[data-pt="arrive"] .main-content-container > main {
+  opacity: 1;
+}
+
+@keyframes refold-in {
+  from {
+    opacity: 0;
+  }
+}
+
+html[data-refold] .main-content-container > main:not(:has(.horbit, .su)) {
+  animation: refold-in var(--dur-500) var(--easing-out);
+}
+
+html[data-refold] .su-tags {
+  animation: refold-in var(--dur-500) var(--easing-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-content-container > main,
+  html[data-refold] :is(.main-content-container > main, .su-tags) {
+    transition: none;
+    animation: none;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* Let the camera find the next object before introducing its title. Keep the scene live during travel. */
+@media(prefers-reduced-motion:no-preference){
+  .main-content-container > main :is(.earth-landscape,.earth-orbit-stage,.universe-home) {
+    transition:opacity var(--dur-500) var(--easing-out)
+  }
+  html:is([data-passage="prepare"],[data-passage="travel"]) .main-content-container > main :is(.earth-landscape,.earth-orbit-stage,.universe-home:not([data-stage="port"]), .ev-about[data-home-journey]) {
+    opacity:0;
+    transition-duration:var(--dur-200);
+  }
+}
+
+/* The page changes underneath an opaque crest, between the night sky and white reading paper. */
+.pt-water {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-water {
+    --water-x: 50vw;
+    --water-y: 50vh;
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: var(--z-intro);
+    contain: strict;
+    overflow: hidden;
+    opacity: 0;
+    background:
+      radial-gradient(ellipse 76vmax 54vmax at var(--water-x) var(--water-y), #e9e7d5 0%, #b4d3d1 32%, transparent 100%),
+      linear-gradient(152deg, #5a8298, #799ba9 35%, #77a39d 62%, #57758b);
+    transition: opacity var(--dur-500) var(--easing-out);
+  }
+  html:is([data-paper-trip="in"], [data-paper-trip="out"]):is([data-pt="leave"], [data-pt="enter"]) .pt-water {
+    opacity: 1;
+    transition-duration: var(--dur-250);
+    transition-timing-function: var(--easing-standard);
+  }
+  html:is([data-paper-trip="in"], [data-paper-trip="out"]) .pt-water::before,
+  html:is([data-paper-trip="in"], [data-paper-trip="out"]) .pt-water::after {
+    content: "";
+    position: absolute;
+    left: var(--water-x);
+    top: var(--water-y);
+    width: 76vmax;
+    aspect-ratio: 1.7;
+    border-radius: var(--r-round);
+    border: var(--space-px) solid rgb(249 255 250 / 75%);
+    box-shadow:
+      inset 0 0 2vmin rgb(248 255 244 / 55%),
+      inset 0 0 6vmin rgb(59 117 145 / 18%),
+      0 0 1vmin rgb(255 255 233 / 45%);
+    animation: paper-crest var(--dur-700) var(--easing-out) both;
+  }
+  html:is([data-paper-trip="in"], [data-paper-trip="out"]) .pt-water::after {
+    animation-delay: 84ms;
+  }
+  html[data-paper-trip="out"] .pt-water::before,
+  html[data-paper-trip="out"] .pt-water::after {
+    animation-direction: reverse;
+  }
+  @keyframes paper-crest {
+    0% { transform: translate(-50%, -50%) rotate(-14deg) scale(0.04); opacity: 0; }
+    35% { opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) rotate(-10deg) scale(1.75); opacity: 0; }
+  }
+  html[data-paper-trip="note"] .main-content-container > main {
+    opacity: 1;
+  }
+  .mo-journal > :is(.mo-head, .mo-entries),
+  .mo-reflection {
+    transition: opacity var(--dur-300) var(--easing-out);
+  }
+  html[data-paper-trip="note"]:is([data-pt="leave"], [data-pt="enter"]) :is(.mo-head,.mo-entries,.mo-reflection) {
+    opacity: 0;
+    transition-duration: var(--dur-150);
+  }
+}

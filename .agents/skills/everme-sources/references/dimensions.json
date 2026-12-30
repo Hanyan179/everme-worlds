@@ -1,0 +1,80 @@
+[
+  {
+    "description": "称呼、年龄、城市、教育背景和当前角色",
+    "group": "个人资料",
+    "id": "identity",
+    "label": "基本资料与定位"
+  },
+  {
+    "description": "自己的描述、做决定和与人合作的方式",
+    "group": "个人资料",
+    "id": "traits",
+    "label": "性格与处事"
+  },
+  {
+    "description": "上学、工作、搬迁、创作和生活的时间线",
+    "group": "个人资料",
+    "id": "timeline",
+    "label": "逐年经历"
+  },
+  {
+    "description": "做过的工作、承担的职责和能力依据",
+    "group": "工作与创造",
+    "id": "roles",
+    "label": "角色与能力"
+  },
+  {
+    "description": "个人项目、团队协作、作品、交付物与探索",
+    "group": "工作与创造",
+    "id": "projects",
+    "label": "项目与作品"
+  },
+  {
+    "description": "实际使用、项目采用、辅助开发与调研",
+    "group": "工作与创造",
+    "id": "tech",
+    "label": "技术栈与工具"
+  },
+  {
+    "description": "喜欢什么、在意什么、最近的变化",
+    "group": "日常生活",
+    "id": "interests",
+    "label": "兴趣与喜好"
+  },
+  {
+    "description": "去过、生活过、想去以及尚待确认的地方",
+    "group": "日常生活",
+    "id": "places",
+    "label": "旅行与足迹"
+  },
+  {
+    "description": "共同经历、陪伴和留给重要的人的东西",
+    "group": "日常生活",
+    "id": "people",
+    "label": "家人与朋友"
+  },
+  {
+    "description": "小事、习惯、节日和纪念",
+    "group": "日常生活",
+    "id": "life",
+    "label": "生活与纪念"
+  },
+  {
+    "description": "观点、写作方向和自己修正过的判断",
+    "group": "思考与成长",
+    "id": "ideas",
+    "label": "思考与表达"
+  },
+  {
+    "description": "正在学什么、进度和练习方法",
+    "group": "思考与成长",
+    "id": "study",
+    "label": "学习与成长"
+  },
+  {
+    "description": "未来想完成的事、优先级和阶段状态",
+    "group": "思考与成长",
+    "id": "goals",
+    "label": "目标与愿望"
+  }
+]

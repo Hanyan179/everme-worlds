@@ -1,0 +1,276 @@
+/* Public reading surfaces are independent of the celestial scene and admin theme. */
+html:root[data-surface="reading"],
+.App[data-surface="reading"],
+.scene-paper {
+  --ground: #f7f8fa;
+  --ground-rgb: 247, 248, 250;
+  --paper: #242933;
+  --paper-rgb: 36, 41, 51;
+  --ink: #242933;
+  --ink-body: #353c47;
+  --ink-muted: #596373;
+  --ink-subtle: #687283;
+  --line: #e1e5eb;
+  --line-strong: #9ba6b3;
+  --wash: #eef1f5;
+  --wash-strong: #e6eaf0;
+  --veil-1: #f7f8fa;
+  --veil-2: #f7f8fa;
+  --veil-3: #ffffff;
+  --signal: #3b657d;
+  --signal-wash: #e7eff4;
+  --amber: #3b657d;
+  --amber-rgb: 59, 101, 125;
+  --world-reading-veil: transparent;
+  --world-curtain-bg: #f7f8fa;
+  --world-hero-scrim: none;
+  --world-flow-scrim: none;
+  --world-nav-scrim: linear-gradient(#f7f8fa 65%, transparent);
+  --world-nav-slim-scrim: linear-gradient(#f7f8fa 80%, transparent);
+  background: var(--ground);
+  color: var(--ink);
+  color-scheme: light;
+}
+.App[data-surface="reading"] :is(.css-starfield, .everme-world-stage) {
+  visibility: hidden;
+}
+:is(.App[data-surface="reading"], .scene-paper) .ar-col::before,
+:is(.App[data-surface="reading"], .scene-paper) .ar-side::before {
+  display: none;
+}
+:is(.App[data-surface="reading"], .scene-paper) .ar-side {
+  padding: var(--space-4);
+  border-right: 1px solid var(--line);
+}
+:is(.App[data-surface="reading"], .scene-paper) .ar-side-a span {
+  opacity: 1;
+  transform: none;
+}
+:is(.App[data-surface="reading"], .scene-paper) .post-title {
+  color: var(--ink);
+}
+:is(.App[data-surface="reading"], .scene-paper) .blog-post-dim-overlay {
+  display: none;
+}
+:is(.App[data-surface="reading"], .scene-paper) .ar-head {
+  margin-bottom: var(--space-8);
+}
+:is(.App[data-surface="reading"], .scene-paper) .ar-col {
+  --ar-col: 720px;
+}
+.App[data-surface="reading"] .doc-photos-grid figure {
+  background: var(--veil-3);
+  border: 1px solid var(--line);
+  padding: var(--space-4);
+  border-radius: var(--r-6);
+}
+.App[data-surface="reading"] .doc-photos-grid img {
+  object-fit: contain;
+  background: transparent;
+}
+
+/* Study surface (/blog and /blog/*): keeps the live blue-hour coastal study backdrop visible while framing the Desk Folio cleanly. */
+.App[data-surface="study"] {
+  --world-reading-veil: radial-gradient(ellipse 86% 78% at 50% 45%, transparent, var(--black-35));
+  --world-hero-scrim: linear-gradient(
+    90deg,
+    var(--black-65),
+    var(--black-50) 34%,
+    var(--black-25) 52%,
+    transparent 68%
+  );
+  --world-nav-scrim: linear-gradient(var(--ground) 0%, var(--study-stage-solid) 64%, transparent 100%);
+  --world-nav-slim-scrim: linear-gradient(var(--ground) 0%, var(--study-stage-solid) 76%, transparent 100%);
+}
+.App[data-surface="study"]:has(.ar-page[data-reading-tone="warm"]) {
+  --world-nav-scrim: linear-gradient(var(--study-warm-nav) 0%, var(--study-warm-solid) 64%, transparent 100%);
+  --world-nav-slim-scrim: linear-gradient(var(--study-warm-nav) 0%, var(--study-warm-solid) 76%, transparent 100%);
+}
+html[data-surface="study"] body::before,
+html[data-surface="study"] body::after {
+  display: none;
+}
+.App[data-surface="study"] .ar-col :is(h1, h2, h3, p) {
+  text-shadow: none;
+}
+
+/* Desk Folio reading tone: Warm Tungsten Night Study (暖灯夜读) — cohesive with the lit 3D table lamp */
+.ar-page[data-reading-tone="warm"] .ar-stage {
+  --ground: #140e0a;
+  --ground-rgb: 20, 14, 10;
+  --paper: #f5ead8;
+  --paper-rgb: 245, 234, 216;
+  --ink: #f6ecd9;
+  --ink-body: rgba(245, 232, 212, 0.92);
+  --ink-muted: rgba(232, 210, 182, 0.78);
+  --ink-subtle: rgba(214, 188, 156, 0.62);
+  --line: rgba(240, 198, 138, 0.18);
+  --line-strong: rgba(240, 198, 138, 0.42);
+  --wash: rgba(244, 194, 124, 0.07);
+  --wash-strong: rgba(244, 194, 124, 0.14);
+  --veil-1: rgba(24, 16, 11, 0.72);
+  --veil-2: rgba(24, 16, 11, 0.88);
+  --veil-3: #1c130d;
+  --signal: #f0be74;
+  --signal-wash: rgba(240, 190, 116, 0.14);
+  --amber: #f0be74;
+  --amber-rgb: 240, 190, 116;
+  --corner-frame:
+    linear-gradient(var(--line-strong), var(--line-strong)) left top / 10px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left top / 1px 10px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right top / 10px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right top / 1px 10px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 10px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 1px 10px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right bottom / 10px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right bottom / 1px 10px no-repeat;
+  --folio-bg: transparent;
+  --folio-border: transparent;
+  --folio-spine: rgba(240, 190, 116, 0.34);
+  --folio-shadow: none;
+  --folio-rail: rgba(240, 198, 138, 0.22);
+  --folio-bead-idle: rgba(240, 198, 138, 0.34);
+  --folio-code-bg: rgba(15, 10, 7, 0.82);
+  --folio-code-header: rgba(244, 194, 124, 0.07);
+  --folio-code-border: rgba(240, 198, 138, 0.2);
+  --folio-code-ink: #f4ead9;
+  --folio-code-muted: rgba(235, 216, 192, 0.74);
+  --folio-code-subtle: rgba(216, 192, 164, 0.5);
+  --folio-code-wash: rgba(244, 194, 124, 0.06);
+  --folio-code-wash-strong: rgba(244, 194, 124, 0.14);
+  --folio-code-scroll: rgba(240, 198, 138, 0.22);
+  color-scheme: dark;
+}
+
+/* Desk Folio reading tone: borderless Sea-Mist Twilight (夜读墨韵 — default) */
+.ar-page[data-reading-tone="ink"] .ar-stage {
+  --ink: #f1eee8;
+  --ink-body: rgba(241, 238, 232, 0.92);
+  --ink-muted: rgba(220, 229, 242, 0.76);
+  --ink-subtle: rgba(196, 212, 232, 0.6);
+  --folio-bg: transparent;
+  --folio-border: transparent;
+  --folio-spine: rgba(233, 193, 122, 0.26);
+  --folio-shadow: none;
+  --folio-code-bg: rgba(6, 11, 20, 0.74);
+  --folio-code-header: rgba(176, 212, 238, 0.05);
+  --folio-code-border: var(--line);
+  --folio-code-ink: var(--ink);
+  --folio-code-muted: var(--ink-muted);
+  --folio-code-subtle: var(--ink-subtle);
+  --folio-code-wash: rgba(235, 230, 220, 0.05);
+  --folio-code-wash-strong: rgba(235, 230, 220, 0.12);
+  --folio-code-scroll: rgba(235, 230, 220, 0.16);
+  color-scheme: dark;
+}
+
+/* Keep technical code/terminal blocks crisp dark obsidian plates inside both warm paper and midnight ink */
+.ar-page .ar-col :is(.code-block-wrapper, .terminal-block, .mdx-codetabs) {
+  --paper-rgb: 235, 230, 220;
+  --ink: var(--folio-code-ink);
+  --ink-body: var(--folio-code-ink);
+  --ink-muted: var(--folio-code-muted);
+  --ink-subtle: var(--folio-code-subtle);
+  --line: var(--folio-code-border);
+  --wash: var(--folio-code-wash);
+  --wash-strong: var(--folio-code-wash-strong);
+  --veil-2: var(--folio-code-bg);
+}
+
+/* Film grain, edge vignettes and text glows belong to scenery, not the reading surface. */
+html[data-surface="reading"] body::before,
+html[data-surface="reading"] body::after,
+html[data-surface="archive"] body::before,
+html[data-surface="archive"] body::after {
+  display: none;
+}
+.App[data-surface="reading"] :is(h1, h2, h3, p, .nt-shadow, .mo-tx) {
+  text-shadow: none;
+}
+/* Keep reading links and the sky control on separate rows when space is scarce. */
+.App[data-surface="archive"] .profile-library {
+  margin-inline: 7vw auto;
+  max-width: 760px;
+  padding-top: max(var(--space-24), 18vh);
+}
+.App[data-surface="archive"] .profile-page-head {
+  min-height: 42vh;
+  border: 0;
+  max-width: 440px;
+}
+.App[data-surface="archive"] :is(.profile-page-head h1, .profile-page-head p) {
+  text-shadow: none;
+}
+.App[data-surface="archive"] .ev-showcase-empty {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+@media (max-width: 767px) {
+  .App[data-surface="archive"] .profile-library {
+    margin-inline: 0;
+    padding-inline: var(--space-6);
+  }
+  .App[data-surface="archive"] .profile-page-head {
+    min-height: 31svh;
+  }
+}
+@media(max-width: 992px), (max-height: 640px){
+  .App[data-surface="archive"] .profile-library {
+    padding-block:max(var(--page-top),var(--space-16)) max(var(--space-4),env(safe-area-inset-bottom));
+    gap:var(--space-4);
+    min-height:100svh;
+    box-sizing:border-box;
+  }
+  .App[data-surface="archive"] .profile-library:not(:has(.profile-public-list)) .profile-page-head {
+    min-height:0;
+    margin-bottom:auto;
+    padding-bottom:0;
+  }
+  .App[data-surface="archive"] .profile-library::before {
+    background:linear-gradient(0deg,rgb(5 12 27 / 94%),transparent 42%,transparent 59%,rgb(5 11 23 / 68%));
+  }
+  .App[data-surface="archive"] .profile-library .walk-control {
+    position:static;
+    align-self:flex-end;
+    flex-shrink:0;
+    transform:none;
+  }
+  .App[data-surface="archive"] .profile-library:not(:has(.profile-public-list)) .walk-control{
+    order:1;
+  }
+  .App[data-surface="archive"] .profile-library .ev-showcase-empty-copy p,
+  .App[data-surface="archive"] .profile-library .profile-page-head > p{
+    color:var(--world-ink-body);
+    text-shadow:0 1px 7px var(--black-65);
+  }
+}
+@media(max-height:550px) and (min-aspect-ratio: 6/5) {
+  .App[data-surface="archive"] .profile-library:not(:has(.profile-public-list)){
+    margin-inline:0;
+    max-width:none;
+    gap:var(--space-2);
+    display:grid;
+    grid-template-columns:minmax(0,61%) auto;
+    align-content:center;
+    padding-inline:var(--space-6);
+  }
+  .App[data-surface="archive"] .profile-library .profile-page-head {
+    padding-block:0;
+    gap:var(--space-2);
+    grid-column:1;
+  }
+  .App[data-surface="archive"] .profile-library .ev-showcase-empty {
+    grid-column:1;
+    gap:var(--space-2);
+  }
+  .App[data-surface="archive"] .profile-library .ev-showcase-empty-copy p {
+    max-width:23rem;
+    line-height: var(--lh-150);
+  }
+  .App[data-surface="archive"] .profile-library:not(:has(.profile-public-list)) .walk-control {
+    grid-column:2;
+    grid-row:1 / span 2;
+    justify-self:end;
+  }
+}

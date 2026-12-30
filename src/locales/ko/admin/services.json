@@ -1,0 +1,47 @@
+{
+  "description": "용도별 모델을 선택합니다.",
+  "scope": "선택은 자동 저장됩니다. 고정 예시를 전송하여 이번 요청의 결과만 확인합니다.",
+  "providersLink": "공급자 관리",
+  "model": "모델 선택",
+  "modelNamed": "{{name}} 모델",
+  "enableNamed": "{{name}} 사용",
+  "enabledOnly": "활성화된 호환 모델만 표시",
+  "unassigned": "설정 안 됨",
+  "unavailable": "기존 모델 사용 불가",
+  "unavailableHint": "모델이 비활성화 또는 삭제되었거나 기능이 맞지 않습니다. 다시 선택하거나 끄세요.",
+  "noModels": "모델 공급자에서 모델을 추가하고 기능을 설정하세요.",
+  "loadFailed": "불러오지 못했습니다. 다시 시도하세요.",
+  "conflict": "설정이 변경되었습니다. 초안을 보존했습니다. 다시 불러오세요.",
+  "invalidModel": "활성화된 호환 모델을 선택하세요.",
+  "saveFailed": "저장하지 못했습니다. 편집 내용을 보존했습니다.",
+  "title": "AI 서비스",
+  "purposes": {
+    "basic": {
+      "title": "기본 모델",
+      "description": "일반 텍스트와 대화의 기본 모델."
+    },
+    "title_summary": {
+      "title": "제목과 요약",
+      "description": "콘텐츠 제목과 요약에 사용할 모델."
+    },
+    "image_generation": {
+      "title": "이미지 생성",
+      "description": "이미지 생성에 사용할 모델."
+    },
+    "document_translation": {
+      "title": "원고 번역",
+      "description": "선택한 언어로 원고를 번역합니다."
+    }
+  },
+  "configured": "연결됨 · 미확인",
+  "paused": "사용 안 함",
+  "pending": "저장 대기",
+  "passed": "확인 성공",
+  "failed": "확인 실패",
+  "checkNamed": "{{name}} 확인",
+  "runCheck": "서비스 확인",
+  "imageCost": "테스트 이미지 한 장을 생성하며 요금이 발생할 수 있습니다. 형식과 크기만 확인하고 저장하지 않습니다.",
+  "textCost": "저장된 모델에 고정 예시를 전송하며 요금이 발생할 수 있습니다. 사이트 문서를 보내거나 수정하지 않습니다.",
+  "elapsed": "{{ms}}밀리초",
+  "missingCapability": "공급자에서 {{capability}} 지원 모델을 활성화하세요."
+}

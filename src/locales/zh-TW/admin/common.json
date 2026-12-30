@@ -1,0 +1,41 @@
+{
+  "loading": "載入中",
+  "save": "儲存",
+  "saving": "儲存中",
+  "revert": "還原",
+  "delete": "刪除",
+  "status": {
+    "published": "已發佈",
+    "draft": "草稿",
+    "scheduled": "排程",
+    "trashed": "回收"
+  },
+  "localeShort": {
+    "zh-TW": "繁",
+    "en": "EN",
+    "zh-CN": "简",
+    "ja": "日",
+    "ko": "韓"
+  },
+  "localesHave": "語系：{{list}}",
+  "localesNone": "語系：還沒有任何語系",
+  "listSep": "、",
+  "openCalendar": "{{label}}：開月曆",
+  "saveFailed": "存不進去（{{status}}）",
+  "offline": "連不上伺服器，還沒存",
+  "unsaved": {
+    "title": "還沒存",
+    "desc": "這一頁改過的東西還沒存，離開的話會不見。",
+    "stay": "留下來",
+    "leave": "不存，離開"
+  },
+  "autoSaved": "已自動儲存",
+  "autoFailed": "未儲存",
+  "retryAuto": "重試",
+  "draftSaved": "已存為草稿",
+  "sessionSaved": "已暫存於本次工作階段",
+  "incomplete": "請填寫必填欄位",
+  "done": "完成",
+  "undoAuto": "復原",
+  "applyDraft": "已暫存於本分頁，儲存後生效"
+}

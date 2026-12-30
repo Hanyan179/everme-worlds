@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>场景创作包 · Everme</title>
+    <style>
+      /*WORKSHOP_CSS*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#scenes">
+        <svg
+          viewBox="0 0 36 36"
+          width="34"
+          height="34"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <circle cx="18" cy="18" r="10" />
+          <ellipse cx="18" cy="18" rx="18" ry="4" transform="rotate(-28 18 18)" />
+          <circle cx="25" cy="5" r="2" stroke="none" fill="currentColor" />
+        </svg>
+        Everme
+      </a>
+      <nav aria-label="创作包">
+        <a href="#scenes">场景</a><a href="#prompts">提示词</a><a href="#guide">接入指南</a>
+      </nav>
+    </header>
+    <main>
+      <section id="scenes" aria-labelledby="intro">
+        <div class="heading">
+          <h1 id="intro">你的个人世界</h1>
+          <span>离线创作包</span>
+        </div>
+        <div class="workspace">
+          <div class="gallery">
+            <a class="landscape" id="play" href="scene-kit/preview.html">
+              <img id="poster" alt="" />
+              <div class="caption">
+                <div><small id="order"></small><strong id="scene"></strong></div>
+                <span class="pill"
+                  >进入试映
+                  <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M4 16 16 4M5 4H16V15" fill="none" stroke="currentColor" stroke-width="1.75" /></svg
+                ></span>
+              </div>
+            </a>
+            <div id="looks" aria-label="选择画风" role="group"></div>
+          </div>
+          <div class="editor sheet">
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="topic"></h2>
+              <p id="story"></p>
+            </div>
+            <fieldset id="methods"><legend>资料编排</legend></fieldset>
+            <div class="actions">
+              <button class="primary" type="button" id="download">下载模板</button>
+              <button class="secondary" type="button" id="brief">复制建景提示词</button>
+            </div>
+            <p class="note">导入时再选择本人的资料。这里没有连接站点。</p>
+          </div>
+        </div>
+      </section>
+      <section id="prompts" aria-labelledby="assist">
+        <div class="heading">
+          <h2 id="assist">交给 Codex</h2>
+          <a href="owner-client/PROMPTS.md">全部提示词 ↗</a>
+        </div>
+        <div class="desk sheet">
+          <div id="choices" role="group" aria-label="选择任务"></div>
+          <div class="text">
+            <div class="line">
+              <code id="name"></code><button class="secondary" type="button" id="copy">复制提示词</button>
+            </div>
+            <p id="prompt"></p>
+          </div>
+        </div>
+      </section>
+      <section id="guide" aria-labelledby="next">
+        <div class="heading"><h2 id="next">在自己的站点使用</h2></div>
+        <div class="steps">
+          <article>
+            <h3>01　试走场景</h3>
+            <p>在项目里向编程助手描述自己的画面。试映时可切换空景、单项与多项，点开物件核对编号，按 Esc 返回。</p>
+            <a href="scene-kit/README.md">创作与源码指南 ↗</a>
+          </article>
+          <article>
+            <h3>02　选自己的资料</h3>
+            <p>在个人站后台打开「自建场景 → 导入模板」，选本地文件，重新指定自己的分类、标签或原件。核对选材再保存。</p>
+            <a href="owner-client/examples/collection.scene.json" download>下载分类模板 ↓</a>
+          </article>
+          <article>
+            <h3>03　持续收录</h3>
+            <p>在自己的站点连接站长客户端。先预演一批，再按授权保存。通过「外部接入 → 上传记录」核对版本和关联场景。</p>
+            <a href="owner-client/README.md">接入与上传指南 ↗</a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>Everme · A universe of your own. <a href="LICENSE">AGPL-3.0-only</a></footer>
+    <div role="status" id="notice"></div>
+    <dialog aria-labelledby="manual">
+      <h2 id="manual">请手动复制提示词</h2>
+      <textarea aria-label="提示词全文" readonly></textarea><button class="secondary" type="button">关闭</button>
+    </dialog>
+    <script type="application/json" id="data">
+      /*WORKSHOP_DATA*/
+    </script>
+    <script>
+      /*WORKSHOP_JS*/
+    </script>
+  </body>
+</html>

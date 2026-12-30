@@ -1,0 +1,1680 @@
+/* Everme 關於頁 —— 歸家漫步 · 山海紀事與亮燈木屋（無底色卡片，純宋體與 1px 細線） */
+
+.ev-about {
+  position: relative;
+  isolation: isolate;
+  max-width: 660px;
+  margin-inline: max(var(--space-6), calc(50% - 560px)) auto;
+  padding: var(--page-top) var(--space-6) calc(var(--page-bottom) + var(--space-16));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  font-family: var(--serif);
+  color: var(--ink);
+  text-shadow:
+    0 1px 10px var(--black-65),
+    0 0 22px var(--black-50);
+  transition: opacity var(--dur-250) ease;
+}
+
+.ev-about::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--world-hero-scrim);
+}
+
+.ev-about.is-leaving {
+  opacity: 0;
+}
+
+:where(.ev-about) :where(a, button) {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.ev-about a:focus-visible,
+.ev-about button:focus-visible {
+  outline: 1px solid var(--ink-muted);
+  outline-offset: 3px;
+}
+
+/* ── 01 序章：山海與木屋門前 ────────────────────────────────────────────── */
+.ev-about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-8);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--line);
+}
+
+.ev-about-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
+}
+
+.ev-about-kicker {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  line-height: var(--lh-120);
+  letter-spacing: var(--ls-18);
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.ev-about-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-round);
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal);
+}
+
+.ev-about-title {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 600;
+  line-height: var(--lh-110);
+  letter-spacing: var(--ls-n2);
+  color: var(--ink);
+  text-shadow: 0 2px 20px var(--black-50);
+}
+
+.ev-about-subtitle {
+  display: block;
+  margin-top: var(--space-2);
+  font-family: var(--latin-display);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-2);
+  color: var(--ink-muted);
+}
+
+.ev-about-lead {
+  margin: 0;
+  max-width: 38em;
+  font-size: var(--fs-16);
+  line-height: var(--lh-185);
+  color: var(--ink-body);
+  text-shadow: 0 2px 14px var(--black-50);
+}
+
+.ev-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-1);
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-6);
+  color: var(--ink-muted);
+}
+
+.ev-about-links a {
+  transition: color var(--dur-200) ease;
+}
+
+.ev-about-links a:hover {
+  color: var(--signal);
+}
+
+.ev-about-companion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-140);
+  color: var(--ink-muted);
+  transition:
+    color var(--dur-200) ease,
+    translate var(--dur-250) var(--easing-out);
+}
+
+.ev-about-companion:hover {
+  color: var(--ink);
+  translate: 0 -2px;
+}
+
+/* ── 02 此刻燈火（NOW 四角細框強調）──────────────────────────────────────── */
+.ev-about-now {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-7);
+  background: var(--corner-frame);
+}
+
+.ev-about-now-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ev-about-now-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-18);
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.ev-about-now-tag i {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--r-round);
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+}
+
+.ev-about-now-sub {
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-4);
+  color: var(--ink-subtle);
+}
+
+.ev-about-now h2 {
+  margin: 0;
+  font-size: var(--fs-24);
+  font-weight: 600;
+  line-height: var(--lh-130);
+  color: var(--ink);
+}
+
+.ev-about-now-body {
+  margin: 0;
+  max-width: 42em;
+  font-size: var(--fs-16);
+  line-height: var(--lh-185);
+  color: var(--ink-body);
+  white-space: pre-line;
+}
+
+/* ── 公共章節標頭 ────────────────────────────────────────────────────────── */
+.ev-about-sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.ev-about-sec-kicker {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-18);
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.ev-about-sec-titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.ev-about-sec-head h2 {
+  margin: 0;
+  font-size: var(--fs-28);
+  font-weight: 600;
+  line-height: var(--lh-120);
+  color: var(--ink);
+}
+
+.ev-about-sec-titles small {
+  font-family: var(--latin-display);
+  font-size: var(--fs-20);
+  font-style: italic;
+  color: var(--ink-subtle);
+}
+
+.ev-about-sec-head p {
+  margin: 0;
+  font-size: var(--fs-14);
+  line-height: var(--lh-170);
+  color: var(--ink-muted);
+}
+
+/* ── 03 沿途足跡（1px 山徑細線時間軸）──────────────────────────────────── */
+.ev-about-journey {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.ev-about-trail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding-left: var(--space-8);
+}
+
+.ev-about-trail-line {
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  left: 3px;
+  width: 1px;
+  background: var(--line);
+}
+
+.ev-about-trail-line i {
+  display: block;
+  width: 100%;
+  height: calc(var(--trail-p, 0) * 100%);
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+  transition: height var(--dur-150) linear;
+}
+
+.ev-about-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-6);
+}
+
+.ev-about-step-marker {
+  position: absolute;
+  left: calc(var(--space-8) * -1);
+  top: var(--space-2-5);
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-round);
+  background: var(--ground);
+  border: 1px solid var(--line-strong);
+  transition:
+    border-color var(--dur-250) ease,
+    background-color var(--dur-250) ease;
+}
+
+.ev-about-step:hover .ev-about-step-marker {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.ev-about-step-year {
+  font-family: var(--latin-display);
+  font-size: var(--fs-28);
+  line-height: var(--lh-110);
+  color: var(--ink);
+}
+
+.ev-about-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.ev-about-step-body h3 {
+  margin: 0;
+  font-size: var(--fs-20);
+  font-weight: 600;
+  line-height: var(--lh-130);
+  color: var(--ink);
+}
+
+.ev-about-step-sub {
+  margin: 0;
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-4);
+  color: var(--ink-subtle);
+}
+
+.ev-about-step-text {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-16);
+  line-height: var(--lh-185);
+  color: var(--ink-body);
+  white-space: pre-line;
+}
+
+/* ── 04 器物與能力 ────────────────────────────────────────────────────────── */
+.ev-about-craft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.ev-about-skills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ev-about-skills li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-6);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ev-about-skill-cat {
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-6);
+  color: var(--ink-muted);
+}
+
+.ev-about-skill-items {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--fs-16);
+  line-height: var(--lh-160);
+  color: var(--ink-body);
+}
+
+.ev-about-skill-items i {
+  font-style: normal;
+  color: var(--ink-subtle);
+}
+
+/* ── 05 爐邊寄語 ──────────────────────────────────────────────────────────── */
+.ev-about-coda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.ev-about-coda blockquote {
+  margin: 0;
+  font-family: var(--latin-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-style: italic;
+  line-height: var(--lh-140);
+  color: var(--ink);
+}
+
+.ev-about-coda cite {
+  font-style: normal;
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-8);
+  color: var(--ink-subtle);
+}
+
+.ev-about-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-4);
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-6);
+  color: var(--ink-muted);
+}
+
+.ev-about-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  transition: color var(--dur-200) ease;
+}
+
+.ev-about-next a:is(:hover, :focus-visible) {
+  color: var(--signal);
+}
+
+@media (max-width: 509px), (max-height: 510px) {
+  .ev-about-next {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-3);
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+  .ev-about-next a:first-child {
+    grid-column: 1 / -1;
+    width: fit-content;
+    color: var(--world-ink);
+  }
+  .ev-about-next a {
+    min-height: 34px;
+    letter-spacing: normal;
+  }
+}
+
+@media (max-width: 768px) {
+  .ev-about {
+    margin-inline: 0;
+    padding: var(--page-top) var(--space-5) var(--page-bottom);
+    gap: var(--space-12);
+  }
+
+  .ev-about-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .ev-about-companion {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .ev-about-now {
+    padding: var(--space-5);
+  }
+
+  .ev-about-step,
+  .ev-about-skills li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-about *,
+  .ev-about *::before,
+  .ev-about *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A normal document is the scroll track. Each reading passage has its own spatial stop. */
+.ev-about[data-home-journey] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 clamp(28px, 8vw, 144px);
+  gap: 0;
+}
+.ev-about[data-home-journey]::before {
+  background: linear-gradient(90deg, var(--black-65), var(--black-35) 34%, transparent 60%);
+}
+.ev-about[data-home-journey] > :is(section, header, footer) {
+  width: min(35vw, 29rem);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.App[data-bound-world] .ev-about[data-home-journey] .ev-about-hero,
+.ev-about[data-home-journey] .ev-about-hero,
+.ev-about[data-home-journey]
+  :is(.ev-about-now, .ev-about-craft, .ev-about-coda, .ev-about-step, .ev-home-object, .ev-home-voyage) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 86svh;
+  padding: var(--space-12) 0;
+  border: none;
+  background: none;
+}
+.ev-about[data-home-journey] .ev-about-hero {
+  min-height: 96svh;
+}
+.ev-about[data-home-journey] :is(.ev-about-journey, .ev-about-trail) {
+  padding: 0;
+}
+.ev-about[data-home-journey] .ev-about-journey > .ev-about-sec-head {
+  margin-top: var(--space-5);
+}
+.ev-about[data-home-journey] .ev-about-step {
+  min-height: 62svh;
+  gap: var(--space-4);
+}
+.ev-about[data-home-journey] :is(.ev-about-step-marker, .ev-about-trail-line, .ev-about-sec-kicker) {
+  display: none;
+}
+.ev-about[data-home-journey] .ev-about-step-year {
+  position: static;
+  align-self: start;
+}
+.ev-about[data-home-journey] .ev-about-step-body {
+  padding: 0;
+}
+.home-journey-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+.ev-about[data-home-journey] .memory-scroll-link {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--space-10);
+  font: var(--fs-13) var(--sans);
+  color: var(--world-ink);
+}
+.ev-about[data-home-journey] .memory-scroll-link:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.ev-about[data-home-journey] .ev-about-skills {
+  width: 100%;
+}
+@media (max-width: 599px), (max-aspect-ratio: 11 / 10) {
+  .ev-about[data-home-journey] {
+    padding-inline: var(--space-6);
+  }
+  .ev-about[data-home-journey] > :is(section, header, footer) {
+    width: 100%;
+  }
+  .App[data-bound-world] .ev-about[data-home-journey] .ev-about-hero,
+  .ev-about[data-home-journey]
+    :is(
+      .ev-about-hero,
+      .ev-about-now,
+      .ev-about-craft,
+      .ev-about-coda,
+      .ev-about-step,
+      .ev-home-object,
+      .ev-home-voyage
+    ) {
+    min-height: 91svh;
+    justify-content: flex-end;
+    padding: 42svh 0 var(--space-12);
+    box-sizing: border-box;
+  }
+  .ev-about[data-home-journey] .ev-about-journey > .ev-about-sec-head {
+    margin-top: var(--space-8);
+  }
+  .ev-about[data-home-journey]::before {
+    background: linear-gradient(to bottom, transparent 26%, var(--black-35) 54%, var(--black-65) 83%);
+  }
+}
+
+.ev-about[data-home-journey] .ev-home-object,
+.ev-about[data-home-journey] .ev-home-voyage {
+  min-height: 92svh;
+}
+.ev-about[data-home-journey] :is(.ev-home-object h2, .ev-home-voyage h2, .ev-home-dedication) {
+  margin: 0;
+  font: 400 clamp(30px, 4vw, 59px) / var(--lh-120) var(--serif);
+  letter-spacing: var(--ls-n2);
+}
+.ev-about[data-home-journey] .ev-home-dedication {
+  margin-bottom: var(--space-6);
+}
+#home-handset {
+  position: absolute;
+}
+.ev-about[data-home-journey] .ev-about-sec-head:has(#home-handset) {
+  position: relative;
+}
+#home-sunset,
+#home-passage {
+  scroll-margin-block-start: calc(48vh - 0.6em - var(--space-0-5));
+}
+@media (max-width: 599px), (max-aspect-ratio: 11 / 10) {
+  #home-sunset,
+  #home-passage {
+    scroll-margin-block-start: calc(72vh - 0.6em - var(--space-0-5));
+  }
+}
+
+/* Only non-WebGL readers request these neutral frames of the live set. The same chapter
+   positions drive the sequence in both directions. The book's text comes from the public profile. */
+.ev-home-stills {
+  display: none;
+}
+
+html.no-gpu .ev-home-stills {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+html.no-gpu .ev-home-stills > div {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+}
+
+html.no-gpu .ev-home-stills .ev-home-page {
+  container-type: inline-size;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: max(100vw, 160svh);
+  aspect-ratio: 8 / 5;
+  background-image: url("/worlds/low-power/home-book.webp");
+  opacity: clamp(0, (var(--home-position) - 0.43) * 10, 1);
+}
+
+.ev-home-inscription {
+  position: absolute;
+  top: 47%;
+  left: 72%;
+  width: 16%;
+  color: #58382b;
+  text-shadow: none;
+  transform: rotate(8deg) skewX(10deg);
+  transform-origin: left top;
+  line-height: var(--lh-140);
+  overflow-wrap: anywhere;
+  mix-blend-mode: multiply;
+}
+.ev-home-inscription span {
+  font: 1cqw / var(--lh-150) var(--mono-font);
+}
+.ev-home-inscription strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  font: 500 1.55cqw / var(--lh-140) var(--serif);
+}
+
+html.no-gpu .ev-home-stills .ev-home-window {
+  background-image: url("/worlds/low-power/home-passage.webp");
+  opacity: clamp(0, (var(--home-position) - 0.725) * 9, 1);
+}
+html.no-gpu .ev-home-stills .ev-home-evening {
+  background-image: url("/worlds/low-power/home-sunset.webp");
+  opacity: clamp(0, (var(--home-position) - 0.822) * 13.8, 1);
+}
+html.no-gpu .ev-home-stills .ev-home-sky {
+  background-image: url("/worlds/low-power/home-outlook.webp");
+  opacity: clamp(0, (var(--home-position) - 0.902) * 12.5, 1);
+}
+
+@media (max-aspect-ratio: 47 / 50) {
+  html.no-gpu .ev-home-stills .ev-home-page {
+    width: max(100vw, 46.21svh);
+    aspect-ratio: 195 / 422;
+    background-image: url("/worlds/low-power/home-book-phone.webp");
+  }
+  html.no-gpu .ev-home-stills .ev-home-window {
+    background-image: url("/worlds/low-power/home-passage-phone.webp");
+  }
+  html.no-gpu .ev-home-stills .ev-home-evening {
+    background-image: url("/worlds/low-power/home-sunset-phone.webp");
+  }
+  html.no-gpu .ev-home-stills .ev-home-sky {
+    background-image: url("/worlds/low-power/home-outlook-phone.webp");
+  }
+  .ev-home-inscription {
+    top: 24%;
+    left: 61%;
+    width: 25%;
+    transform: rotate(5deg) skewX(2deg);
+  }
+  .ev-home-inscription span {
+    font-size: 2.5cqw;
+  }
+  .ev-home-inscription strong {
+    font-size: 3.38cqw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.no-gpu .ev-home-stills > div {
+    transition: opacity var(--dur-400) var(--easing-out);
+  }
+}
+
+.home-departure {
+  height: clamp(360px, 71svh, 780px);
+  flex: none;
+  pointer-events: none;
+}
+.ev-about[data-home-journey] .home-follow-star {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: var(--space-2);
+  font: var(--fs-14) / 1.5 var(--sans);
+  color: var(--world-ink);
+  text-decoration: none;
+  letter-spacing: var(--ls-4);
+  border-bottom: 1px solid var(--world-line-strong);
+}
+.home-follow-star svg {
+  animation: follow-wind 3.4s ease-in-out infinite;
+}
+@keyframes follow-wind {
+  0%,
+  100% {
+    translate: 0 -2px;
+  }
+  46% {
+    translate: 0 3px;
+  }
+}
+.ev-about[data-home-journey] .ev-about-coda,
+.ev-about[data-home-journey]::before {
+  opacity: clamp(0, 1 - var(--depart, 0) * 3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-follow-star svg {
+    animation: none;
+  }
+}
+html.no-gpu .home-departure {
+  display: none;
+}
+
+.ev-about a.desk-sketch {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: clamp(56px, 8vw, 138px);
+  height: clamp(46px, 6vw, 122px);
+  z-index: 3;
+  border-radius: var(--r-12);
+}
+.ev-about .desk-sketch[hidden] {
+  display: none;
+}
+.desk-sketch span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--space-2));
+  transform: translate(-50%, 6px);
+  pointer-events: none;
+  white-space: nowrap;
+  color: #fdf6ec;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--r-12);
+  background: var(--earth-glass-bg);
+  font: var(--fs-13) var(--sans);
+  opacity: 0;
+}
+.desk-sketch:is(:hover, :focus-visible) span {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.desk-open {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  font: var(--fs-13) var(--sans);
+  color: var(--world-ink-body);
+}
+.desk-open a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--world-line-strong);
+}
+.desk-open a:is(:hover, :focus-visible) {
+  color: var(--world-ink);
+  border-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk-sketch span {
+    transition:
+      opacity var(--dur-250),
+      transform var(--dur-400) var(--easing-out);
+  }
+}
+
+.ev-about[data-home-journey] .desk-interests {
+  width: 100%;
+  font: var(--fs-13) var(--sans);
+  color: var(--world-ink-body);
+}
+.ev-about[data-home-journey] .desk-interests summary {
+  width: fit-content;
+  cursor: pointer;
+  padding-block: var(--space-3);
+}
+.ev-about[data-home-journey] .desk-interests summary:is(:hover, :focus-visible) {
+  color: #ffebc9;
+}
+.ev-about[data-home-journey] .desk-interests .ev-about-craft {
+  min-height: 0;
+  padding: 0;
+}
+.ev-about .desk-interests .ev-about-sec-head {
+  display: none;
+}
+.ev-about .desk-interests .ev-about-skills li {
+  grid-template-columns: minmax(6em, 30%) 1fr;
+  padding-block: var(--space-3);
+}
+.ev-about[data-home-journey] .desk-open {
+  gap: var(--space-2) clamp(12px, 1.13vw, 19px);
+}
+.ev-about[data-home-journey] .ev-about-trail[data-journal] {
+  min-height: 74svh;
+  justify-content: center;
+  gap: var(--space-4);
+}
+.ev-about[data-home-journey] .ev-about-trail[data-journal] .ev-about-step {
+  padding-block: 0;
+  min-height: 0;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.ev-about .journal-pages {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  color: #faecd2;
+}
+.ev-about .journal-pages :is(label, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--r-full);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.ev-about .journal-pages button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+.ev-about .journal-pages :is(label, button):not([aria-disabled="true"]):is(:hover, :focus-visible, :focus-within) {
+  background: var(--earth-surface-active);
+  color: #fff1d2;
+}
+.ev-about .journal-pages label {
+  position: relative;
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  font: var(--fs-12) var(--mono-font);
+  letter-spacing: var(--ls-6);
+}
+.ev-about .journal-pages label i {
+  opacity: 0.55;
+}
+.ev-about .journal-pages select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+  font-size: var(--fs-16);
+}
+.ev-about .journal-pages label:focus-within {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ev-about [data-journal] .ev-about-step {
+    animation: journal-page 0.59s var(--easing-out) both;
+  }
+  .ev-about [data-journal] .ev-about-step[data-leaf="previous"] {
+    --leaf-start: -11px;
+  }
+  .ev-about [data-journal] .ev-about-step[data-leaf] .ev-about-step-body {
+    animation: journal-page 0.61s 0.11s var(--easing-out) both;
+  }
+}
+@keyframes journal-page {
+  from {
+    opacity: 0;
+    translate: var(--leaf-start, 11px) 3px;
+  }
+}
+@media (max-width: 599px), (max-aspect-ratio: 11 / 10) {
+  .ev-about[data-home-journey] .ev-about-trail[data-journal] {
+    min-height: 95svh;
+    justify-content: flex-end;
+    padding: 39svh 0 var(--space-5);
+    box-sizing: border-box;
+  }
+  .ev-about[data-home-journey] .ev-about-trail[data-journal] .ev-about-step {
+    gap: var(--space-3);
+  }
+  .ev-about[data-home-journey] .desk-open {
+    gap: 0 var(--space-3);
+  }
+  .ev-about .desk-catalog {
+    padding-inline: var(--space-3);
+  }
+}
+
+/* The router and a native fragment jump both settle on the reading line. */
+.ev-about[data-home-journey] [data-memory-entry],
+.ev-about[data-coastal-home] .ev-about-step-year#chronicle {
+  scroll-margin-top: var(--journal-offset, calc(48svh - 63px));
+}
+.ev-about[data-home-journey] :is(#home-focus, [id^="focus-"]) {
+  scroll-margin-top: 54svh;
+}
+.ev-about[data-home-journey] .ev-about-sec-head#chronicle {
+  scroll-margin-top: 30svh;
+}
+.ev-about[data-home-journey] .ev-about-coda {
+  padding-block-end: max(var(--space-12), 8svh);
+}
+.ev-about[data-home-journey] .desk-interests li:target {
+  color: #ffeed1;
+  background-color: var(--earth-surface-selected);
+}
+@media (max-width: 599px), (max-aspect-ratio: 11 / 10) {
+  .ev-about[data-home-journey] [data-memory-entry],
+  .ev-about[data-coastal-home] .ev-about-step-year#chronicle {
+    scroll-margin-top: var(--journal-offset, calc(63svh - 55px));
+  }
+  .ev-about[data-home-journey] :is(#home-focus, [id^="focus-"]) {
+    scroll-margin-top: 78svh;
+  }
+  .ev-about[data-home-journey] .ev-about-coda {
+    padding-block-end: max(var(--space-16), env(safe-area-inset-bottom));
+  }
+  .ev-about[data-home-journey] .ev-about-next {
+    flex-direction: row;
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+    flex-wrap: wrap;
+  }
+  .ev-about[data-home-journey] .ev-about-trail[data-journal] .ev-about-step-text {
+    font-size: var(--fs-16);
+    line-height: var(--lh-170);
+  }
+}
+
+.ev-about[data-home-journey] .world-breadcrumb[data-origin-scene] {
+  position: fixed;
+  z-index: 5;
+  top: calc(var(--page-top) - var(--space-3));
+  right: var(--space-6);
+  padding: 0 var(--space-4);
+  min-height: 44px;
+  border: 1px solid var(--world-line);
+  border-radius: var(--r-full);
+  background: var(--world-surface-strong);
+  backdrop-filter: blur(var(--blur-16));
+  color: var(--world-ink);
+  font: var(--fs-13) var(--sans);
+  text-shadow: var(--earth-text-shadow);
+}
+.ev-about[data-home-journey] .world-breadcrumb[data-origin-scene]:is(:hover, :focus-visible) {
+  border-color: var(--world-line-strong);
+}
+.ev-about[data-home-journey] .ev-about-now:has(.desk-interests[open]) {
+  min-height: 96svh;
+}
+@media (max-width: 599px), (max-aspect-ratio: 11 / 10) {
+  .ev-about[data-home-journey] .world-breadcrumb[data-origin-scene] {
+    right: var(--space-4);
+    top: var(--space-16);
+  }
+  .ev-about[data-home-journey] .ev-about-now:has(.desk-interests[open]) {
+    position: relative;
+    isolation: isolate;
+  }
+  .ev-about[data-home-journey] .ev-about-now:has(.desk-interests[open])::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset: calc(42svh - var(--space-16)) calc(-1 * var(--space-6)) 0;
+    background: linear-gradient(transparent, var(--black-65) var(--space-16), var(--black-50) 86%, transparent);
+  }
+  .ev-about[data-home-journey] .ev-about-now > :is(h2, p, details),
+  .ev-about[data-home-journey] .desk-open > :is(a, .desk-catalog) {
+    z-index: 4;
+  }
+  .ev-about[data-home-journey]
+    :is(.ev-about-now, .ev-about-step, .ev-home-voyage, .ev-about-hero)
+    > :is(p, h1, h2, details) {
+    max-inline-size: min(100%, 34rem);
+  }
+}
+
+.ev-about[data-home-journey] .ev-about-coda:has(.show-sky-dates, .sky-influences) {
+  scroll-margin-top: 51svh;
+  min-height: 49svh;
+  padding: var(--space-12) 0 max(10svh, var(--space-8));
+  justify-content: flex-end;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+.ev-about[data-home-journey] .ev-about-coda :is(.show-sky-dates, .sky-influences) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--world-ink-body);
+  background: none;
+  min-height: 44px;
+  font: var(--fs-13) var(--sans);
+}
+.ev-about[data-home-journey] .ev-about-coda :is(.show-sky-dates, .sky-influences):is(:hover, :focus-visible) {
+  color: var(--world-ink);
+}
+.ev-about[data-home-journey] .ev-about-coda:has(.show-sky-dates, .sky-influences) .home-follow-star {
+  margin-right: auto;
+}
+/* The living room is a full-width panorama. Keep the eye line through
+   both the sofa and desk clear until the visitor leaves the entrance. */
+.ev-about[data-home-journey] .ev-about-hero {
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+}
+.App[data-bound-world] .ev-about[data-home-journey] .ev-about-hero,
+.ev-about[data-home-journey] header.ev-about-hero {
+  min-height: 96svh;
+  width: 100%;
+  justify-content: flex-end;
+  padding: 45svh 0 var(--space-4);
+}
+.ev-about[data-home-journey] .ev-about-hero > .world-breadcrumb {
+  position: absolute;
+  top: max(11svh, var(--space-20));
+  left: 0;
+}
+.ev-about[data-home-journey] .ev-about-hero-main {
+  max-width: min(38rem, 100%);
+  gap: var(--space-2);
+}
+.ev-about[data-home-journey] :is(.ev-about-kicker, .ev-about-subtitle) {
+  display: none;
+}
+.ev-about[data-home-journey] .ev-about-hero .ev-about-title {
+  font-weight: 500;
+  font-size: clamp(2rem, 3.2vw, 3.35rem);
+}
+.ev-about[data-home-journey] .ev-about-lead {
+  font-size: var(--fs-14);
+}
+.ev-about[data-home-journey]:not([data-coastal-home])[data-home-chapter="arrival"]::before,
+.ev-about[data-coastal-home]::after {
+  background:
+    linear-gradient(to top, var(--black-65), transparent 38%), linear-gradient(52deg, var(--black-50), transparent 42%);
+}
+.room-bearing {
+  position: absolute;
+  right: 0;
+  bottom: var(--space-4);
+  /* The wall art behind the dial also has a projected click target. */
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  filter: drop-shadow(0 1px 4px var(--black-65));
+  color: var(--world-ink);
+}
+.room-bearing :is(input, button) {
+  pointer-events: auto;
+}
+.room-bearing button {
+  width: var(--space-10);
+  height: var(--space-10);
+  display: grid;
+  place-items: center;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.8;
+}
+.room-bearing button:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+.room-bearing input {
+  width: clamp(70px, 10vw, 122px);
+  height: var(--space-10);
+  appearance: none;
+  cursor: ew-resize;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 6px) center / 100% 5px no-repeat;
+  color: inherit;
+  opacity: 0.8;
+}
+.room-bearing input::-webkit-slider-thumb {
+  appearance: none;
+  width: 2px;
+  height: 17px;
+  background: currentColor;
+  box-shadow: 0 0 6px var(--world-line-strong);
+}
+.room-bearing input::-moz-range-thumb {
+  width: 2px;
+  height: 17px;
+  border: none;
+  background: currentColor;
+}
+html.no-gpu .ev-about .room-bearing,
+html.no-gpu .ev-about .room-bearing:has(.room-objects) {
+  display: none;
+}
+@media (max-width: 680px), (max-aspect-ratio: 11 / 10) {
+  .room-bearing {
+    top: max(10svh, var(--space-16));
+    bottom: auto;
+  }
+  .room-bearing input {
+    width: 58px;
+  }
+  .ev-about[data-home-journey] .ev-about-hero > .world-breadcrumb {
+    top: calc(max(10svh, var(--space-16)) + var(--space-2));
+    max-width: 45%;
+  }
+  .ev-about[data-home-journey] .ev-about-links {
+    gap: var(--space-2) var(--space-4);
+    font-size: var(--fs-11);
+  }
+}
+
+/* Let each passage yield to the next before the horizon slides away.
+   Keyboard focus restores a label even at the edge of its reading range. */
+.ev-about[data-coastal-home] {
+  --home-position: 0;
+}
+/* A return from a book can mount this page already seated. Resolve the
+   final opacity from the reading position instead of forcing it to one. */
+@media (prefers-reduced-motion: no-preference) {
+  .App[data-bound-world] .ev-about[data-coastal-home] .ev-about-hero-main {
+    animation-name: room-appear;
+    animation-fill-mode: backwards;
+  }
+  @keyframes room-appear {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-3));
+    }
+  }
+}
+.ev-about[data-coastal-home] .ev-about-hero-main:not(:has(:focus-visible)),
+.ev-about[data-coastal-home] .room-bearing:not(:has(:focus-visible)) {
+  opacity: clamp(0, (0.112 - var(--home-position, 0)) * 13, 1);
+}
+.ev-about[data-coastal-home] [data-home-station="book"]:not(:focus-within) {
+  opacity: clamp(0, min((var(--home-position, 0.38) - 0.206) * 9, (0.523 - var(--home-position, 0.38)) * 9), 1);
+}
+.ev-about[data-coastal-home] .ev-about-now :is(h2, .ev-about-now-body) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ev-about[data-coastal-home] .ev-about-now-body {
+  color: var(--world-ink);
+  line-height: var(--lh-185);
+}
+.ev-about[data-coastal-home] .ev-about-now-tag {
+  letter-spacing: var(--ls-6);
+  font-family: var(--sans);
+  color: color-mix(in srgb, var(--signal) 35%, var(--world-ink));
+}
+.ev-about[data-coastal-home] .ev-about-now-sub {
+  color: var(--world-ink-body);
+}
+/* Fade the copy only. The same projected button follows the screen and
+   then the print laid next to the journal, beyond this section. */
+.ev-about[data-coastal-home] .ev-about-now:not(:focus-within) > :not(.desk-open),
+.ev-about[data-coastal-home] .ev-about-now:not(:focus-within) > .desk-open > :not(.desk-display, dialog) {
+  opacity: clamp(0, min((var(--home-position, 0.15) - 0.021) * 14, (0.393 - var(--home-position, 0.15)) * 9), 1);
+}
+@media (min-width: 890px) and (min-aspect-ratio: 11 / 10) {
+  .ev-about[data-coastal-home] .ev-about-now {
+    width: min(29.5vw, 26rem);
+  }
+  .ev-about[data-coastal-home] .ev-about-now h2 {
+    font: 500 clamp(1.5rem, 2.18vw, 2.15rem) / 1.39 var(--serif);
+    letter-spacing: var(--ls-2);
+  }
+  /* A window and a moving tree sit behind the text at the desk. Keep
+     the light on the screen clear, and ease off as the notebook opens. */
+  .ev-about[data-home-journey][data-coastal-home]::before {
+    --desk-shade: clamp(0, (0.458 - var(--home-position, 0)) * 9, 1);
+    background:
+      radial-gradient(
+        ellipse 35% 60% at 16% 50%,
+        rgb(9 16 23 / calc(0.67 * var(--desk-shade))) 5%,
+        rgb(14 19 28 / calc(0.51 * var(--desk-shade))) 56%,
+        transparent 91%
+      ),
+      linear-gradient(90deg, var(--black-65), var(--black-35) 34%, transparent 60%);
+  }
+  .ev-about[data-coastal-home] .ev-about-now:has(.desk-interests[open]) {
+    width: min(32vw, 29rem);
+  }
+}
+@media (max-width: 560px) {
+  .ev-about .home-journey-links {
+    gap: var(--space-1) var(--space-4);
+  }
+  .ev-about[data-coastal-home] .memory-scroll-link {
+    gap: var(--space-1);
+    font-size: var(--fs-12);
+  }
+}
+
+.ev-about[data-coastal-home] .ev-about-coda > :is(.sky-caption, blockquote, cite) {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--world-ink);
+  text-wrap: pretty;
+}
+.ev-about[data-coastal-home] .sky-caption {
+  font: var(--fs-20) / 1.4 var(--serif);
+}
+.ev-about[data-coastal-home] .ev-about-coda blockquote {
+  font-size: var(--fs-16);
+  line-height: var(--lh-170);
+}
+
+/* The same path can be walked with the page or scrubbed through the
+   long change of light. The waterline stays clear of the control. */
+.ev-about[data-coastal-home] .garden-path {
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}
+.garden-path > div {
+  display: grid;
+  place-items: center;
+}
+.garden-door {
+  height: 92svh;
+}
+.garden-swing {
+  height: 98svh;
+}
+.garden-sunset {
+  height: 143svh;
+}
+.garden-evening {
+  height: 79svh;
+}
+.ev-about[data-coastal-home] .garden-dial {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  bottom: max(var(--space-8), calc(env(safe-area-inset-bottom) + var(--space-4)));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  border-radius: var(--r-round);
+  padding-inline: var(--space-5);
+  font: var(--fs-12) / var(--lh-150) var(--serif);
+  letter-spacing: var(--ls-2);
+  white-space: nowrap;
+  background: linear-gradient(112deg, var(--black-50), var(--black-35));
+  backdrop-filter: blur(var(--blur-16));
+  color: var(--world-ink);
+  transition:
+    opacity var(--dur-400),
+    visibility 0s var(--dur-400);
+}
+.ev-about[data-coastal-home]:is(
+    [data-home-chapter="threshold"],
+    [data-home-chapter="passage"],
+    [data-home-chapter="sunset"],
+    [data-home-chapter="dusk"]
+  ):not([data-sky])
+  .garden-dial {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-400);
+}
+/* The desk and door use independent, stationary scrims. Reversing a
+   gesture retraces the same light instead of changing it with a label. */
+.ev-about[data-coastal-home]::before {
+  opacity: clamp(0, min((var(--home-position, 0) - 0.017) * 10, (0.763 - var(--home-position, 0)) * 9), 1);
+}
+.ev-about[data-coastal-home]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: clamp(0, (0.118 - var(--home-position, 0)) * 10, 1);
+}
+:is(.garden-dial, .desk-horizon) input {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  width: clamp(6rem, 24vw, 12rem);
+  padding: 0;
+  border: 0;
+  margin: 0;
+  appearance: none;
+  height: 44px;
+  background: linear-gradient(90deg, #fff4d8, #ffba7c 42%, #b990ac 68%, #7797df) center / 100% 1px no-repeat;
+}
+:is(.garden-dial, .desk-horizon) input::-webkit-slider-thumb {
+  appearance: none;
+  height: 9px;
+  width: 9px;
+  border-radius: var(--r-round);
+  background: var(--world-ink);
+  box-shadow: 0 0 9px #ffdfab;
+}
+:is(.garden-dial, .desk-horizon) input::-moz-range-thumb {
+  height: 9px;
+  width: 9px;
+  border: none;
+  border-radius: var(--r-round);
+  background: var(--world-ink);
+  box-shadow: 0 0 9px #ffdfab;
+}
+:is(.garden-dial, .desk-horizon) input:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: var(--space-0-5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-about[data-coastal-home] .garden-dial {
+    transition: none;
+  }
+}
+
+#home-painting,
+#home-shelf {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+.ev-about .desk-sketch.mural-open:not([data-near], :hover, :focus-visible) span {
+  opacity: 0;
+}
+.ev-about .desk-sketch.mural-open span {
+  top: calc(100% + var(--space-8));
+}
+.shelf-open span {
+  top: 50%;
+  bottom: auto;
+}
+.ev-about .desk-sketch.shelf-open span {
+  opacity: 0.95;
+  transform: translate(-50%, -50%);
+  background: var(--black-50);
+  backdrop-filter: blur(var(--blur-12));
+  border-radius: var(--r-full);
+}
+@media (max-width: 620px) {
+  .ev-about[data-coastal-home] .ev-about-coda:has(.sky-influences) {
+    gap: var(--space-2);
+    padding-bottom: max(8svh, var(--space-5));
+    text-shadow: 0 1px 10px var(--black-65);
+  }
+  .ev-about[data-coastal-home] .ev-about-coda :is(.show-sky-dates, .sky-influences, .home-follow-star) {
+    gap: var(--space-1);
+    font-size: var(--fs-12);
+  }
+}
+
+.ev-about .garden-dial .garden-seat {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  gap: var(--space-2);
+  min-height: 44px;
+  text-shadow: 0 1px 10px var(--black-65);
+}
+.ev-about .garden-seat[aria-pressed="true"] {
+  color: #ffe2ac;
+}
+.ev-about .garden-dial .garden-note {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--space-6));
+  translate: -50% 0;
+  max-width: min(84vw, 31rem);
+  max-height: 29svh;
+  margin: 0;
+  width: max-content;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  text-align: center;
+  text-wrap: balance;
+  color: #fffaf3;
+  font: clamp(1rem, 1.4vw, 1.27rem) / var(--lh-170) var(--serif);
+  text-shadow:
+    0 1px 3px var(--black-65),
+    0 2px 14px var(--black-65);
+}
+.ev-about .garden-dial:has(.garden-note)::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  width: min(143vw, 58rem);
+  height: clamp(14rem, 33svh, 24rem);
+  background: radial-gradient(ellipse at 50% 61%, rgb(4 16 28 / 66%) 7%, rgb(5 20 27 / 46%) 40%, transparent 70%);
+  z-index: -1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garden-note {
+    animation: landscape-arrive 1.2s 0.81s both;
+  }
+}
+@media (max-width: 400px) {
+  .ev-about[data-coastal-home] .garden-dial {
+    gap: var(--space-2);
+    padding-inline: var(--space-4);
+  }
+}
+html.no-gpu .ev-about .garden-seat:not([data-note]) {
+  display: none;
+}
+/* In the room, addresses and doorways stay secondary to the owner's last note. */
+html:not(.no-gpu) .ev-about[data-coastal-home] .room-fallback,
+html.no-gpu .desk-horizon {
+  display: none;
+}
+.ev-about[data-coastal-home] .ev-about-links {
+  font-family: var(--sans);
+  gap: var(--space-4);
+  color: var(--world-ink-body);
+}
+.ev-about[data-coastal-home] .ev-about-links a {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-8);
+}
+.ev-about .room-current {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  overflow-wrap: anywhere;
+  line-height: var(--lh-170);
+}
+.ev-about .room-current > span {
+  color: var(--world-ink-body);
+  font-size: var(--fs-12);
+}
+.ev-about .room-current strong {
+  font-weight: 500;
+}
+.ev-about .room-bearing:has(.room-objects) {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  width: max-content;
+  max-width: min(32vw, 23rem);
+  justify-items: center;
+}
+.ev-about .room-bearing:has(.room-objects) input {
+  width: 100%;
+  min-width: 0;
+  grid-column: 2;
+}
+.room-objects {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-1);
+}
+.room-objects button {
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  padding: 0 var(--space-2);
+  font: var(--fs-12) / var(--lh-150) var(--sans);
+  opacity: 0.7;
+}
+.room-objects button[aria-pressed="true"] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: var(--space-2);
+}
+.ev-about .desk-horizon {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+  z-index: 4;
+  color: var(--world-ink);
+  font: var(--fs-13) / var(--lh-150) var(--sans);
+  min-height: 44px;
+  cursor: ew-resize;
+}
+.desk-horizon input {
+  width: clamp(6rem, 10vw, 10rem);
+}
+/* Keep the two ends of the light dial together on a short screen. */
+@media (max-width: 345px), (max-width: 599px) and (max-height: 730px),
+  (min-aspect-ratio: 11 / 10) and (max-height: 510px) {
+  .ev-about[data-coastal-home] .ev-about-now {
+    gap: var(--space-1-5);
+  }
+  .ev-about[data-coastal-home] .ev-about-now h2 {
+    font-size: var(--fs-20);
+  }
+  .ev-about[data-coastal-home] .ev-about-now .ev-about-now-body {
+    line-height: var(--lh-160);
+  }
+  .ev-about[data-coastal-home] .desk-open {
+    gap: 0 var(--space-1-5);
+  }
+  .ev-about[data-coastal-home] .desk-catalog {
+    padding-inline: var(--space-1-5);
+  }
+  .ev-about[data-coastal-home] .desk-horizon {
+    width: min(100%, 18rem);
+    gap: var(--space-1);
+    flex-wrap: nowrap;
+  }
+  .ev-about[data-coastal-home] .desk-horizon input {
+    min-width: 3.5rem;
+    flex: 1 1 3.5rem;
+    margin: 0;
+  }
+  .ev-about[data-coastal-home] .desk-horizon span {
+    text-wrap: balance;
+  }
+  .ev-about[data-coastal-home] .desk-horizon svg {
+    flex-shrink: 0;
+  }
+}
+@media (min-width: 532px) and (max-width: 599px) and (max-height: 410px) {
+  .ev-about[data-home-journey][data-coastal-home] .ev-about-now:has(.desk-horizon) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: end;
+    column-gap: var(--space-3);
+  }
+  .ev-about[data-coastal-home] .ev-about-now > :not(.desk-horizon, .desk-open) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 600px) and (min-aspect-ratio: 11 / 10) and (max-height: 510px) {
+  .ev-about[data-home-journey][data-coastal-home] .ev-about-now {
+    width: min(36vw, 18rem);
+    margin-inline-start: max(-3.75vw, calc(env(safe-area-inset-left) - 8vw));
+  }
+  .ev-about[data-home-journey][data-coastal-home]::before {
+    background: linear-gradient(90deg, var(--black-65), var(--black-50) 34%, transparent 56%);
+  }
+  .ev-about[data-coastal-home] .ev-about-now h2 {
+    font-size: clamp(var(--fs-18), 2.85vw, var(--fs-20));
+  }
+  .ev-about[data-coastal-home] .desk-open {
+    width: calc(100% + var(--space-4));
+    column-gap: var(--space-1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .room-objects button {
+    transition: opacity var(--dur-250);
+  }
+}
+@media (max-aspect-ratio: 11 / 10), (max-width: 880px) {
+  .ev-about .room-bearing:has(.room-objects) {
+    top: max(10svh, var(--space-16));
+    bottom: auto;
+    max-width: min(68vw, 18rem);
+    grid-template-rows: auto auto;
+  }
+  .ev-about .room-bearing:has(.room-objects) input {
+    grid-row: 1;
+  }
+  .room-objects {
+    grid-row: 2;
+  }
+  .room-objects button {
+    font-size: var(--fs-11);
+    padding: 0 var(--space-1);
+  }
+  .ev-about .room-bearing:has(.room-objects) > button {
+    grid-row: 1;
+  }
+}
+@media (min-width: 881px) and (min-aspect-ratio: 11 / 10) {
+  .ev-about[data-coastal-home] .ev-about-hero-main {
+    max-width: min(49vw, 42rem);
+  }
+}
+.ev-about .desk-sketch span:has(small) {
+  text-align: center;
+}
+.ev-about .desk-sketch.shelf-open span:has(small) {
+  border-radius: var(--r-12);
+}
+.ev-about .desk-sketch span small {
+  display: block;
+  margin-top: var(--space-1);
+  font: var(--fs-14) / var(--lh-150) var(--serif);
+  max-width: min(10rem, 32vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.room-bearing > button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

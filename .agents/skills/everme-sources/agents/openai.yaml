@@ -1,0 +1,4 @@
+interface:
+  display_name: "Everme 资料汇入"
+  short_description: "用本人授权的连接器采集资料，保留出处并预演去重和多标签归类"
+  default_prompt: "用 $everme-sources 整理我指定来源的资料，先在本机核对出处、去重和多标签，给我看私有导入预演。"

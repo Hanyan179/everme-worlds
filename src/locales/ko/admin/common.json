@@ -1,0 +1,41 @@
+{
+  "loading": "불러오는 중",
+  "save": "저장",
+  "saving": "저장 중",
+  "revert": "되돌리기",
+  "delete": "삭제",
+  "status": {
+    "published": "발행됨",
+    "draft": "임시 글",
+    "scheduled": "예약",
+    "trashed": "휴지통"
+  },
+  "localeShort": {
+    "zh-TW": "繁",
+    "en": "EN",
+    "zh-CN": "简",
+    "ja": "日",
+    "ko": "한"
+  },
+  "localesHave": "언어: {{list}}",
+  "localesNone": "언어: 아직 없음",
+  "listSep": ", ",
+  "openCalendar": "{{label}}: 달력 열기",
+  "saveFailed": "저장하지 못했습니다 ({{status}})",
+  "offline": "서버에 연결할 수 없어 아직 저장되지 않았습니다",
+  "unsaved": {
+    "title": "저장하지 않은 변경",
+    "desc": "이 페이지에서 바꾼 내용이 아직 저장되지 않았습니다. 나가면 사라집니다.",
+    "stay": "머무르기",
+    "leave": "저장하지 않고 나가기"
+  },
+  "autoSaved": "자동 저장됨",
+  "autoFailed": "저장 안 됨",
+  "retryAuto": "다시 시도",
+  "draftSaved": "초안 저장됨",
+  "sessionSaved": "현재 세션에 임시 보관",
+  "incomplete": "필수 항목을 입력하세요",
+  "done": "완료",
+  "undoAuto": "실행 취소",
+  "applyDraft": "이 탭에 임시 보관 중입니다. 저장하면 적용됩니다."
+}

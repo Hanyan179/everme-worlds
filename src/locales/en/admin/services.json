@@ -1,0 +1,47 @@
+{
+  "description": "Choose a provider and model for each purpose.",
+  "scope": "Selections save automatically. A check calls the service with a fixed sample and reports only that request.",
+  "providersLink": "Manage providers",
+  "model": "Choose model",
+  "modelNamed": "Model for {{name}}",
+  "enableNamed": "Enable {{name}}",
+  "enabledOnly": "Enabled models with matching capabilities",
+  "unassigned": "Not assigned",
+  "unavailable": "Previous model unavailable",
+  "unavailableHint": "The model is disabled, removed, or no longer matches. Select another or turn this off.",
+  "noModels": "Add a model and set its capabilities under Model providers.",
+  "loadFailed": "Unable to load settings. Retry.",
+  "conflict": "Configuration changed. Your draft is preserved; reload to review.",
+  "invalidModel": "Choose an enabled model with matching capabilities.",
+  "saveFailed": "Saving failed. Your edits are preserved.",
+  "title": "AI services",
+  "purposes": {
+    "basic": {
+      "title": "Base model",
+      "description": "Default model for general text and conversation."
+    },
+    "title_summary": {
+      "title": "Titles and summaries",
+      "description": "Model for content titles and summaries."
+    },
+    "image_generation": {
+      "title": "Image generation",
+      "description": "Model assigned to image generation."
+    },
+    "document_translation": {
+      "title": "Manuscript translation",
+      "description": "Generate a manuscript in the target language."
+    }
+  },
+  "configured": "Bound · Not checked",
+  "paused": "Disabled",
+  "pending": "Pending save",
+  "passed": "Check passed",
+  "failed": "Check failed",
+  "checkNamed": "Check {{name}}",
+  "runCheck": "Run check",
+  "imageCost": "Generates one test image and may incur a charge. Only the format and dimensions are checked. The image is discarded.",
+  "textCost": "Sends a fixed sample to the saved model. Charges may apply. Site content is neither sent nor changed.",
+  "elapsed": "{{ms}} ms",
+  "missingCapability": "Enable a model that supports {{capability}} in Providers."
+}

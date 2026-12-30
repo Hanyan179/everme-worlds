@@ -1,0 +1,632 @@
+.report-period > div:first-child,
+.report-method,
+.report-data-controls label,
+.metric-value,
+.plot-inspector,
+.plot-inspector time,
+.plot-inspector > span:last-child,
+.report-data-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.report-period > div:first-child {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.report-period strong {
+  color: var(--ink);
+  font-weight: 550;
+  font-size: var(--fs-14);
+}
+.report-period span {
+  font-size: var(--fs-13);
+}
+.report-period > div:first-child span {
+  margin-inline-start: var(--space-2);
+}
+.report-analysis .report-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  overflow: hidden;
+}
+.report-metric {
+  flex-direction: column;
+  align-items: stretch;
+  text-decoration: none;
+  position: relative;
+  min-width: 0;
+  padding: var(--space-5) var(--space-6);
+  font-size: var(--fs-14);
+  font-variant-numeric: tabular-nums;
+}
+.report-metric + .report-metric::before {
+  content: "";
+  position: absolute;
+  top: var(--space-6);
+  bottom: var(--space-6);
+  inset-inline-start: 0;
+  border-inline-start: 1px solid var(--adm-stroke);
+}
+.report-metric:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--series) 5%, transparent);
+}
+.report-metric:focus-visible {
+  outline: 2px solid var(--series);
+  outline-offset: -3px;
+}
+.report-metric .report-label {
+  justify-content: start;
+  font-size: var(--fs-14);
+  color: var(--ink-body);
+  font-weight: 550;
+}
+.report-label svg:first-child {
+  color: var(--series);
+}
+.report-label svg:last-child {
+  margin-inline-start: auto;
+  color: var(--adm-quiet);
+}
+.report-metric strong {
+  font-weight: 600;
+  letter-spacing: var(--ls-n4);
+  color: var(--ink);
+  font-size: clamp(var(--fs-28), 2.6cqi, var(--fs-36));
+  line-height: var(--lh-120);
+}
+.metric-value {
+  justify-content: space-between;
+}
+.metric-mini {
+  width: 44%;
+  height: 30px;
+  display: flex;
+  justify-content: end;
+  align-items: end;
+  column-gap: var(--space-px);
+  min-width: 0;
+  overflow: hidden;
+}
+.metric-mini[data-dense] {
+  column-gap: 0;
+}
+.metric-mini i {
+  flex: 1 0 0;
+  border-radius: var(--r-2) var(--r-2) 0 0;
+  background: color-mix(in srgb, var(--series) 65%, transparent);
+  max-width: 8px;
+}
+.report-footnote {
+  font-size: var(--fs-12);
+  line-height: var(--lh-140);
+  min-height: 22px;
+  flex-wrap: wrap;
+}
+.report-change {
+  gap: var(--space-1);
+  color: var(--adm-quiet);
+  font-weight: 600;
+  font-size: var(--fs-12);
+}
+.report-change[data-direction="1"] {
+  color: var(--adm-data-b);
+}
+.report-change[data-direction="-1"] {
+  color: var(--adm-data-d);
+}
+.trend-panel .report-legend {
+  margin-top: var(--space-3-5);
+}
+.report-plot {
+  position: relative;
+  flex: 1;
+  margin: var(--space-7) var(--space-1) var(--space-8) var(--space-9);
+  min-height: 156px;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+.plot-grid,
+.plot-track,
+.plot-grid > span {
+  position: absolute;
+  inset: 0;
+}
+.plot-grid {
+  pointer-events: none;
+  font-size: var(--fs-12);
+  color: var(--adm-quiet);
+}
+.plot-grid > span {
+  top: auto;
+  border-top: 1px dashed var(--adm-stroke);
+}
+.plot-grid > span:first-child {
+  border-top-style: solid;
+}
+.plot-grid > :where(span) b {
+  font-weight: 400;
+  position: absolute;
+  right: calc(100% + var(--space-2-5));
+  transform: translateY(-50%);
+}
+.plot-grid > small {
+  font-size: var(--fs-12);
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.report-plot:not([data-few]) .plot-grid [data-tick="end"] {
+  transform: translateX(-100%);
+}
+.report-plot:not([data-few]) .plot-grid [data-tick="start"] {
+  transform: none;
+}
+.plot-track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.plot-track .plot-day {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  position: relative;
+  min-width: 0;
+  outline-offset: 1px;
+  text-decoration: none;
+  border-radius: var(--r-6) var(--r-6) 0 0;
+}
+.plot-track .plot-day:is(:hover, :focus-visible) {
+  background: var(--adm-shade);
+}
+.plot-track .plot-day:focus-visible {
+  outline: 2px solid var(--signal);
+}
+.plot-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  width: min(64%, 38px);
+  height: 100%;
+  pointer-events: none;
+  position: relative;
+  align-items: center;
+}
+.report-plot[data-dense] .plot-stack {
+  width: 76%;
+}
+.plot-stack i {
+  width: 100%;
+  flex: none;
+  background: linear-gradient(0deg, var(--series), color-mix(in srgb, var(--series) 84%, var(--adm-surface)));
+  border-radius: var(--r-2);
+  opacity: 0.8;
+}
+.plot-stack > b {
+  position: absolute;
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-12);
+  line-height: var(--lh-140);
+  color: var(--ink-body);
+  font-weight: 550;
+}
+.plot-day[data-current] .plot-stack i {
+  opacity: 1;
+}
+.plot-day[data-current] .plot-stack b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.plot-day[data-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  max-width: 42px;
+  border-bottom: 2px solid var(--ink-body);
+}
+.plot-inspector {
+  min-height: 44px;
+  margin-top: var(--space-3);
+  border-radius: var(--r-10);
+  background: var(--adm-shade);
+  padding: var(--space-2-5) var(--space-3);
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+}
+.plot-inspector:is(:hover, :focus-visible) {
+  background: var(--signal-wash);
+}
+.plot-inspector time {
+  font-size: var(--fs-13);
+  font-weight: 550;
+  color: var(--ink);
+  gap: var(--space-2);
+}
+.plot-inspector time span {
+  font-size: var(--fs-12);
+  font-weight: 500;
+  color: var(--adm-quiet);
+}
+.plot-inspector > span:last-child {
+  margin-inline-start: auto;
+  font-size: var(--fs-12);
+  gap: var(--space-1);
+}
+.plot-inspector .report-legend-key {
+  font-size: var(--fs-12);
+  gap: var(--space-1-5);
+}
+.plot-inspector .report-legend-key i {
+  width: 8px;
+  height: 8px;
+}
+.reach-panel {
+  display: flex;
+  flex-direction: column;
+}
+.reach-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.reach-list a {
+  min-height: 46px;
+  font-size: var(--fs-13);
+  align-items: center;
+}
+.reach-list li b {
+  font-weight: 500;
+  background: var(--adm-shade);
+  border-radius: var(--r-6);
+  padding: var(--space-1);
+}
+.reach-list li:first-child b {
+  background: color-mix(in srgb, var(--adm-data-a) 10%, transparent);
+  color: var(--adm-data-a);
+}
+.reach-list span {
+  display: block;
+  margin: 0;
+  line-height: var(--lh-150);
+  font-weight: 500;
+}
+.reach-list i {
+  display: block;
+  height: 4px;
+  background: var(--adm-data-a);
+  border-radius: var(--r-full);
+  margin-top: var(--space-1-5);
+}
+.reach-list strong {
+  font-weight: 550;
+  min-width: 44px;
+  text-align: end;
+}
+.report-method {
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.report-method p {
+  display: inline;
+  padding: 0;
+  font-size: var(--fs-12);
+  color: var(--adm-quiet);
+  line-height: var(--lh-160);
+  margin: 0;
+}
+.report-data-controls label {
+  color: var(--ink-body);
+  font-size: var(--fs-13);
+  gap: var(--space-2);
+  cursor: pointer;
+  min-height: 32px;
+}
+.daily-counts td > .daily-figure {
+  color: var(--ink);
+  font-weight: 550;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: end;
+  min-width: 34px;
+  min-height: 34px;
+}
+.daily-counts td > .daily-figure:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  color: var(--series);
+}
+.daily-zero {
+  color: var(--adm-quiet);
+}
+@container admin-content (width < 1150px) {
+  .report-metric {
+    padding: var(--space-4) var(--space-4-5);
+  }
+  .report-analysis .report-columns {
+    grid-template-columns: minmax(0, 1.78fr) minmax(290px, 1fr);
+  }
+  .report-analysis .plot-inspector {
+    gap: var(--space-2);
+  }
+}
+@container admin-content (width < 946px) {
+  .report-metric {
+    padding: var(--space-3-5);
+  }
+  .report-analysis .report-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metric-mini {
+    width: 38%;
+  }
+}
+@container admin-content (width < 760px) {
+  .report-period > div:first-child span,
+  .report-period > div:first-child svg {
+    display: none;
+  }
+  .report-analysis .report-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .report-metric:nth-child(odd)::before {
+    display: none;
+  }
+  .report-metric:nth-child(n + 3) {
+    border-top: 1px solid var(--adm-stroke);
+  }
+  .plot-grid > small[data-tick="odd"] {
+    display: none;
+  }
+  .report-method {
+    gap: var(--space-2);
+  }
+  .daily-counts td > .daily-figure {
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+}
+@container admin-content (width < 556px) {
+  .report-analysis .report-period {
+    gap: var(--space-1-5);
+  }
+  .report-period strong {
+    font-size: var(--fs-12);
+  }
+  .report-data-controls > .adm-select {
+    width: 110px;
+  }
+  .report-metric {
+    padding: var(--space-3-5);
+    gap: var(--space-1-5);
+  }
+  .report-metric .report-label {
+    font-size: var(--fs-13);
+  }
+  .report-metric strong {
+    font-size: var(--fs-24);
+  }
+  .report-analysis .report-plot {
+    margin-inline: var(--space-7) var(--space-1-5);
+  }
+  .report-analysis .plot-inspector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-2);
+  }
+  .plot-inspector time {
+    grid-area: 1 / 1;
+  }
+  .plot-inspector > span:last-child {
+    grid-area: 1 / 2;
+    font-size: var(--fs-12);
+  }
+  .plot-inspector time span {
+    display: none;
+  }
+  .plot-grid,
+  .plot-grid > small {
+    font-size: var(--fs-11);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .report-metric,
+  .plot-track .plot-day,
+  .band-row .plot-day,
+  .plot-inspector {
+    transition: background-color var(--dur-200);
+  }
+  .plot-stack i,
+  .metric-mini i {
+    transition:
+      height var(--dur-400) var(--easing-out),
+      opacity var(--dur-150),
+      background-color var(--dur-200);
+  }
+  .plot-stack b {
+    transition: bottom var(--dur-400) var(--easing-out);
+  }
+  .plot-track:has(.plot-day:hover, .plot-day:focus-visible) .plot-day:not([data-current]) i {
+    opacity: 0.55;
+  }
+  .reach-list i {
+    transition: width var(--dur-400) var(--easing-out);
+  }
+  .report-metric .report-label > svg:last-child {
+    transition: translate var(--dur-200) var(--easing-out);
+  }
+  .report-metric:is(:hover, :focus-visible) .report-label > svg:last-child {
+    translate: var(--space-1) 0;
+  }
+}
+.report-data-controls {
+  gap: var(--space-4);
+  flex: none;
+}
+.report-data-controls .adm-select {
+  width: 132px;
+}
+.report-analysis .report-columns[data-single] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.report-method a.report-open,
+.report-analysis .report-empty a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: var(--fs-12);
+}
+.report-method a.report-open:hover,
+.report-analysis .report-empty a:hover {
+  color: var(--ink);
+}
+.metric-value small {
+  font-size: var(--fs-12);
+  line-height: var(--lh-140);
+  text-align: end;
+}
+.trend-panel[data-short] {
+  min-height: 0;
+}
+.band-row {
+  display: grid;
+  grid-template-columns: minmax(105px, 16%) repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-7);
+  min-height: 54px;
+  border-block-end: 1px solid var(--adm-stroke);
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}
+.band-label {
+  color: var(--adm-quiet);
+  font-size: var(--fs-12);
+}
+.band-row a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--ink-body);
+  min-height: 44px;
+}
+.band-row .plot-day:hover,
+.band-row a.daily-figure:hover b {
+  color: var(--adm-data-a);
+}
+.band-row a svg {
+  color: var(--adm-quiet);
+}
+.band-row a.daily-figure span {
+  display: block;
+  background: var(--adm-shade);
+  flex: 1;
+  height: 10px;
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+.band-row .daily-figure i {
+  display: block;
+  background: var(--series);
+  height: 100%;
+  border-radius: var(--r-full);
+}
+.band-row a.daily-figure b {
+  min-width: 40px;
+  text-align: end;
+  color: var(--ink);
+  font-weight: 580;
+  font-size: var(--fs-14);
+}
+.daily-bands p {
+  font-size: var(--fs-12);
+  color: var(--adm-quiet);
+  margin: var(--space-4) 0 0;
+}
+.report-analysis .report-empty h2 {
+  color: var(--ink);
+  font-weight: 550;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .band-row i {
+    transition: width var(--dur-400) var(--easing-out);
+  }
+}
+@container admin-content (width < 1060px) {
+  .report-period > div:first-child > span {
+    display: none;
+  }
+}
+@container admin-content (width < 760px) {
+  .band-row {
+    gap: var(--space-3);
+  }
+  .report-analysis {
+    gap: var(--space-4);
+  }
+  .report-analysis .report-period {
+    gap: var(--space-3);
+  }
+}
+@container admin-content (width < 556px) {
+  .band-row {
+    grid-template-columns: 78px repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    font-size: var(--fs-12);
+  }
+  .band-row .plot-day svg {
+    display: none;
+  }
+  .band-row a.daily-figure b {
+    min-width: 0;
+    font-size: var(--fs-13);
+  }
+  .report-data-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .report-analysis .report-period > div:first-child > span {
+    display: inline;
+    font-size: var(--fs-11);
+    margin: 0;
+  }
+  .report-analysis .report-period > div:first-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .report-data-controls:not(:has(label)) {
+    width: auto;
+  }
+  .report-period:not(:has(label)) > div:first-child {
+    width: auto;
+  }
+  .report-period:not(:has(label)) > div:first-child > span {
+    display: none;
+  }
+  .report-method {
+    gap: var(--space-2);
+  }
+  .report-analysis .metric-value small {
+    display: none;
+  }
+  .band-row .report-legend-key {
+    gap: var(--space-1);
+  }
+  .band-row a.daily-figure span {
+    height: 7px;
+  }
+}
+@container admin-content (width < 420px) {
+  .report-analysis .report-period > div:first-child > span {
+    display: none;
+  }
+}

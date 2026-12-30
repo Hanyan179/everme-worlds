@@ -1,0 +1,49 @@
+.scene-dependencies {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-height: 37dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  gap: var(--space-1);
+  padding: var(--space-1);
+}
+.scene-dependencies a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink);
+  background: var(--adm-shade);
+  padding: var(--space-3);
+  text-decoration: none;
+  font-size: var(--fs-14);
+  line-height: var(--lh-140);
+  overflow-wrap: anywhere;
+  border-radius: var(--r-10);
+}
+.scene-dependencies svg,
+.adm-table .scene-count .scene-count-open {
+  color: var(--adm-nav-accent);
+}
+.scene-dependencies a:is(:focus-visible, :hover) {
+  background: var(--adm-nav-current);
+}
+.adm-table .scene-count .scene-count-open {
+  padding-inline: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+@container admin-content (740px <= width < 940px) {
+  .adm-sheet .adm-table-wrap .adm-table.scene-taxonomy :is(th, td) {
+    padding-inline: var(--space-2);
+  }
+  .adm-sheet .adm-table.scene-taxonomy th:not(:first-child) {
+    white-space: normal;
+    line-height: var(--lh-140);
+    min-width: 4em;
+  }
+  .adm-table.scene-taxonomy .adm-cell-title {
+    min-width: 130px;
+    overflow-wrap: anywhere;
+  }
+}

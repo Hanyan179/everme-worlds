@@ -1,0 +1,38 @@
+/* 提示沿用后台黑白配色，不拦截指针或键盘交互。 */
+.adm-tip {
+	position: fixed;
+	z-index: var(--z-toast);
+	box-sizing: border-box;
+	max-width: 320px;
+	padding: var(--space-1-5) var(--space-2-5);
+	background: var(--veil-3);
+	border: 1px solid var(--line);
+	color: var(--ink);
+	font-family: var(--admin-ui-font);
+	font-size: var(--fs-12);
+	line-height: var(--lh-150);
+	pointer-events: none;
+	opacity: 0;
+}
+
+.adm-tip[data-ready] {
+	animation: adm-tip-in var(--dur-150) var(--easing-out) forwards;
+}
+
+@keyframes adm-tip-in {
+	from {
+		opacity: 0;
+		transform: translateY(-2px);
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.adm-tip[data-ready] {
+		animation: none;
+		opacity: 1;
+	}
+}

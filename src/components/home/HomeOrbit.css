@@ -1,0 +1,276 @@
+/* 首頁門面（home/HomeOrbit）：一整個畫面，土星與衛星在 3D 背景裡，這裡只有浮在衛星旁邊的字 */
+
+.horbit {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  /* 又寬又矮的橫式（手機橫拿、摺疊機外螢幕橫拿）見檔尾：撐到 560 會多出一截可以捲 */
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.horbit-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 位置每幀由 JS 寫進 transform；透明度也是 JS 給，這裡只負責淡入淡出的速度 */
+.horbit-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  /* 每一行只有自己的寬，對齊由 JS 照衛星的位置連續地推（HomeOrbit 的 frame） */
+  justify-items: start;
+  gap: var(--space-1);
+  width: max-content;
+  max-width: 240px;
+  font-family: var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-300) ease;
+}
+
+.horbit-label.is-on {
+  pointer-events: auto;
+}
+
+/* 有 3D 時字卡的淡入淡出由 JS 照同一個轉場算好再寫（HomeOrbit 的 frame、lib/cssTransition），
+   元素本身不帶 transition：目標每一幀都在變，交給 CSS 會每一幀都重建轉場。
+   平面版（.is-flat）照舊用上面那條，切過去時的淡入不變 */
+.horbit:not(.is-flat) .horbit-label {
+  transition: none;
+}
+
+.horbit-label:focus-visible {
+  outline: 1px solid var(--ink-muted);
+  outline-offset: 6px;
+  opacity: 1;
+}
+
+.horbit-label .l1 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.horbit-label .zh {
+  font-size: var(--fs-20);
+  font-weight: 600;
+  line-height: var(--lh-120);
+}
+
+.horbit-label .en {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-18);
+  color: var(--signal);
+}
+
+.horbit-label .line {
+  font-size: var(--fs-13);
+  line-height: var(--lh-150);
+  color: var(--ink-muted);
+}
+
+.horbit-label .n {
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-4);
+  color: var(--ink-subtle);
+}
+
+/* 每顆衛星旁常駐的小標註（像星圖上的標註）：位置與透明度一樣由 JS 每幀寫。
+   字卡浮出來時它淡出讓位；還沒收到第一幀位置前是透明的，不會先閃在左上角 */
+.horbit-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* 點擊區比字大一圈，手機上點得到；視覺上不變 */
+  padding: var(--space-1) var(--space-2);
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2));
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-18);
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-300) ease,
+    color var(--dur-200) ease;
+}
+
+.horbit-tag.is-on {
+  pointer-events: auto;
+}
+
+/* 字卡與標註畫進 3D 那張 canvas 時（store/canvasLabels）：canvas 在這一片底下，讓滑鼠穿過去才點得到 */
+.horbit.is-drawn {
+  pointer-events: none;
+}
+
+/* 上面還有外框兩層（layout/AppShell 的內容容器 z-index 10 與 main）也要讓開。容器裡的導覽列等其他東西
+   照常點得到：還原那條包在 :where() 裡（特異性 0），本來就寫了 pointer-events 的元素照它自己的 */
+.main-content-container:has(> main .horbit.is-drawn),
+.main-content-container:has(> main .horbit.is-drawn) > main {
+  pointer-events: none;
+}
+
+:where(.main-content-container:has(> main .horbit.is-drawn)) > :where(:not(main)) {
+  pointer-events: auto;
+}
+
+/* canvas 裡的字卡與標註：畫的是元素本身，位置與淡入淡出由 3D 那邊做（lib/labelOverlay），這裡一直是不透明的。
+   標註顏色的轉場留著：滑過去變色時瀏覽器重畫，3D 那邊收到新的快照 */
+.horbit-tag.is-drawn {
+  opacity: 1;
+  transition: color var(--dur-200) ease;
+}
+
+.horbit-label.is-drawn {
+  opacity: 1;
+  transition: none;
+}
+
+/* 鍵盤停在看不見的那份連結（.horbit-proxy）時，外框畫在這張字卡上。快照只拍得到元素本身的框，
+   所以外圍多留 8px，外框（上面 :focus-visible 那條：外推 6px、粗 1px）往內縮 2px，
+   落在跟 DOM 版同一個位置；margin 抵掉 padding，內容的位置與換行不變。
+   只在這時候加：平常加的話，滑鼠點得到的範圍會比 DOM 版大一圈 */
+.horbit-label.is-drawn.is-focus {
+  max-width: calc(240px + 2 * var(--space-2));
+  padding: var(--space-2);
+  margin: calc(-1 * var(--space-2));
+  outline: 1px solid var(--ink-muted);
+  outline-offset: -2px;
+}
+
+.horbit-tag:hover {
+  color: var(--signal);
+}
+
+.horbit.is-flat .horbit-tag {
+  display: none;
+}
+
+/* 沒有 3D（手機、沒有硬體加速）：五個連結直接排成一欄。
+   位置與透明度原本是 JS 寫在 style 上的，只有 !important 蓋得過 inline style */
+.horbit.is-flat .horbit-labels {
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-20) var(--space-6);
+}
+
+.horbit.is-flat .horbit-label {
+  position: static;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+.horbit.is-flat .horbit-label > * {
+  translate: none !important;
+}
+
+@media (max-height: 519px) and (orientation: landscape) {
+  .horbit {
+    min-height: 0;
+  }
+}
+
+/* ── 摺疊機摺起來：另一半是五個分區的目錄（像攤開的書，一頁插圖一頁目錄） ──
+   浮動字卡藏起來（連鍵盤也跳過），目錄就是這裡的導覽；衛星旁的小標註照常掛著 */
+.horbit.is-folded .horbit-label {
+  visibility: hidden;
+}
+
+.horbit-index {
+  /* 書本式：左邊讓出外圈軌道越過摺痕的那一段，衛星的標註經過時不撞到目錄 */
+  --fold-index-w: min(270px, calc(env(viewport-segment-width 1 0, 50vw) - var(--space-24) - var(--space-16)));
+}
+
+.horbit-index-a {
+  display: grid;
+  grid-template-columns: var(--space-8) auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px dotted var(--line);
+  font-family: var(--serif);
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color var(--dur-200) ease;
+}
+
+.horbit-index-a .no {
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  color: var(--ink-subtle);
+  transition: color var(--dur-200) ease;
+}
+
+.horbit-index-a .zh {
+  font-size: var(--fs-18);
+  font-weight: 600;
+  line-height: var(--lh-120);
+}
+
+.horbit-index-a .en {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-18);
+  color: var(--ink-subtle);
+  transition: color var(--dur-200) ease;
+}
+
+/* 最新一則：收著，靠近那顆衛星（或滑過、聚焦這一列）才展開 */
+.horbit-index-a .more {
+  display: grid;
+  grid-template-rows: 0fr;
+  grid-column: 2 / -1;
+  transition: grid-template-rows var(--dur-300) var(--easing-out);
+}
+
+.horbit-index-a .more > span {
+  display: grid;
+  gap: var(--space-1);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.horbit-index-a .line {
+  padding-top: var(--space-1-5);
+  font-size: var(--fs-13);
+  line-height: var(--lh-150);
+  color: var(--ink-muted);
+}
+
+.horbit-index-a .n {
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-4);
+  color: var(--ink-subtle);
+}
+
+.horbit-index li.is-on .horbit-index-a {
+  color: var(--ink);
+}
+
+.horbit-index li.is-on .more {
+  grid-template-rows: 1fr;
+}
+
+.horbit-index li:is(.is-on, .is-hint) :is(.no, .en) {
+  color: var(--signal);
+}
+
+.horbit-index-a:focus-visible {
+  outline: 1px solid var(--ink-muted);
+  outline-offset: 4px;
+}

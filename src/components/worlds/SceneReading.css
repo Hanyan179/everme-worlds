@@ -1,0 +1,884 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The middle control follows one item. Travel stays on the right, where it
+   cannot be mistaken for paging through the collection. */
+.earth-landscape .collection[data-active='false'] .collection-index.reading-bar {
+  box-sizing: border-box;
+  width: clamp(360px, 36vw, 548px);
+  max-width: min(44vw, calc(100vw - 424px));
+  bottom: calc(var(--bottom) - 9px);
+  height: 62px;
+  padding: 0 8px;
+  gap: 1px;
+  color: var(--note-ink);
+  border: 1px solid var(--note-border);
+  border-radius: 21px;
+  text-shadow: none;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--chapter-color) 8%, transparent), transparent 64%),
+    color-mix(in srgb, var(--note-glass) 89%, transparent);
+  backdrop-filter: blur(19px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 6px 28px rgb(0 11 14 / 12%);
+}
+.earth-landscape .collection[data-active='false'] .reading-bar button:not(.reading-invitation) {
+  height: 44px;
+  min-width: 44px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  color: inherit;
+  transition:
+    color 0.18s,
+    background 0.18s;
+}
+.earth-landscape .collection .reading-bar button:is(:hover, :focus-visible) {
+  background: var(--note-soft);
+  color: var(--chapter-color);
+  outline-offset: -2px;
+}
+.earth-landscape .collection .reading-bar button.reading-invitation {
+  border-radius: 13px;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 12px;
+  padding: 0 9px;
+  height: 52px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.earth-landscape .reading-bar .reading-invitation > svg {
+  flex: none;
+  color: var(--chapter-color);
+  stroke-width: 1.6;
+}
+.earth-landscape .collection .reading-bar .reading-invitation > span.reading-teaser {
+  flex: auto;
+  min-width: 0;
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.reading-bar .reading-teaser small {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  justify-content: space-between;
+  font: 500 12px/1.42 var(--sans);
+  color: var(--chapter-color);
+  letter-spacing: 0.045em;
+}
+.reading-bar .reading-teaser b {
+  font: 400 11px/1.42 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.045em;
+  color: var(--note-muted);
+  flex: none;
+}
+.reading-bar .reading-teaser strong {
+  display: block;
+  font: 500 15px/1.43 var(--serif);
+  letter-spacing: 0.018em;
+}
+.reading-teaser :is(strong, small > span),
+.reading-pages button span,
+.reading-tools > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.reading-bar .reading-catalog {
+  position: relative;
+  margin-left: 5px;
+}
+.reading-bar .reading-catalog::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  height: 21px;
+  border-left: 1px solid var(--note-border);
+}
+
+.earth-landscape:has(.scene-reading) .walk-control {
+  visibility: hidden;
+}
+.earth-landscape .collection .note-body {
+  scrollbar-gutter: stable;
+  user-select: text;
+  -webkit-user-select: text;
+  overflow-wrap: anywhere;
+  border-radius: 3px;
+  scroll-padding: 12px;
+}
+.earth-landscape .collection .note-body:focus-visible {
+  outline: 1px solid var(--chapter-color);
+  outline-offset: 3px;
+}
+.earth-landscape .scene-note-content .collection-meta {
+  position: relative;
+}
+.earth-landscape .scene-note-content .collection-meta::after,
+.reading-paper .reading-tools::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -8px;
+  height: 2px;
+  background: var(--chapter-color);
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+}
+.earth-landscape .collection .scene-note .note-body .scene-moment .mo-text {
+  white-space: pre-wrap;
+  font: 400 17px/1.8 var(--serif);
+  color: var(--note-ink);
+}
+.earth-landscape .collection .scene-note .note-body .scene-moment[data-brief] .mo-text {
+  font-size: clamp(19px, 1.48vw, 24px);
+}
+.scene-moment .mo-text {
+  text-shadow: none;
+}
+.scene-moment :is(.mo-embed, .mo-filters) {
+  text-shadow: none;
+  color: inherit;
+}
+.earth-landscape .scene-moment {
+  --ink: var(--note-ink);
+  --line-strong: var(--note-border);
+  --ink-subtle: var(--note-muted);
+  --signal: var(--chapter-color);
+}
+.earth-landscape .collection .scene-note-content footer button.collection-source + a.collection-source {
+  background: transparent;
+  box-shadow: none;
+  color: var(--note-muted);
+  font: 400 13px var(--sans);
+  margin-right: auto;
+  min-width: 0;
+  padding: 0 6px;
+  gap: 4px;
+}
+.earth-landscape
+  .collection
+  .scene-note-content
+  footer
+  button.collection-source
+  + a.collection-source:is(:hover, :focus-visible) {
+  color: var(--note-ink);
+  box-shadow: none;
+  transform: none;
+}
+.earth-landscape .collection .scene-note-content footer > div {
+  flex: none;
+  gap: 6px;
+}
+.earth-landscape .collection .scene-note-content footer > div button,
+.earth-landscape .collection .scene-note-content .collection-meta button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.earth-landscape .collection dialog.index-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: min(88dvh, 850px);
+  overflow: hidden;
+}
+/* Filtering changes the list's lower edge. The focused search field
+   and the title keep their position, even with just one result. */
+.earth-landscape .collection dialog.index-sheet[open]:has(.collection-find):where(:not([data-whale-list])) {
+  --top-inset: max(6dvh, env(safe-area-inset-top), calc(50dvh - 425px));
+  top: var(--top-inset);
+  bottom: auto;
+  margin-block: 0;
+  max-height: min(850px, calc(100dvh - var(--top-inset) * 2));
+}
+.earth-landscape .collection .index-sheet header h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+.earth-landscape .collection .index-sheet header h2 > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.earth-landscape .collection .index-sheet header small {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.earth-landscape .collection dialog.index-sheet :is(header, .collection-find) {
+  flex-shrink: 0;
+}
+.earth-landscape .collection dialog.index-sheet .collection-sheet-list {
+  min-height: 0;
+  scroll-padding-block: 6px;
+}
+.earth-landscape .collection dialog.index-sheet .collection-row {
+  min-height: 52px;
+  text-align: left;
+}
+.earth-landscape .collection dialog.index-sheet .collection-row[aria-current] {
+  color: var(--chapter-color);
+}
+.earth-landscape .collection dialog.index-sheet .collection-row span {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+}
+.reading-veil {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: var(--z-overlay);
+  background: rgb(6 22 31 / 43%);
+  backdrop-filter: blur(15px) saturate(0.89);
+}
+.reading-paper {
+  --leaf: #faf9f5;
+  --chapter-color: #8a6735;
+  --ink: #222f32;
+  --ink-subtle: #596468;
+  --line: #dcded6;
+  --margin: clamp(28px, 5.5vw, 84px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  color-scheme: light;
+  background: var(--leaf);
+  width: min(858px, 94vw);
+  height: min(88dvh, 1050px);
+  min-height: 0;
+  border-radius: 23px;
+  box-shadow: 0 34px 120px rgb(3 19 29 / 31%);
+  color: var(--ink);
+  text-align: left;
+  overflow: hidden;
+  user-select: text;
+}
+.reading-paper .reading-page {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding: 24px;
+  touch-action: pan-y pinch-zoom;
+}
+.reading-page .personal-page {
+  padding: clamp(24px, 4vh, 50px) var(--margin) 64px;
+  --ground: var(--leaf);
+  --signal: #855820;
+  --accent: #795228;
+  --ink-soft: #495657;
+  --ink-strong: #17292b;
+}
+.reading-page .reading-text,
+.reading-page .scene-moment .mo-text {
+  font: 400 clamp(18px, 1.52vw, 23px)/1.95 var(--serif);
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+.reading-page .personal-page > small,
+.reading-chapters,
+.reading-credit {
+  font: 14px/1.6 var(--sans);
+  color: var(--ink-subtle);
+}
+.reading-chapters,
+.reading-tools,
+.reading-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.reading-chapters select {
+  width: auto;
+  max-width: 10em;
+  font: inherit;
+  min-height: 40px;
+  background: transparent;
+  color: var(--chapter-color);
+  border: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.reading-tools,
+.reading-pages {
+  position: relative;
+  flex: none;
+  padding: 10px clamp(18px, 3vw, 38px);
+  border-bottom: 1px solid var(--line);
+  font: 400 14px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-subtle);
+}
+.reading-paper .reading-tools::after {
+  bottom: -1px;
+}
+.reading-paper :is(.reading-tools, .reading-pages) :is(button, a) {
+  flex: none;
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  min-height: 44px;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.reading-paper :is(.reading-tools, .reading-pages) :is(button, a):hover {
+  color: var(--chapter-color);
+}
+.reading-paper .reading-tools > span {
+  color: var(--chapter-color);
+  font: 16px/1.5 var(--serif);
+}
+.reading-paper .reading-pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  padding-block: 7px;
+}
+.reading-pages button:last-child {
+  justify-content: flex-end;
+}
+.reading-pages button span {
+  font: 14px/1.6 var(--serif);
+  color: var(--ink-subtle);
+  padding-inline-end: 4px;
+}
+.reading-paper :focus-visible {
+  outline: 2px solid #906b3a;
+  outline-offset: 2px;
+}
+.reading-paper .reading-page:focus-visible {
+  outline-offset: -3px;
+}
+.reading-page .post-content :is(img, iframe, video, canvas) {
+  max-width: 100%;
+}
+.reading-page .post-content {
+  overflow-wrap: anywhere;
+  color: var(--ink-body);
+  background: none;
+  text-shadow: none;
+}
+.reading-paper .post-content :is(h1, h2, h3, h4, p, li, blockquote) {
+  color: var(--ink-body);
+  text-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reading-paper {
+    animation: page-unfold 0.32s var(--easing-out) both;
+  }
+  .reading-copy,
+  .reading-page .personal-page {
+    animation: read-in 0.24s var(--easing-out) both;
+  }
+  @keyframes read-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 960px), (max-aspect-ratio: 47/50) {
+  .earth-landscape .collection[data-active='false'] .collection-index.reading-bar {
+    width: min(440px, 43vw);
+    max-width: none;
+  }
+  .earth-landscape .collection .reading-bar button.reading-invitation {
+    gap: 7px;
+    padding: 0 6px;
+  }
+  .reading-bar .reading-invitation > svg {
+    display: none;
+  }
+  .earth-landscape .collection .scene-note-content footer button.collection-source {
+    padding-inline: 13px;
+  }
+  .earth-landscape .collection .scene-note-content footer > div {
+    gap: 3px;
+  }
+}
+@media (max-width: 735px), (max-aspect-ratio: 47/50) {
+  .earth-landscape .landscape-controls:has(.reading-bar) .open-journey {
+    bottom: calc(var(--bottom) + 82px);
+    left: var(--edge);
+  }
+  .earth-landscape:has(.reading-bar) .landscape-caption h1:not([style]) {
+    bottom: calc(var(--bottom) + 132px);
+  }
+  .earth-landscape .landscape-controls:has(.collection .reading-bar) .walk-control {
+    bottom: calc(var(--bottom) + 82px);
+  }
+  .earth-landscape .collection[data-active='false'] .collection-index.reading-bar {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: var(--bottom);
+    width: min(480px, calc(100% - var(--edge) * 2));
+    height: 59px;
+    border-radius: 19px;
+    padding: 0 5px;
+  }
+  .earth-landscape .collection[data-active='false'] .reading-bar button.reading-invitation {
+    padding-inline: 5px;
+    min-width: 0;
+  }
+  .earth-landscape .reading-bar .reading-teaser small {
+    font-size: 11px;
+    gap: 7px;
+    letter-spacing: 0.012em;
+  }
+  .reading-bar .reading-teaser strong {
+    font-size: 14px;
+  }
+  .earth-landscape .collection .scene-note .note-body .scene-moment[data-brief] .mo-text {
+    font-size: 18px;
+  }
+  .reading-paper {
+    --margin: max(22px, 5vw);
+    height: 100dvh;
+    width: 100vw;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .reading-tools > span,
+  .reading-pages button span {
+    display: none;
+  }
+  .reading-paper .reading-tools,
+  .reading-paper .reading-pages {
+    padding-block: 5px;
+    font-size: 13px;
+  }
+  .earth-landscape .collection dialog.index-sheet .collection-row {
+    gap: 8px;
+  }
+  .earth-landscape .collection dialog.index-sheet .collection-find input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 387px), (min-width: 655px) and (max-width: 800px) {
+  .earth-landscape .collection .scene-note-content footer button.collection-source + a.collection-source {
+    font-size: 0;
+    width: 44px;
+    justify-content: center;
+    align-self: center;
+    gap: 0;
+  }
+  .earth-landscape .collection .scene-note-content footer button.collection-source {
+    padding-inline: 10px;
+    gap: 5px;
+    min-width: 44px;
+  }
+}
+.reading-paper[data-kind='thought'] {
+  width: min(732px, 93vw);
+  height: auto;
+  max-height: min(86dvh, 960px);
+}
+.reading-paper[data-kind='thought'] .reading-page {
+  flex: 0 1 auto;
+}
+.reading-paper[data-kind='thought'] .personal-page {
+  padding-block: clamp(32px, 6vh, 72px);
+}
+.reading-paper[data-kind='thought'] .scene-moment .mo-text {
+  font-size: clamp(19px, 1.7vw, 25px);
+}
+.reading-paper[data-kind='thought'] .scene-moment[data-brief] .mo-text {
+  text-wrap: pretty;
+}
+@media (max-width: 735px), (max-aspect-ratio: 47/50) {
+  .reading-paper[data-kind='thought'] {
+    border-radius: 19px;
+    padding-block: 0;
+  }
+  .reading-paper[data-kind='thought'] .personal-page {
+    padding-block: clamp(26px, 5vh, 48px);
+  }
+}
+
+.earth-landscape .collection .collection-index.reading-bar::before {
+  content: none;
+}
+.earth-landscape .collection .reading-bar button.reading-invitation {
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.earth-landscape .collection .reading-bar button.reading-invitation > span {
+  overflow: hidden;
+}
+
+.earth-landscape .scene-note .note-body,
+.reading-paper .reading-page {
+  overflow-anchor: none;
+  overscroll-behavior-x: contain;
+}
+
+/* Let the two small counts travel with their whale. The entire animal
+   remains a target even when the label has crossed the edge of the lens. */
+.earth-landscape .collection .whale-sections {
+  width: auto;
+  min-height: 44px;
+  height: 44px;
+  border-radius: var(--r-full);
+  white-space: nowrap;
+  font: 500 var(--fs-12)/1.2 var(--sans);
+  color: #f0feff;
+}
+.whale-sections > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: 6px 10px;
+  border-radius: var(--r-full);
+  background: rgb(3 27 45 / 64%);
+  box-shadow: inset 0 0 0 1px rgb(191 240 255 / 29%);
+  backdrop-filter: blur(8px);
+  font-variant-numeric: tabular-nums;
+  transition: background 180ms;
+}
+.whale-sections b {
+  font-weight: 450;
+}
+.whale-sections:is(:hover, :focus-visible) > span {
+  background: rgb(4 41 64 / 95%);
+  box-shadow: inset 0 0 0 1px #bdf9fb;
+}
+.earth-landscape .collection .pod-filter {
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  padding: 3px;
+  background: var(--note-soft);
+  border-radius: var(--r-12);
+}
+.earth-landscape dialog.collection-sheet .pod-filter button {
+  flex: 1 0 auto;
+  font: 500 var(--fs-13)/1.4 var(--sans);
+  min-height: 36px;
+  color: var(--note-body);
+  gap: 5px;
+  padding: 0 8px;
+  border-radius: var(--r-10, 10px);
+}
+.earth-landscape .collection .pod-filter button:is(:hover, [aria-pressed='true']) {
+  background: color-mix(in srgb, var(--chapter-color) 20%, transparent);
+  color: var(--note-ink);
+}
+.earth-landscape .collection .pod-filter button[aria-pressed='true'] small {
+  color: var(--chapter-color);
+}
+.earth-landscape .collection .pod-filter button:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-height: 480px) {
+  .earth-landscape[data-look='look-night-drift'] dialog.index-sheet[open] {
+    padding-block: 9px;
+    gap: 5px;
+    max-height: calc(100dvh - 12px);
+  }
+}
+.earth-landscape[data-look='look-night-drift']:has(.walk-control[data-school]) .landscape-caption #landscape-title {
+  visibility: hidden;
+  pointer-events: none;
+}
+.earth-landscape[data-look='look-night-drift'] dialog.index-sheet::backdrop {
+  backdrop-filter: blur(1.5px);
+  background: rgb(0 10 24 / 19%);
+}
+.earth-landscape .collection .index-sheet button.follow-school {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  flex: none;
+  color: var(--chapter-color);
+  background: var(--note-soft);
+  border-radius: var(--r-12);
+  font-weight: 500;
+}
+.earth-landscape .collection .index-sheet button.follow-school:is(:hover,:focus-visible) {
+  background: color-mix(in srgb, var(--chapter-color) 22%, transparent);
+}
+@media (max-height: 480px) {
+  .earth-landscape[data-look='look-night-drift'] dialog.index-sheet[open] {
+    flex-wrap: nowrap;
+  }
+  .earth-landscape[data-look='look-night-drift'] dialog.index-sheet[open] :is(.collection-find,.pod-filter button,button.follow-school) {
+    min-height: 32px;
+  }
+}
+
+/* Without a graphics context the backing frame is deliberately empty.
+   The same reading buttons carry transparent poses from the 3D scene. */
+html.no-gpu .earth-landscape[data-look='look-night-drift'] .collection-targets {
+  display: block;
+}
+html.no-gpu .earth-landscape[data-look='look-night-drift'] .collection-target {
+  display: none;
+}
+html.no-gpu .earth-landscape:has(.walk-control[data-pod]) .collection-target.whale-sections,
+html.no-gpu .earth-landscape:has(.walk-control[data-school]) .collection-target[data-rest] {
+  display: flex;
+  visibility: visible;
+  transform: translate(-50%, -50%);
+}
+html.no-gpu .earth-landscape:has(.walk-control[data-pod]) .collection-target.whale-sections {
+  top: 42%;
+  left: 48%;
+  width: min(72vw, 110svh);
+  height: auto;
+  aspect-ratio: 128 / 45;
+  background: url('/worlds/low-power/echo-whale.webp') center / contain no-repeat;
+}
+html.no-gpu .earth-landscape:has(.walk-control[data-pod]) .collection-target[data-whale='1'] {
+  top: 18%;
+  left: 55%;
+  width: min(23vw, 35svh);
+  aspect-ratio: 704 / 300;
+  background-image: url('/worlds/low-power/echo-calf.webp');
+}
+html.no-gpu .earth-landscape:has(.walk-control[data-pod]) .whale-sections span {
+  position: absolute;
+  left: 56%;
+  top: 37%;
+}
+html.no-gpu .earth-landscape:has(.walk-control[data-pod]) [data-whale='1'] span {
+  left: 77%;
+  top: 51%;
+}
+html.no-gpu .earth-landscape:has(.walk-control[data-school]) .collection-target[data-rest] {
+  left: var(--lane, 49%);
+  top: var(--rise, 31%);
+  width: min(var(--bell-size, 14vw), 22svh);
+  height: auto;
+  aspect-ratio: 1.06;
+}
+html.no-gpu .earth-landscape:has(.walk-control[data-school]) .collection-target[data-rest]::before {
+  content: '';
+  position: absolute;
+  inset: -7% 0 auto;
+  aspect-ratio: 3 / 5;
+  background: url('/worlds/low-power/echo-bell.webp') center / contain no-repeat;
+  transform: rotate(var(--bank, -4deg));
+  filter: hue-rotate(var(--hue, 0deg));
+  pointer-events: none;
+}
+html.no-gpu .earth-landscape[data-look='look-night-drift'] [data-rest='1'] {
+  --lane: 24%;
+  --rise: 38%;
+  --bell-size: 10vw;
+  --bank: 18deg;
+}
+html.no-gpu .earth-landscape[data-look='look-night-drift'] [data-rest='2'] {
+  --lane: 72%;
+  --rise: 29%;
+  --bell-size: 9vw;
+  --bank: -17deg;
+}
+html.no-gpu .earth-landscape[data-look='look-night-drift'] [data-rest='3'] {
+  --lane: 35%;
+  --rise: 53%;
+  --bell-size: 7vw;
+  --bank: -10deg;
+}
+html.no-gpu .earth-landscape[data-look='look-night-drift'] [data-rest='4'] {
+  --lane: 66%;
+  --rise: 48%;
+  --bell-size: 6vw;
+  --bank: 12deg;
+}
+@media (max-aspect-ratio: 47/50) {
+  html.no-gpu .earth-landscape:has(.walk-control[data-pod]) .collection-target.whale-sections {
+    width: 87vw;
+    top: 40%;
+  }
+  html.no-gpu .earth-landscape:has(.walk-control[data-pod]) .collection-target[data-whale='1'] {
+    width: 36vw;
+    top: 24%;
+    left: 43%;
+  }
+  html.no-gpu .earth-landscape:has(.walk-control[data-school]) .collection-target[data-rest] {
+    width: calc(var(--bell-size, 14vw) * 1.73);
+  }
+}
+
+html.no-gpu .earth-landscape[data-look='look-night-drift'] [data-rest='5'] {
+  --lane: 50%;
+  --rise: 50%;
+  --bell-size: 6vw;
+  --bank: 5deg;
+}
+html.no-gpu .earth-landscape[data-look='look-night-drift'] [data-rest='6'] {
+  --lane: 83%;
+  --rise: 49%;
+  --bell-size: 6vw;
+  --bank: -8deg;
+}
+html.no-gpu .collection-target[data-color='1'] { --hue: 145deg; }
+html.no-gpu .collection-target[data-color='2'] { --hue: -41deg; }
+html.no-gpu .collection-target[data-color='3'] { --hue: 59deg; }
+html.no-gpu .collection-target[data-color='4'] { --hue: 190deg; }
+html.no-gpu .collection-targets[inert] .whale-sections > span { visibility: hidden; }
+html.no-gpu .collection-targets[inert] .collection-target[data-rest][aria-pressed='false'] { opacity: .42; }
+
+/* Direct picks sit next to their carrier. The full index is still
+   available from the reading bar, with its own filters and search. */
+.whale-sections em {
+  display: none;
+  max-width: min(22vw, 15em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-style: normal;
+}
+.whale-sections small {
+  color: #b6f4ff;
+  font: inherit;
+}
+.whale-sections:not([aria-haspopup]) em,
+.whale-sections:is(:hover, :focus-visible) em {
+  display: inline;
+}
+.earth-landscape:has(.index-sheet[data-whale-list][open]) :is(.landscape-caption, .landscape-quiet, .whale-sections > span, .landscape-edition),
+.earth-landscape[data-look="look-night-drift"]:has(.scene-reading) .whale-sections > span {
+  opacity: 0;
+}
+.earth-landscape .collection dialog.index-sheet[data-whale-list][open] {
+  --away: -10px 3px;
+  width: clamp(331px, 34vw, 465px);
+  max-width: 45vw;
+  max-height: min(77svh, calc(100dvh - 92px));
+  margin: auto auto auto var(--edge);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  gap: var(--space-1);
+}
+/* Hold the search field still while its matches change. The list
+   scrolls inside the same half-height sheet on a portrait screen. */
+.earth-landscape .collection dialog.index-sheet[data-whale-list][open]:has(.collection-find) {
+  height: min(77svh, calc(100dvh - var(--scene-nav-height)));
+}
+.earth-landscape[data-look="look-night-drift"] .collection dialog.index-sheet:not([open]) {
+  display: none;
+  transition: none;
+}
+.earth-landscape .collection dialog.index-sheet[data-whale-list]::backdrop {
+  background: linear-gradient(90deg, rgb(2 12 27 / 24%), transparent 66%);
+  backdrop-filter: none;
+}
+.earth-landscape .index-sheet[data-whale-list] header {
+  padding-left: var(--space-3);
+  gap: var(--space-3);
+}
+.earth-landscape .collection .index-sheet[data-whale-list] header button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.earth-landscape .index-sheet[data-whale-list] header h2 {
+  font: 500 var(--fs-14)/1.5 var(--sans);
+  color: var(--chapter-color);
+  letter-spacing: var(--ls-4);
+}
+.earth-landscape .index-sheet[data-whale-list] header small {
+  margin-left: var(--space-2);
+}
+.earth-landscape .index-sheet[data-whale-list] .collection-sheet-list {
+  min-height: 0;
+}
+.earth-landscape .collection .index-sheet[data-whale-list] button.collection-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2-5) var(--space-3);
+  min-height: 48px;
+  width: 100%;
+  text-align: left;
+}
+.earth-landscape .index-sheet[data-whale-list] .collection-row > :is(svg, small) {
+  flex: none;
+  color: var(--chapter-color);
+}
+.earth-landscape .collection dialog.index-sheet[data-whale-list] .collection-row .whale-entry {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.earth-landscape .index-sheet .whale-entry strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  font: 500 clamp(17px, 1.3vw, 20px)/1.45 var(--serif);
+  color: var(--note-ink);
+}
+.earth-landscape .index-sheet .whale-entry :is(strong, small) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: normal;
+}
+.earth-landscape .index-sheet .whale-entry small {
+  white-space: nowrap;
+  font-size: var(--fs-13);
+}
+.earth-landscape .collection .index-sheet[data-whale-list] button.follow-school {
+  font: 400 var(--fs-13) var(--sans);
+  margin-top: var(--space-1);
+}
+.earth-landscape .collection .index-sheet[data-whale-list] button.follow-school:not(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--note-body);
+}
+@media (max-aspect-ratio: 47/50), (max-width: 640px) and (min-height: 540px) {
+  .earth-landscape .collection dialog.index-sheet[data-whale-list][open] {
+    --away: 0 12px;
+    margin: auto auto max(var(--space-4), env(safe-area-inset-bottom));
+    width: min(530px, 92vw);
+    max-width: 100%;
+    max-height: 52svh;
+    padding: var(--space-2-5) var(--space-3);
+  }
+  .earth-landscape .collection .index-sheet[data-whale-list] button.collection-row {
+    padding-block: var(--space-2);
+  }
+  .earth-landscape .collection dialog.index-sheet[data-whale-list]::backdrop {
+    background: linear-gradient(transparent 38%, rgb(2 12 27 / 49%));
+  }
+}
+@media (max-height: 704px) {
+  .earth-landscape .index-sheet .whale-entry small {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  .earth-landscape .collection dialog.index-sheet[data-whale-list][open] {
+    max-height: calc(100dvh - 18px);
+    padding-block: var(--space-1-5);
+  }
+  .earth-landscape .collection .index-sheet[data-whale-list] button.collection-row {
+    min-height: 44px;
+    padding-block: var(--space-1);
+  }
+}

@@ -1,0 +1,243 @@
+.admin-layout .adm-sidebar-region {
+  background: var(--adm-rail);
+  border-color: var(--adm-stroke);
+  box-shadow: var(--adm-frame-shadow);
+}
+.admin-layout .adm-main {
+  background: var(--adm-desk);
+  border-color: var(--adm-stroke);
+  box-shadow: var(--adm-frame-shadow);
+}
+.adm-main > .adm-page {
+  padding: var(--space-7) clamp(var(--space-5), 2.4vw, var(--space-10)) var(--space-8);
+  gap: var(--space-6);
+}
+.adm-page .adm-head {
+  gap: var(--space-4);
+}
+.adm-head .adm-head-text {
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+.adm-head .adm-h1 {
+  font-size: var(--fs-24);
+  font-weight: 650;
+  letter-spacing: var(--ls-n2);
+  align-items: center;
+  gap: var(--space-2-5);
+  overflow-wrap: anywhere;
+}
+.adm-head .adm-title-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--ink-muted);
+}
+.adm-head .adm-head-text > .adm-caps {
+  color: var(--adm-quiet);
+  font-variant-numeric: tabular-nums;
+}
+.adm-workbar,
+.adm-bartools,
+.adm-trail,
+.adm-site-link,
+.adm-alert-link,
+.adm-subnav,
+.adm-subnav-link,
+.adm-jump-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.adm-workbar {
+  min-height: 58px;
+  padding: 0 clamp(var(--space-5), 2.4vw, var(--space-10));
+  border-radius: var(--r-20) var(--r-20) 0 0;
+  border-bottom: var(--space-px) solid var(--adm-stroke);
+  justify-content: space-between;
+  background: var(--adm-header);
+  backdrop-filter: blur(var(--blur-16));
+}
+.adm-trail {
+  font-size: var(--fs-13);
+  color: var(--adm-quiet);
+  min-width: 0;
+  white-space: nowrap;
+}
+.adm-trail strong {
+  color: var(--ink);
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adm-bartools {
+  flex-shrink: 0;
+  gap: var(--space-3);
+  color: var(--ink-body);
+}
+.adm-bartools .adm-quick-trigger {
+  font-size: var(--fs-13);
+  color: var(--adm-quiet);
+}
+.adm-bartools kbd {
+  background: var(--adm-shade);
+  padding: 0 var(--space-1-5);
+  border: 1px solid var(--adm-stroke);
+  border-radius: var(--r-6);
+  font-size: var(--fs-12);
+  font-family: var(--admin-ui-font);
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+}
+.adm-bartools :is(.adm-site-link, .adm-alert-link) {
+  color: var(--ink-body);
+  text-decoration: none;
+  font-size: var(--fs-13);
+  font-weight: 500;
+  min-height: 32px;
+  position: relative;
+}
+.adm-bartools .adm-alert-link {
+  justify-content: center;
+  min-width: 36px;
+  border-radius: var(--r-10);
+}
+.adm-bartools .adm-alert-link b {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  background: var(--adm-data-a);
+  color: var(--ground);
+  font-size: var(--fs-10);
+  font-weight: 650;
+  min-width: 16px;
+  line-height: var(--lh-150);
+  padding-inline: var(--space-1);
+  text-align: center;
+  border-radius: var(--r-full);
+  box-shadow: 0 0 0 2px var(--adm-header);
+}
+.adm-site-link::before {
+  content: "";
+  height: 16px;
+  border-left: 1px solid var(--line);
+  margin-right: var(--space-2);
+}
+.adm-bartools a:hover {
+  color: var(--signal);
+}
+.adm-bartools .adm-alert-link:hover {
+  background: var(--adm-shade);
+}
+.adm-mobilebar .adm-bartools {
+  margin-left: auto;
+  gap: var(--space-1);
+}
+.adm-subnav {
+  border-bottom: 1px solid var(--adm-stroke);
+  gap: var(--space-5);
+  padding: 0 clamp(var(--space-5), 2.4vw, var(--space-10));
+  background: var(--adm-raised);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.adm-subnav .adm-subnav-link {
+  flex: none;
+  min-height: 46px;
+  border-bottom: 2px solid transparent;
+  font-size: var(--fs-14);
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+.adm-subnav .adm-subnav-link:is(:hover, [data-current]) {
+  color: var(--ink);
+}
+.adm-subnav .adm-subnav-link[data-current] {
+  border-bottom-color: var(--signal);
+  font-weight: 600;
+}
+.adm-jump-results {
+  max-height: min(50dvh, 480px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.adm-jump-results .adm-jump-link {
+  border-radius: var(--r-10);
+  color: var(--ink-body);
+  text-decoration: none;
+  font-size: var(--fs-14);
+  gap: var(--space-3);
+  padding: var(--space-2-5) var(--space-3);
+  min-height: 44px;
+}
+.adm-jump-link > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.adm-jump-link small {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--adm-quiet);
+  font-size: var(--fs-12);
+}
+.adm-jump-link:is(:hover, :focus-visible),
+.adm-jump-results:not(:focus-within) .adm-jump-link:first-child {
+  background: var(--signal-wash);
+  color: var(--ink);
+}
+.adm-jump-link:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+@media (max-width: 768px) {
+  .adm-main > .adm-page {
+    padding: var(--space-5) var(--space-4) var(--space-8);
+    gap: var(--space-5);
+  }
+  .adm-head .adm-h1 {
+    font-size: var(--fs-22);
+  }
+  .adm-head .adm-head-actions {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .adm-subnav {
+    gap: var(--space-4);
+    padding: 0 var(--space-4);
+    border-radius: var(--r-16) var(--r-16) 0 0;
+  }
+  .adm-side .astryx-side-nav-item {
+    min-height: 44px;
+  }
+}
+
+/* Preserve the phone touch targets while fitting the desktop navigation on
+   shorter laptop screens. Tall menus can still scroll independently. */
+@media (min-width: 769px) and (max-height: 955px) {
+  .adm-sidebar-region .adm-side:not([data-collapsed]) .astryx-side-nav-item {
+    min-height: clamp(32px, calc((100dvh - 348px) / 17), 38px);
+    padding-block: var(--space-1);
+  }
+}
+@media (min-width: 769px) and (max-height: 859px) {
+  .adm-side .astryx-side-nav-section {
+    padding-block: 0;
+  }
+  .adm-side .astryx-side-nav-section:has([aria-controls^="adm-group-"]) > :first-child {
+    min-height: 28px;
+    height: 28px;
+  }
+  .adm-sidebar-region .adm-side:not([data-collapsed]) .astryx-side-nav-item {
+    min-height: clamp(30px, calc((100dvh - 280px) / 17), 35px);
+  }
+}
+@media (min-width: 769px) and (max-height: 755px) and (pointer: fine) {
+  .adm-sidebar-region .adm-side:not([data-collapsed]) .astryx-side-nav-item {
+    min-height: 28px;
+    padding-block: var(--space-0-5);
+  }
+  .adm-side .astryx-side-nav-section:has([aria-controls^="adm-group-"]) > :first-child {
+    height: 27px;
+    min-height: 27px;
+  }
+}

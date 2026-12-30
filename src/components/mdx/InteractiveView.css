@@ -1,0 +1,378 @@
+/* The official SDK's component CSS modules stay scoped. Its theme uses the site's existing tokens. */
+.ev-interactive {
+	--scale: 1;
+	--color-text: var(--ink);
+	--color-text-secondary: var(--ink-muted);
+	--color-ring: var(--ink-muted);
+	--gray-0: var(--ground);
+	--gray-25: var(--wash);
+	--gray-100: var(--wash);
+	--gray-150: var(--line);
+	--gray-200: var(--line);
+	--gray-300: var(--line-strong);
+	--gray-500: var(--ink-muted);
+	--gray-600: var(--ink-body);
+	--gray-900: var(--ink);
+	--green-600: var(--ink);
+	--radius-xs: var(--radius-sm);
+	--radius-2xs: var(--radius-sm);
+	--radius-full: var(--r-full);
+	--control-size-md: var(--space-8);
+	--control-font-size-md: var(--fs-13);
+	--control-gutter-md: var(--space-3);
+	--control-gutter-pill-scaling: 1;
+	--control-radius-md: var(--radius-md);
+	--segmented-control-background: color-mix(
+		in srgb,
+		var(--ink) 7%,
+		transparent
+	);
+	--segmented-control-thumb-background: transparent;
+	--segmented-control-thumb-shadow: none;
+	--segmented-control-gap: var(--space-1);
+	--segmented-control-font-weight: 500;
+	--segmented-control-option-highlight-background-color: transparent;
+	--segmented-control-option-highlight-gutter: 0px;
+	--transition-duration-basic: var(--dur-200);
+	--transition-ease-basic: var(--easing-out);
+	--cubic-move: var(--easing-out);
+	--cubic-enter: var(--easing-out);
+	--slider-range-color: var(--ink);
+	--slider-track-color: var(--line);
+	--slider-duration: var(--dur-200);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	padding: var(--space-6);
+	margin-block: var(--space-6);
+	background: var(--ground);
+	font-family: var(--admin-ui-font, var(--cjk-font));
+	color: var(--ink);
+}
+.ev-interactive header h2 {
+	margin: 0 0 var(--space-2);
+	font-size: var(--fs-20);
+	font-weight: 600;
+	line-height: var(--lh-150);
+}
+.ev-interactive header p,
+.ev-interactive-detail p {
+	margin: 0;
+	line-height: var(--lh-170);
+	font-size: var(--fs-14);
+	color: var(--ink-body);
+	white-space: pre-line;
+}
+.ev-interactive-tabs {
+	container-type: inline-size;
+	margin-block: var(--space-5);
+	padding: var(--space-0-5);
+}
+.ev-interactive-choices {
+	max-width: 100%;
+	flex-wrap: wrap;
+	height: auto;
+	overflow: visible;
+	border-radius: var(--control-radius-md);
+}
+.ev-interactive-choices [role="radio"] {
+	flex: 1 0 auto;
+	max-width: 100%;
+	min-height: var(--control-size-md);
+	height: auto;
+	padding-block: var(--space-1);
+	white-space: normal;
+	overflow-wrap: anywhere;
+	transition: background-color var(--dur-200), color var(--dur-200);
+}
+@container (width < 23rem) {
+	.ev-interactive-choices {
+		display: flex;
+	}
+	.ev-interactive-choices [role="radio"] {
+		min-width: min(100%, 5rem);
+		min-height: 40px;
+	}
+	.ev-interactive-choices:has(button:nth-of-type(4):last-of-type) [role="radio"] {
+		flex-basis: 44%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.ev-interactive-choices [role="radio"] {
+		transition: none;
+	}
+}
+.ev-interactive-detail {
+	padding: var(--space-5);
+	background: var(--wash);
+	border-radius: var(--radius-md);
+}
+.ev-interactive-detail h3 {
+	margin: 0 0 var(--space-3);
+	font-size: var(--fs-18);
+	font-weight: 600;
+}
+.ev-interactive dl {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+	gap: var(--space-4);
+	margin: var(--space-5) 0 0;
+}
+.ev-interactive dt {
+	font-size: var(--fs-12);
+	color: var(--ink-muted);
+	margin-bottom: var(--space-1);
+}
+.ev-interactive dd {
+	margin: 0;
+	font-size: var(--fs-14);
+	line-height: var(--lh-160);
+	white-space: pre-line;
+}
+.ev-interactive footer {
+	margin-top: var(--space-4);
+	font-size: var(--fs-11);
+	color: var(--ink-muted);
+	line-height: var(--lh-160);
+}
+.ev-interactive-progress {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	margin-block: var(--space-5);
+	font-size: var(--fs-13);
+}
+.ev-interactive-progress progress {
+	width: 100%;
+	height: var(--space-1-5);
+	accent-color: var(--ink);
+}
+.ev-interactive-progress output {
+	white-space: nowrap;
+}
+.ev-interactive-checks {
+	display: grid;
+	gap: var(--space-3);
+}
+.ev-interactive-checks > div {
+	padding: var(--space-4);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
+}
+.ev-interactive-checks > div[data-checked="true"] {
+	background: var(--wash);
+}
+.ev-interactive-checks strong {
+	display: block;
+	font-size: var(--fs-14);
+	font-weight: 500;
+}
+.ev-interactive-check-body {
+	display: block;
+	font-size: var(--fs-13);
+	color: var(--ink-muted);
+	line-height: var(--lh-160);
+	margin-top: var(--space-1);
+}
+.ev-interactive-checks summary {
+	cursor: pointer;
+	font-size: var(--fs-12);
+	margin-top: var(--space-3);
+}
+.ev-interactive-calculator {
+	display: grid;
+	gap: var(--space-6);
+	margin-top: var(--space-5);
+}
+.ev-interactive-inputs {
+	display: grid;
+	gap: var(--space-6);
+}
+.ev-interactive-outputs {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+	gap: var(--space-4);
+}
+.ev-interactive-outputs > div {
+	padding: var(--space-4);
+	background: var(--wash);
+	border-radius: var(--radius-md);
+}
+.ev-interactive-outputs span {
+	display: block;
+	color: var(--ink-muted);
+	font-size: var(--fs-12);
+}
+.ev-interactive-outputs output {
+	display: block;
+	font-size: var(--fs-28);
+	line-height: var(--lh-150);
+	margin-top: var(--space-2);
+}
+.ev-interactive-outputs small {
+	font-size: var(--fs-13);
+	margin-left: var(--space-2);
+}
+@media (max-width: 600px) {
+	.ev-interactive {
+		padding: var(--space-4);
+	}
+	.ev-interactive-detail {
+		padding: var(--space-4);
+	}
+}
+.ev-interactive header h2 {
+	border: 0;
+	padding-bottom: 0;
+}
+.ev-interactive [role="radio"][data-state="on"] {
+	color: var(--ground);
+	background: var(--ink);
+	border-radius: var(--control-radius-md);
+}
+.ev-interactive [role="radio"][data-state="on"]::selection,
+.ev-interactive [role="radio"][data-state="on"] *::selection,
+.ev-interactive [role="radio"][data-state="on"]::-moz-selection,
+.ev-interactive [role="radio"][data-state="on"] *::-moz-selection {
+	color: var(--ground);
+	background: transparent;
+}
+
+.ev-numeric-slider {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--space-2) var(--space-3);
+	font-size: var(--fs-14);
+}
+.ev-numeric-value {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+.ev-numeric-value input {
+	width: 6rem;
+	padding: var(--space-1) var(--space-2);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-sm);
+	background: var(--ground);
+	color: var(--ink);
+	font: inherit;
+}
+.ev-numeric-slider input[type="range"] {
+	grid-column: 1 / -1;
+	width: 100%;
+	accent-color: var(--ink);
+}
+
+/* The same actions work in a paper article, a scene and the editor preview. */
+.ar-page:not(.is-preview) .post-content .ev-interactive {
+  --activity-fill: color-mix(in srgb, rgb(var(--page-toc)) 78%, transparent);
+  --activity-wash: color-mix(in srgb, var(--ink) 6%, transparent);
+  background: linear-gradient(127deg, color-mix(in srgb, var(--signal) 4%, transparent), transparent 55%), var(--activity-fill);
+  border-color: var(--outline-edge);
+  border-radius: var(--r-20);
+  margin-inline: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+.ev-interactive:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: var(--space-1);
+}
+.ev-interactive .ev-interactive-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.ev-interactive .ev-interactive-heading h2 {
+  margin: 0;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+  color: var(--ink);
+  font: 600 var(--fs-18)/var(--lh-150) var(--serif);
+}
+.ev-interactive .ev-interactive-heading + p {
+  margin-top: var(--space-1);
+}
+.ev-interactive .ev-interactive-heading button, .ev-interactive footer button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 0;
+  font: var(--fs-12)/var(--lh-150) var(--sans);
+  cursor: pointer;
+}
+.ev-interactive .ev-interactive-heading button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0 0;
+  border-radius: var(--r-full);
+}
+.ev-interactive .ev-interactive-heading button:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+.ev-interactive footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ev-interactive .ev-to-guide {
+  display: none;
+}
+.ar-col:has(.ar-guide [data-activity]) .ev-interactive .ev-to-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+  min-height: 40px;
+}
+.ev-interactive .ev-to-guide:hover {
+  color: var(--signal);
+}
+.ev-interactive .ev-interactive-reset:focus-visible, .ev-interactive .ev-to-guide:focus-visible {
+  outline: 2px solid var(--signal);
+}
+.ar-page .ev-interactive :is(.ev-interactive-detail,.ev-interactive-outputs > div,.ev-interactive-checks > div[data-checked="true"]) {
+  background: var(--activity-wash, var(--wash));
+}
+.ar-page .ev-interactive .ev-numeric-value input {
+  background: var(--activity-wash, var(--wash));
+  text-align: end;
+  font-size: var(--fs-16);
+  font-variant-numeric: tabular-nums;
+  min-height: 40px;
+}
+.ar-page .ev-interactive .ev-interactive-outputs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: var(--space-3);
+}
+.ar-page .ev-interactive .ev-interactive-outputs output {
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ar-page .ev-interactive .ev-numeric-slider input[type="range"], .ar-page .ev-interactive progress {
+  accent-color: var(--signal);
+}
+.ar-page .ev-interactive .ev-numeric-slider input[type="range"] {
+  min-height: 32px;
+  cursor: pointer;
+}
+.ar-page .ev-interactive .ev-interactive-detail h3 {
+  font-size: var(--fs-16);
+  margin: 0 0 var(--space-2);
+  letter-spacing: 0;
+}
+@media (max-width: 540px) {
+  .ar-page .ev-interactive .ev-interactive-inputs { gap: var(--space-3); }
+  .ar-page .ev-interactive .ev-interactive-outputs > div { padding: var(--space-3); }
+  .ar-page .ev-interactive .ev-interactive-outputs output { font-size: var(--fs-24); }
+}

@@ -1,0 +1,34 @@
+{
+  "title": "個人サイトのコンテンツ",
+  "meta": "自己紹介、製品、選集、読書資料を管理します。",
+  "sectionLabel": "ページの内容",
+  "tab": {
+    "about": "私について",
+    "products": "プロダクト",
+    "perspectives": "視点の選集",
+    "library": "ライブラリ",
+    "worlds": "空間"
+  },
+  "localeName": {
+    "zh-TW": "繁体字中国語",
+    "en": "英語",
+    "ja": "日本語",
+    "ko": "韓国語",
+    "zh-CN": "簡体字中国語"
+  },
+  "whichLocale": "編集する言語",
+  "required": "{{lang}}は必須です",
+  "fallsBack": "空欄なら{{lang}}を表示",
+  "staleCount": "{{count}} 件が古いかも",
+  "stale": "{{lang}}が変わりました。これは古い版に合わせて書かれています",
+  "markSynced": "確認済み",
+  "moveUp": "{{name}}を上へ",
+  "moveDown": "{{name}}を下へ",
+  "remove": "{{name}}を削除",
+  "unsaved": "未保存",
+  "inSync": "公開中と同じ",
+  "projectDocuments": "関連文書",
+  "editSectionCopy": "セクション設定",
+  "privateSaved": "非公開 · 訪問者向けの表示に変更なし",
+  "visitorSaved": "訪問者向けの選択と一致"
+}

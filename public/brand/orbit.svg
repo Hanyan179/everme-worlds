@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none"><defs>
+  <radialGradient id="tint" cx=".23" cy=".26" r=".82"><stop stop-color="#fff"/><stop offset=".6" stop-color="#9bc2d4"/><stop offset="1" stop-color="#334c68"/></radialGradient>
+  <style>@media(prefers-reduced-motion:no-preference){g {transform-origin:48px 48px;animation:move 9s ease-in-out infinite alternate}}@keyframes move{from{transform:rotate(-37deg)}to{transform:rotate(-3deg)}}</style>
+</defs>
+<g transform="rotate(-26 48 48)"><ellipse cx="48" cy="48" rx="42" ry="15" stroke="#99b6ce" stroke-width="1.5"/><circle cx="48" cy="48" r="25" fill="url(#tint)"/><path d="M6 48C6 67 90 67 90 48" stroke="#e3f7ff" stroke-width="2"/><circle cx="88" cy="42" r="4.5" fill="#ffe3a5"/></g>
+</svg>

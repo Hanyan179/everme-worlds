@@ -1,0 +1,602 @@
+/* 設備：太空梭的貨艙。整頁一屏不捲動，畫布鋪滿；頁首、標籤、零件表與提示是疊在畫布上的 DOM。
+   版面由畫布決定（根元素的 data-mode：wide 斜側面、tall 俯視、short 很矮的橫式），
+   data-open（直版零件表升起）、data-arriving（進出場時標籤與提示讓開）也是畫布切的 */
+.su {
+  position: relative;
+  height: 100svh;
+  /* 不設最小高度：很矮的橫式（摺疊機攤開、手機橫拿）有自己的版面，撐高反而多出一截可以捲 */
+  min-height: 320px;
+  overflow: hidden;
+  font-family: var(--serif);
+  color: var(--ink);
+  --su-edge: max(var(--space-6), calc(50% - 640px));
+  --su-rule: var(--line);
+}
+
+.su-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* 左右滑換一件要拿得到水平的手勢；整頁不捲動，縮放留給瀏覽器 */
+  touch-action: pan-y pinch-zoom;
+}
+
+/* ── 頁首 ── */
+.su-head {
+  position: absolute;
+  top: var(--page-top);
+  left: var(--su-edge);
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+
+.su-head h1 {
+  margin: 0;
+  font-size: var(--fs-40);
+  font-weight: 600;
+  line-height: var(--lh-110);
+}
+
+.su-latin {
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-24);
+  color: var(--ink-subtle);
+}
+
+.su[data-mode="tall"] .su-head h1 {
+  font-size: var(--fs-32);
+}
+
+/* 很矮的橫式：頁首縮成一行壓在左上（整個畫面都是場景） */
+.su[data-mode="short"] .su-head {
+  top: var(--space-16);
+}
+
+.su[data-mode="short"] .su-head h1 {
+  font-size: var(--fs-22);
+}
+
+/* ── 箱子的標籤：位置與透明度由畫布每一幀寫，這裡只管長相 ── */
+.su-tags {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.su-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1-5);
+  padding: var(--space-0-5) 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: auto;
+  /* 引線穿過底稿的線，字要讀得到：底色的光暈墊在字後面 */
+  text-shadow:
+    0 0 6px var(--ground),
+    0 0 12px var(--ground);
+}
+
+.su-tag[data-off="1"] {
+  pointer-events: none;
+}
+
+.su-tag:focus-visible {
+  outline: 1px solid var(--ink-muted);
+  outline-offset: 3px;
+}
+
+.su-tag-no {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-18);
+  color: var(--ink-subtle);
+  transition: color var(--dur-200) ease;
+}
+
+.su-tag-name {
+  font-size: var(--fs-13);
+  color: var(--ink-muted);
+  transition: color var(--dur-200) ease;
+}
+
+.su-tag[data-hot="1"] :is(.su-tag-no, .su-tag-name) {
+  color: var(--signal);
+}
+
+/* ── 零件表＋標題欄 ──
+   寬版與矮橫式：圖紙右側那一欄（位置由畫布寫在 style 上），零件表在上、標題欄在最底（工程圖的標題欄在右下角）；
+   直版：從底部升起 */
+.su-panel {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-400) ease;
+}
+
+.su-panel[data-in="1"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.su[data-mode="tall"] .su-panel {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 46%;
+  padding: var(--space-3-5) var(--su-edge) max(var(--space-3-5), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--su-rule);
+  background: var(--veil-3);
+  opacity: 1;
+  transform: translateY(102%);
+  transition: transform var(--dur-500) var(--easing-out);
+  /* 左右滑換一件 */
+  touch-action: pan-y;
+}
+
+.su[data-mode="tall"][data-open="1"] .su-panel {
+  transform: none;
+}
+
+.su-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--su-rule) transparent;
+}
+
+.su-bom-h {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: var(--space-2);
+  padding-bottom: var(--space-1-5);
+  border-bottom: 1px solid var(--su-rule);
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-18);
+  color: var(--ink-subtle);
+}
+
+.su-bom {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 一列一列浮出來：圖紙攤開之後 */
+.su-bom > li {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-300) ease,
+    transform var(--dur-300) ease;
+  transition-delay: calc(var(--i) * var(--dur-100) * 0.4 + var(--dur-200));
+}
+
+.su-panel[data-in="1"] .su-bom > li {
+  opacity: 1;
+  transform: none;
+}
+
+.su-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: var(--space-0-5) var(--space-2);
+  width: 100%;
+  padding: var(--space-2-5) 0;
+  border: 0;
+  border-bottom: 1px solid var(--su-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.su-row.is-plain {
+  cursor: default;
+}
+
+.su-no {
+  grid-row: span 2;
+  padding-top: var(--space-0-5);
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  color: var(--ink-subtle);
+  transition: color var(--dur-200) ease;
+}
+
+.su-name {
+  font-size: var(--fs-14);
+  line-height: var(--lh-140);
+  transition: color var(--dur-200) ease;
+}
+
+.su-spec {
+  grid-column: 2;
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  color: var(--ink-subtle);
+}
+
+.su-row.is-plain :is(.su-name, .su-spec) {
+  color: var(--ink-subtle);
+}
+
+/* 滑過（或點了）一列：那個零件在圖紙上亮起來，這一列跟著變琥珀色 */
+.su-row:not(.is-plain):hover :is(.su-no, .su-name),
+.su-row[aria-pressed="true"] :is(.su-no, .su-name) {
+  color: var(--signal);
+}
+
+.su-row:focus-visible {
+  outline: 1px solid var(--ink-muted);
+  outline-offset: -1px;
+}
+
+/* 老家那台：開機自檢的一行 */
+.su-row.is-post {
+  grid-template-columns: 30px 56px minmax(0, 1fr);
+  align-items: baseline;
+  font-family: var(--mono-font);
+}
+
+.su-row.is-post .su-no {
+  grid-row: auto;
+}
+
+.su-row.is-post .su-name {
+  font-size: var(--fs-12);
+}
+
+.su-row.is-post .su-spec {
+  grid-column: auto;
+  font-size: var(--fs-11);
+  color: var(--ink-muted);
+}
+
+.su-row.is-post em {
+  font-style: normal;
+  color: var(--ink-subtle);
+}
+
+.su-sec {
+  margin: var(--space-5) 0 var(--space-1);
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-18);
+  color: var(--ink-subtle);
+}
+
+.su-dev {
+  display: grid;
+  gap: var(--space-0-5);
+  padding: var(--space-2-5) 0;
+  border-bottom: 1px solid var(--su-rule);
+}
+
+.su-dev b {
+  font-size: var(--fs-14);
+  font-weight: 400;
+}
+
+.su-dev span {
+  font-size: var(--fs-12);
+  line-height: var(--lh-170);
+  color: var(--ink-muted);
+}
+
+.su-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.su-links.is-stack {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.su-link {
+  justify-self: start;
+  font-size: var(--fs-12);
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--line-strong);
+}
+
+.su-link:hover,
+.su-link:focus-visible {
+  color: var(--signal);
+  border-bottom-color: var(--signal);
+}
+
+/* 標題欄：細線框起來，跟圖紙同一種框 */
+.su-title {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2-5);
+  padding: var(--space-2-5) var(--space-3);
+  border: 1px solid var(--su-rule);
+  border-bottom: 0;
+}
+
+.su-eyebrow {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-18);
+  color: var(--signal);
+}
+
+.su-title h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2-5);
+  margin: 0;
+  font-size: var(--fs-22);
+  font-weight: 600;
+}
+
+.su-title small {
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  font-weight: 400;
+  letter-spacing: var(--ls-8);
+  color: var(--ink-subtle);
+}
+
+.su-lede {
+  margin: 0;
+  font-size: var(--fs-13);
+  line-height: var(--lh-170);
+  color: var(--ink-muted);
+}
+
+.su-meta {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-12);
+  color: var(--ink-subtle);
+}
+
+.su[data-mode="tall"] .su-title h2,
+.su[data-mode="short"] .su-title h2 {
+  font-size: var(--fs-18);
+}
+
+.su[data-mode="tall"] .su-lede,
+.su[data-mode="short"] .su-lede {
+  display: none;
+}
+
+/* 很矮的橫式：零件表只剩幾列高，標題欄只留名字 */
+.su[data-mode="short"] :is(.su-meta, .su-telemetry p) {
+  display: none;
+}
+
+.su[data-mode="short"] .su-title {
+  padding: var(--space-1-5) var(--space-3);
+}
+
+.su[data-mode="short"] .su-eyebrow {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.su-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--su-rule);
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+}
+
+.su-nav button {
+  padding: 0 0 var(--space-px);
+  border: 0;
+  border-bottom: 1px dotted var(--line-strong);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.su-nav button:hover,
+.su-nav button:focus-visible {
+  color: var(--signal);
+  border-bottom-color: var(--signal);
+  outline: none;
+}
+
+/* 遙測：伺服器那張零件表的最上面 */
+.su-telemetry {
+  margin-bottom: var(--space-4);
+}
+
+.su-telemetry header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-18);
+  color: var(--ink-subtle);
+}
+
+/* 每收到一次閃一下 */
+.su-telemetry i {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--r-round);
+  background: var(--line-strong);
+}
+
+.su-telemetry i.is-live {
+  background: var(--signal);
+  animation: su-blink 1.2s ease-out;
+}
+
+@keyframes su-blink {
+  from {
+    box-shadow: 0 0 0 4px rgba(var(--amber-rgb), 0.5);
+  }
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.su-telemetry dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1-5);
+  margin: var(--space-2) 0 var(--space-1);
+}
+
+.su-telemetry dt {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-12);
+  color: var(--ink-subtle);
+}
+
+.su-telemetry dd {
+  margin: 0;
+  font-family: var(--mono-font);
+  font-size: var(--fs-16);
+  font-variant-numeric: tabular-nums;
+  color: var(--signal);
+}
+
+.su-telemetry p {
+  margin: 0;
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  color: var(--ink-subtle);
+}
+
+/* ── 提示 ── */
+.su-hint {
+  position: absolute;
+  right: 0;
+  bottom: max(var(--space-3-5), env(safe-area-inset-bottom));
+  left: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 0 var(--space-4);
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-6);
+  text-align: center;
+  color: var(--ink-subtle);
+  pointer-events: none;
+  transition: opacity var(--dur-400) ease;
+}
+
+.su-hint .is-touch,
+.su[data-mode="wide"] .su-hint .is-wide {
+  display: inline;
+}
+
+.su-hint .is-wide,
+.su[data-mode="wide"] .su-hint .is-touch {
+  display: none;
+}
+
+/* 選中一件、進出場的時候：提示與標籤讓開 */
+.su-hint[data-hide="1"],
+.su[data-busy="1"] .su-hint,
+.su[data-arriving="1"] :is(.su-hint, .su-tags) {
+  opacity: 0;
+}
+
+.su-tags {
+  transition: opacity var(--dur-400) ease;
+}
+
+/* 摺疊機摺起來（data-fold 由畫布照 window.viewport.segments 切）：
+   四件酬載的標籤排成另一半的貨單（位置與走線由畫布擺），筆電式零件表佔滿摺痕以下那一半 */
+.su[data-fold="laptop"] .su-panel {
+  top: env(viewport-segment-top 0 1, 54%);
+  height: auto;
+}
+
+/* 標籤排成貨單，提示就不用了（每一列看得出是可以點的） */
+.su[data-fold] .su-hint {
+  display: none;
+}
+
+.su-tag-more {
+  display: none;
+}
+
+.su[data-fold] .su-tag:not(:last-child) {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+  padding: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+.su[data-fold] .su-tag:not(:last-child) .su-tag-name {
+  font-size: var(--fs-16);
+  color: var(--ink);
+}
+
+.su[data-fold] .su-tag-more {
+  display: contents;
+}
+
+.su[data-fold] .su-tag-count {
+  justify-self: end;
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-6);
+  color: var(--ink-subtle);
+}
+
+.su[data-fold] .su-tag-lede {
+  grid-column: 2 / -1;
+  padding-top: var(--space-1);
+  font-size: var(--fs-12);
+  line-height: var(--lh-150);
+  color: var(--ink-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-panel,
+  .su-bom > li,
+  .su[data-mode="tall"] .su-panel {
+    transition: none;
+  }
+}

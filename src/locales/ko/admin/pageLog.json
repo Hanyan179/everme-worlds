@@ -1,0 +1,20 @@
+{
+  "saved": "사이트 연혁을 저장했습니다",
+  "level": {
+    "0": "일반",
+    "1": "중요",
+    "2": "주요 이정표"
+  },
+  "startHead": "시작일",
+  "startHint": "비워 두면 첫 글의 발행일을 사용합니다.",
+  "date": "날짜",
+  "startDate": "기점 날짜",
+  "milestonesHead": "주요 사건",
+  "milestoneDate": "마일스톤 {{n}}의 날짜",
+  "what": "사건 설명",
+  "milestone": "마일스톤",
+  "size": "중요도",
+  "milestoneSize": "{{n}}번째 사건 중요도",
+  "milestoneN": "마일스톤 {{n}}",
+  "add": "＋ 사건 추가"
+}

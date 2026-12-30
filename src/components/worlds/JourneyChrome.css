@@ -1,0 +1,1279 @@
+/* Public wayfinding shares Earth’s optical material. The landscape itself
+   supplies the accent, while the glyphs and all controls keep their geometry. */
+.earth-landscape {
+  --edge: clamp(28px, 5.5vw, 104px);
+  --bottom: max(4.7svh, var(--space-7));
+  --chapter-color: #c2e3ff;
+  --note-ink: var(--earth-text-primary);
+  --note-body: rgb(243 245 249 / 84%);
+  --note-muted: rgb(234 242 255 / 72%);
+  --note-line: rgb(229 234 245 / 16%);
+  --note-soft: rgb(244 249 255 / 8%);
+  --note-glass: rgb(14 22 36 / 72%);
+  --note-border: rgb(243 250 255 / 20%);
+  --note-shadow: 0 24px 75px rgb(1 6 18 / 19%), inset 0 1px 0 rgb(255 255 255 / 9%);
+  height: 100dvh;
+}
+.earth-landscape[data-place="alpine"] {
+  --chapter-color: #b9ebe8;
+  --note-glass: rgb(11 32 51 / 73%);
+  --note-border: rgb(200 242 253 / 25%);
+}
+.earth-landscape[data-place="prairie"] {
+  --chapter-color: #ffedb8;
+  --note-glass: rgb(16 36 38 / 77%);
+}
+.earth-landscape[data-place="blackhole"] {
+  --chapter-color: #bcdaff;
+  --note-glass: rgb(9 20 49 / 78%);
+}
+.earth-landscape[data-place="coast"] {
+  --chapter-color: #ffcea1;
+  --note-glass: rgb(36 25 31 / 77%);
+}
+.earth-landscape[data-place="valley"] {
+  --chapter-color: #f8dbd1;
+  --note-glass: rgb(21 40 38 / 78%);
+}
+.earth-landscape[data-look="look-stars"] {
+  --chapter-color: #d7d4ff;
+  --note-glass: rgb(19 19 43 / 76%);
+}
+.earth-landscape[data-look="look-forest"] {
+  --chapter-color: #f5e9b9;
+  --note-glass: rgb(14 32 30 / 76%);
+}
+.earth-landscape[data-look="look-side-b"] {
+  --chapter-color: #fdd7a7;
+  --note-glass: rgb(43 25 26 / 76%);
+}
+.earth-landscape[data-look="look-daybreak"] {
+  --sunset: calc(100% * var(--walk, 0));
+  --chapter-color: color-mix(in srgb, #ffebba, #ffd2a1 var(--sunset));
+  --note-glass: color-mix(in srgb, rgb(22 36 61 / 79%), rgb(57 33 44 / 83%) var(--sunset));
+  --note-border: rgb(255 242 221 / 28%);
+}
+.earth-landscape[data-look="look-night-drift"] {
+  --chapter-color: #8de8ff;
+  --note-glass: rgb(4 25 49 / 77%);
+}
+.earth-landscape[data-look="look-sea-rail"] {
+  --chapter-color: #ffdfae;
+  --note-glass: rgb(22 44 67 / 79%);
+}
+.earth-landscape[data-look="look-ink-flight"] {
+  --chapter-color: #943427;
+  --note-glass: rgb(249 245 229 / 86%);
+  --note-ink: #183331;
+  --note-body: #293d38;
+  --note-muted: #475e54;
+  --note-line: rgb(24 64 48 / 18%);
+  --note-soft: rgb(67 51 24 / 7%);
+  --note-border: rgb(224 212 187 / 67%);
+  --note-shadow: 0 19px 66px rgb(54 39 27 / 14%);
+}
+.earth-landscape .open-journey {
+  position: absolute;
+  inset: auto auto var(--bottom) var(--edge);
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: var(--fs-13) var(--sans);
+  letter-spacing: var(--ls-4);
+  text-shadow: 0 1px 9px #06172d;
+  cursor: pointer;
+}
+.earth-landscape .open-journey svg {
+  transition: rotate var(--dur-500) var(--easing-out);
+}
+.earth-landscape .open-journey:is(:hover, :focus-visible) svg {
+  rotate: 40deg;
+}
+.earth-landscape[data-look="look-ink-flight"] .open-journey {
+  text-shadow: 0 1px 6px #fff;
+}
+.earth-landscape:has(.scene-reading)
+  :is(.open-journey, .collection-index, .landscape-quiet, .landscape-caption, .harbor-light),
+.earth-landscape:has(dialog[open]) :is(.open-journey, .collection-index, .landscape-depth, .walk-control) {
+  visibility: hidden;
+}
+.earth-landscape:has(.scene-reading) .landscape-caption > * {
+  visibility: hidden;
+}
+.earth-landscape:has(.scene-reading) .collection-targets {
+  visibility: hidden;
+}
+.earth-landscape:has(.scene-reading) .collection-targets .collection-target {
+  pointer-events: none;
+}
+.earth-landscape .collection[data-active]::before {
+  background: linear-gradient(90deg, var(--black-35), transparent 66%);
+  pointer-events: none;
+}
+.earth-landscape[data-look="look-ink-flight"] .collection[data-active]::before {
+  background: none;
+}
+.earth-landscape .collection[data-active="false"] .collection-index {
+  left: 50%;
+  right: auto;
+  bottom: var(--bottom);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 42vw;
+  align-items: center;
+}
+.earth-landscape .collection-open {
+  min-width: 0;
+  white-space: nowrap;
+}
+.earth-landscape .collection-range {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.earth-landscape .collection-open > span:first-of-type {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.earth-landscape .landscape-depth {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.earth-landscape:is([data-look="look-sea-rail"], [data-look="look-daybreak"]) {
+  background: linear-gradient(180deg, rgb(13 37 66 / 51%), transparent 28%, transparent 68%, rgb(6 27 46 / 67%));
+}
+.earth-landscape[data-look="look-daybreak"][data-quiet="false"] {
+  background:
+    radial-gradient(ellipse clamp(225px, 24vw, 418px) 34% at 4% 19%, rgb(17 35 56 / 36%), transparent),
+    linear-gradient(180deg, rgb(15 32 53 / 38%), transparent 27%, transparent 68%, rgb(12 23 42 / 65%));
+}
+.earth-landscape[data-place="valley"] .landscape-caption h1,
+.earth-landscape[data-place="coast"]:not([data-look]) .landscape-caption h1 {
+  color: var(--earth-text-primary);
+  text-shadow:
+    0 1px 5px rgb(12 21 26 / 62%),
+    0 3px 20px rgb(8 24 28 / 60%);
+  isolation: isolate;
+}
+.earth-landscape[data-place="valley"] .landscape-caption h1::before,
+.earth-landscape[data-place="coast"]:not([data-look]) .landscape-caption h1::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: -1.25em -1.78em;
+  pointer-events: none;
+  background: radial-gradient(ellipse, rgb(15 38 44 / 37%), transparent 72%);
+}
+.earth-landscape[data-place="coast"]:not([data-look]) .landscape-caption h1::before {
+  background: radial-gradient(ellipse, rgb(67 26 31 / 38%), transparent 72%);
+}
+/* At tablet widths the beacon sweeps through the right edge of the frame. */
+@media (min-aspect-ratio: 47 / 50) and (max-aspect-ratio: 3 / 2) and (min-height: 551px) {
+  .earth-landscape[data-place="coast"]:not([data-look],[data-inlet]) .landscape-caption h1:is(:lang(zh), :lang(ja), :lang(ko)) {
+    writing-mode: horizontal-tb;
+    inset: auto auto calc(var(--bottom) + 62px) var(--edge);
+    font-size: clamp(27px, 3.6vw, 42px);
+  }
+}
+.earth-landscape[data-look="look-sea-rail"] .landscape-caption h1:is(:lang(zh), :lang(ja), :lang(ko)) {
+  writing-mode: horizontal-tb;
+  bottom: calc(var(--bottom) + 56px);
+  left: var(--edge);
+  right: auto;
+  top: auto;
+}
+.earth-landscape .collection[data-active="true"] .scene-reading {
+  z-index: 4;
+  width: clamp(331px, 34vw, 465px);
+  max-width: 45vw;
+  inset: 50% auto auto var(--edge);
+  transform: translateY(-50%);
+  color: var(--note-ink);
+  text-shadow: none;
+  animation: note-arrive 0.54s 0.05s var(--easing-out) both;
+  pointer-events: auto;
+}
+@keyframes note-arrive {
+  from {
+    opacity: 0;
+    transform: translate(11px, calc(-50% + 5px)) scale(0.987);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, -50%) scale(1);
+  }
+}
+.earth-landscape .scene-note.dw-root,
+.earth-landscape dialog.collection-sheet {
+  box-sizing: border-box;
+  color: var(--note-ink);
+  border: 1px solid var(--note-border);
+  backdrop-filter: blur(var(--blur-24)) saturate(1.36);
+  background:
+    radial-gradient(74% 60% at 2% 1%, color-mix(in srgb, var(--chapter-color) 12%, transparent), transparent 87%),
+    linear-gradient(143deg, var(--earth-surface-hover), transparent 56%), var(--note-glass);
+  box-shadow: var(--note-shadow);
+}
+.scene-note-content {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: min(78svh, calc(100dvh - var(--scene-nav-height) - 54px));
+  min-width: 0;
+  padding: var(--space-5) clamp(20px, 2vw, 30px) var(--space-6);
+  gap: var(--space-4);
+  text-align: left;
+}
+.earth-landscape .scene-note-content .collection-meta {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  flex: none;
+  margin: 0;
+  font: 500 var(--fs-12)/1.36 var(--sans);
+  color: var(--chapter-color);
+  letter-spacing: var(--ls-6);
+}
+.earth-landscape .scene-note-content .collection-meta .scene-mark {
+  width: 29px;
+  height: 29px;
+  flex: none;
+  --letter-ground: var(--note-glass);
+}
+.collection-meta > span {
+  margin-right: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  min-width: 0;
+}
+.collection-meta small {
+  color: var(--note-muted);
+  font: var(--fs-12) var(--mono-font);
+  letter-spacing: var(--ls-4);
+}
+.earth-landscape .collection .scene-note-content .collection-meta button,
+.earth-landscape .collection .scene-note-content footer div button,
+.earth-landscape .collection-sheet header button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  min-height: 38px;
+  color: var(--note-muted);
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--r-round);
+  background: var(--note-soft);
+}
+.earth-landscape .collection .scene-note-content button:is(:hover, :focus-visible),
+.earth-landscape .collection-sheet header button:is(:hover, :focus-visible) {
+  color: var(--note-ink);
+  background: color-mix(in srgb, var(--chapter-color) 19%, transparent);
+}
+.earth-landscape .note-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  scrollbar-width: thin;
+  touch-action: pan-y pinch-zoom;
+  padding: 0 0 var(--space-1);
+}
+.earth-landscape .collection .scene-note .note-body h2 {
+  margin: var(--space-1) 0 var(--space-3);
+  font: 500 clamp(24px, 2.14vw, 36px)/1.36 var(--serif);
+  letter-spacing: var(--ls-2);
+  display: block;
+  overflow: visible;
+  text-wrap: balance;
+  color: var(--note-ink);
+}
+.earth-landscape .collection .scene-note .note-body p {
+  display: block;
+  margin: 0;
+  font: var(--fs-16)/1.83 var(--serif);
+  color: var(--note-body);
+  max-height: none;
+  overflow: visible;
+  white-space: pre-line;
+  text-shadow: none;
+  letter-spacing: var(--ls-2);
+  text-wrap: pretty;
+}
+.earth-landscape .collection .scene-note .note-body p.collection-phrase {
+  font: 400 clamp(19px, 1.56vw, 26px)/1.69 var(--serif);
+  color: var(--note-ink);
+}
+.earth-landscape .scene-note-content .collection-route {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  gap: var(--space-2);
+  border-top: 1px solid var(--note-line);
+}
+.earth-landscape .scene-note-content .collection-paths :is(button, a) {
+  color: var(--note-body);
+  gap: var(--space-1);
+}
+.earth-landscape .scene-note-content .collection-paths :is(button, a) small,
+.earth-landscape .scene-note-content button.collection-branches {
+  color: var(--chapter-color);
+}
+.earth-landscape .scene-note-content .collection-paths span {
+  text-wrap: pretty;
+  line-height: var(--lh-160);
+  font-size: var(--fs-14);
+  display: block;
+  overflow: visible;
+}
+.earth-landscape .scene-note-content button.collection-branches {
+  background: var(--note-soft);
+  border-radius: var(--r-full);
+  padding: 0 var(--space-3);
+  gap: var(--space-1);
+}
+.earth-landscape .collection .scene-note-content footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-1);
+  gap: var(--space-2);
+}
+.earth-landscape .scene-note-content footer > div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.earth-landscape .collection .scene-note-content footer :is(button, a).collection-source {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  gap: var(--space-2);
+  height: 44px;
+  padding: 0 var(--space-5);
+  background: var(--note-ink);
+  color: var(--note-glass);
+  border: 0;
+  border-radius: var(--r-full);
+  font: 500 var(--fs-14) var(--sans);
+  box-shadow: var(--earth-shadow-pill);
+  transition:
+    transform var(--dur-250) var(--easing-out),
+    box-shadow var(--dur-250);
+}
+.earth-landscape .collection .scene-note-content footer :is(button, a).collection-source:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 31px color-mix(in srgb, var(--chapter-color) 35%, transparent);
+}
+.earth-landscape .collection button:active {
+  scale: 0.973;
+}
+.earth-landscape dialog.collection-sheet {
+  position: fixed;
+  inset: 0;
+  width: min(466px, 94vw);
+  max-height: calc(100dvh - 56px);
+  margin: auto var(--edge) auto auto;
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  border-radius: var(--r-24);
+  color-scheme: dark;
+  overscroll-behavior: contain;
+  overflow: hidden;
+}
+.earth-landscape dialog.collection-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: sheet-arrive 0.39s var(--easing-out) both;
+}
+.earth-landscape dialog.collection-sheet::backdrop {
+  background: rgb(0 8 20 / 28%);
+  backdrop-filter: blur(var(--blur-4));
+}
+@keyframes sheet-arrive {
+  from {
+    opacity: 0;
+    translate: 16px 7px;
+    scale: 0.98;
+  }
+}
+.earth-landscape dialog.collection-sheet header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.earth-landscape dialog.collection-sheet h2 {
+  margin: 0;
+  font: 500 var(--fs-24)/1.35 var(--serif);
+  color: var(--note-ink);
+  text-align: left;
+}
+.earth-landscape dialog.collection-sheet small {
+  font: var(--fs-12)/1.52 var(--sans);
+  color: var(--note-muted);
+}
+.earth-landscape dialog.collection-sheet .collection-find {
+  display: flex;
+  justify-content: flex-start;
+  background: var(--note-soft);
+  color: var(--note-muted);
+  border: 1px solid transparent;
+  border-radius: var(--r-12);
+  padding: 0 var(--space-3);
+  margin: var(--space-1) 0;
+  min-height: 44px;
+}
+.earth-landscape dialog.collection-sheet .collection-find:focus-within {
+  border-color: var(--chapter-color);
+}
+.earth-landscape dialog.collection-sheet .collection-find input {
+  outline: none;
+  color: var(--note-ink);
+}
+.earth-landscape dialog.collection-sheet .collection-find input::placeholder {
+  color: var(--note-muted);
+}
+.earth-landscape dialog.collection-sheet :is(.collection-sheet-list, .collection-paths, .route-stack) {
+  max-height: 62svh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+.earth-landscape dialog.collection-sheet .collection-row,
+.earth-landscape .route-stack .route-stop {
+  display: grid;
+  grid-template-columns: 2em 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  color: var(--note-body);
+  width: 100%;
+  min-height: 46px;
+  border: none;
+  border-radius: var(--r-12);
+  padding: var(--space-3);
+  box-sizing: border-box;
+  text-decoration: none;
+  font: var(--fs-14)/1.56 var(--sans);
+  text-align: left;
+}
+.earth-landscape
+  dialog.collection-sheet
+  :is(.collection-row, a, button):is(:focus-visible, :hover, [aria-current="true"], [aria-current="page"]) {
+  background: var(--note-soft);
+  color: var(--note-ink);
+  outline-offset: -2px;
+}
+.earth-landscape dialog.collection-sheet .collection-row[aria-current] small,
+.earth-landscape .route-stack [aria-current="page"] small {
+  color: var(--chapter-color);
+}
+.route-excursions,
+.route-index {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--note-line);
+  gap: 0 var(--space-2);
+  padding-top: var(--space-2);
+  margin-top: var(--space-3);
+}
+.route-excursions {
+  display: block;
+}
+.route-leg + .route-leg {
+  margin-top:var(--space-3);
+  border-top:1px solid var(--note-line);
+}
+.route-stack h3{
+  margin:var(--space-4) var(--space-3) var(--space-1);
+  font:500 var(--fs-13)/1.6 var(--sans);
+  letter-spacing:var(--ls-6);
+  color:var(--chapter-color);
+}
+.earth-landscape[data-inlet]{
+  background:linear-gradient(180deg,rgb(2 24 44 / 39%), transparent 38%, transparent 64%,rgb(4 28 44 / 66%));
+}
+.earth-landscape[data-inlet] .landscape-caption h1{
+  text-shadow:0 2px 13px rgb(7 29 41 / 81%);
+}
+.earth-landscape .route-stack .route-stop small:last-child {
+  text-align: right;
+  text-wrap: balance;
+  max-width: 14em;
+}
+.earth-landscape .route-stack .route-stop span {
+  font: 500 var(--fs-16)/1.52 var(--serif);
+  color: var(--note-ink);
+}
+.earth-landscape .route-stack .route-stop[aria-current="page"] span {
+  color: var(--chapter-color);
+}
+.earth-landscape .route-excursions .route-stop small:first-child {
+  letter-spacing: 0;
+  font-size: var(--fs-12);
+}
+.earth-landscape .route-stack .route-stop {
+  grid-template-columns: 2.6em minmax(5em, 1fr) auto;
+}
+@media (max-width: 411px) {
+  .earth-landscape .route-stack .route-stop {
+    gap: var(--space-2);
+    padding-inline: var(--space-1);
+    grid-template-columns: 2.1em minmax(5em, 1fr) minmax(0, 43%);
+  }
+  .earth-landscape .route-stack .route-stop span {
+    font-size: var(--fs-14);
+  }
+  .earth-landscape .route-stack .route-stop small {
+    font-size: var(--fs-12);
+  }
+}
+.earth-landscape .route-excursions .route-stop:lang(en) {
+  grid-template-columns: minmax(48px, auto) 1fr minmax(0, 42%);
+}
+.route-index {
+  border-top: 0;
+  border-bottom: 1px solid var(--note-line);
+  padding: 0 0 var(--space-2);
+  margin: 0 0 var(--space-2);
+}
+.earth-landscape .route-stack .route-index a {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  padding: 0 var(--space-2);
+  color: var(--chapter-color);
+  font: var(--fs-13) var(--sans);
+  border-radius: var(--r-12);
+}
+.earth-landscape .related-sheet nav.collection-paths {
+  gap: 0;
+}
+.earth-landscape .related-sheet nav.collection-paths :is(a, button) {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3);
+  text-align: left;
+  border-radius: var(--r-12);
+  color: var(--note-body);
+}
+.earth-landscape .related-sheet .scene-mark {
+  grid-row: span 2;
+  width: 41px;
+  color: var(--chapter-color);
+  --letter-ground: var(--note-glass);
+}
+.earth-landscape .related-sheet nav.collection-paths :is(a, button) small {
+  color: var(--chapter-color);
+}
+
+.earth-landscape .collection-targets[inert] {
+  display: none;
+}
+.earth-landscape .scene-reading :is(h2, p, .collection-paths span, .note-body) {
+  overflow-wrap: anywhere;
+}
+.earth-landscape .scene-reading .scene-note {
+  --earth-glass-bg: transparent;
+}
+.earth-landscape .scene-note-content .collection-meta > span {
+  min-width: 0;
+}
+.earth-landscape .scene-note-content .collection-meta small {
+  white-space: nowrap;
+}
+.earth-landscape .collection .scene-note-content .collection-meta button {
+  flex: none;
+}
+.earth-landscape .collection-sheet .collection-row :not(small) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.earth-landscape[data-look="look-ink-flight"] dialog.collection-sheet {
+  color-scheme: light;
+}
+.earth-landscape .scene-paper {
+  --letter-ground: #fbf9f5;
+  border-radius: var(--r-24);
+  width: min(856px, 94vw);
+  height: min(87dvh, 73rem);
+  box-sizing: border-box;
+}
+.earth-landscape .scene-paper::backdrop {
+  background: rgb(2 12 28 / 39%);
+  backdrop-filter: blur(var(--blur-16)) saturate(0.85);
+}
+.scene-paper > header {
+  border-bottom: 1px solid var(--line);
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+.scene-paper .letter-context {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font: var(--fs-14) var(--serif);
+  letter-spacing: var(--ls-6);
+  color: #715738;
+}
+.scene-paper .letter-context .scene-mark {
+  width: 30px;
+}
+.earth-landscape .scene-paper > header :is(button, a) {
+  color: #4e4233;
+  min-height: 40px;
+}
+.earth-landscape .scene-paper > header :is(button, a):focus-visible {
+  outline: 2px solid #864e27;
+}
+.earth-landscape .scene-paper .personal-page h1 {
+  text-wrap: pretty;
+}
+.earth-landscape .scene-paper .personal-page {
+  padding-top: clamp(18px, 4svh, 56px);
+}
+.earth-landscape .scene-paper .personal-onward :is(button, a) {
+  gap: var(--space-2);
+  transition: background-color var(--dur-300);
+}
+.earth-landscape .scene-paper .personal-onward :is(button, a):hover {
+  background: var(--wash);
+}
+@media (max-width: 1040px) {
+  .earth-landscape {
+    --edge: clamp(16px, 3.5vw, 34px);
+  }
+  .earth-landscape .collection[data-active="false"] .collection-index {
+    max-width: 37vw;
+  }
+  .earth-landscape .collection[data-active="true"] .scene-reading {
+    max-width: 49vw;
+  }
+  .earth-landscape .collection-open > span:first-of-type {
+    min-width: 0;
+  }
+  .earth-landscape .walk-control {
+    bottom: var(--bottom);
+  }
+  .earth-landscape .walk-control input {
+    width: clamp(74px, 11vw, 124px);
+  }
+}
+@media (max-aspect-ratio: 47/50), (max-width: 654px) {
+  .earth-landscape {
+    --edge: max(var(--space-4), 4.6vw);
+    --bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .earth-landscape .open-journey {
+    height: 44px;
+    font-size: var(--fs-12);
+    gap: var(--space-1);
+  }
+  .earth-landscape .collection[data-active="false"] .collection-index {
+    transform: none;
+    left: auto;
+    right: var(--edge);
+    max-width: calc(100vw - var(--edge) * 2 - 100px);
+    bottom: var(--bottom);
+    min-height: 44px;
+  }
+  .earth-landscape .collection[data-active="false"] .collection-index button {
+    min-width: 34px;
+    font-size: var(--fs-13);
+  }
+  .earth-landscape .collection[data-active="false"] .collection-index .collection-open {
+    min-width: 0;
+  }
+  .earth-landscape:has(.collection) .walk-control,
+  .earth-landscape .walk-control {
+    bottom: calc(var(--bottom) + 53px);
+    right: var(--edge);
+  }
+  .earth-landscape .walk-control input {
+    width: clamp(59px, 15vw, 113px);
+  }
+  .earth-landscape .collection[data-active="true"] .scene-reading {
+    inset: auto var(--edge) max(16px, env(safe-area-inset-bottom)) var(--edge);
+    margin: 0 auto;
+    max-width: min(530px, 100%);
+    width: auto;
+    animation-name: note-lift;
+    transform: none;
+  }
+  .earth-landscape .scene-note-content {
+    gap: var(--space-3);
+    padding: var(--space-4) clamp(18px, 5vw, 28px) var(--space-5);
+    max-height: min(56svh, calc(100dvh - var(--scene-nav-height) - 14px));
+  }
+  .earth-landscape .scene-note-content .collection-route {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+  }
+  .earth-landscape .collection .scene-note .note-body h2 {
+    font-size: clamp(21px, 5.8vw, 28px);
+  }
+  .earth-landscape .collection .scene-note .note-body p {
+    font-size: var(--fs-16);
+    line-height: var(--lh-170);
+  }
+  .earth-landscape .collection .scene-note .note-body p.collection-phrase {
+    font-size: clamp(17px, 4.6vw, 21px);
+  }
+  .earth-landscape dialog.collection-sheet {
+    inset: 0;
+    margin: auto;
+    padding: var(--space-4);
+    width: min(92vw, 470px);
+    max-height: calc(100dvh - 28px);
+  }
+  .earth-landscape dialog.collection-sheet[open] {
+    animation-name: note-lift;
+  }
+  .earth-landscape .scene-paper {
+    width: 100%;
+    height: calc(100dvh - max(8px, env(safe-area-inset-top)));
+    inset: auto 0 0;
+    padding: 0 var(--space-5) max(var(--space-8), env(safe-area-inset-bottom));
+    border-radius: var(--r-24) var(--r-24) 0 0;
+  }
+  .scene-paper .letter-context .scene-mark {
+    width: 24px;
+  }
+  .scene-paper .letter-context span {
+    display: none;
+  }
+  .earth-landscape .scene-paper > header {
+    padding-block: var(--space-2);
+  }
+  .earth-landscape .scene-paper .personal-page {
+    padding-top: var(--space-3);
+  }
+  .earth-landscape .scene-paper .personal-page h1 {
+    font-size: clamp(23px, 6.8vw, 32px);
+  }
+
+  .earth-landscape[data-look="look-sea-rail"] .landscape-caption h1:is(:lang(zh), :lang(ja), :lang(ko)) {
+    bottom: calc(var(--bottom) + 100px);
+  }
+}
+@keyframes note-lift {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.989);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (max-height: 555px) and (min-aspect-ratio: 47/50) {
+  .earth-landscape {
+    --bottom: max(9px, env(safe-area-inset-bottom));
+  }
+  .earth-landscape .scene-note-content {
+    max-height: calc(100dvh - 76px);
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-2);
+  }
+  .earth-landscape .collection[data-active="true"] .scene-reading {
+    width: clamp(286px, 48vw, 446px);
+    max-width: 61vw;
+    left: var(--edge);
+    right: auto;
+    top: calc(50% + 20px);
+    bottom: auto;
+    transform: translateY(-50%);
+    animation-name: note-arrive;
+  }
+  .earth-landscape .collection .scene-note .note-body h2 {
+    font-size: var(--fs-20);
+  }
+  .earth-landscape .collection .scene-note .note-body p {
+    font-size: var(--fs-14);
+  }
+  .earth-landscape .collection .scene-note-content footer {
+    margin-top: 0;
+  }
+  .earth-landscape .collection .scene-note-content footer .collection-source {
+    height: 38px;
+  }
+  .earth-landscape dialog.collection-sheet {
+    max-height: 95dvh;
+    padding: var(--space-3) var(--space-4);
+  }
+  .earth-landscape dialog.collection-sheet .collection-find {
+    margin: 0;
+  }
+  .earth-landscape .scene-paper {
+    width: 96vw;
+    height: 95dvh;
+    border-radius: var(--r-16);
+  }
+  .earth-landscape .scene-paper > header {
+    padding-block: var(--space-1);
+  }
+}
+@media (max-width: 369px) {
+  .earth-landscape .scene-note-content {
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-2);
+  }
+  .earth-landscape .collection .scene-note-content footer :is(button, a).collection-source {
+    padding-inline: var(--space-3);
+  }
+  .earth-landscape .collection .scene-note-content .collection-meta button {
+    min-width: 34px;
+    min-height: 34px;
+  }
+  .earth-landscape .scene-note-content .collection-meta .scene-mark {
+    width: 23px;
+    height: 23px;
+  }
+  .earth-landscape .collection .scene-note-content .collection-meta > span {
+    gap: var(--space-1);
+  }
+  .earth-landscape .collection-open > svg,
+  .earth-landscape .open-journey > svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .earth-landscape
+    :is(
+      .scene-reading,
+      dialog[open],
+      .collection,
+      .landscape-caption h1,
+      .open-journey svg,
+      .collection button,
+      .collection a
+    ) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.earth-landscape .collection-earlier {
+  display: flex;
+  min-height: 44px;
+  justify-content: center;
+  align-items: center;
+  color: var(--chapter-color);
+  text-decoration: none;
+  gap: var(--space-2);
+}
+.train-pass {
+  margin-top: var(--space-4);
+}
+.train-dates {
+  position: relative;
+  display: flex;
+  min-height: 44px;
+  gap: clamp(2px, 0.36vw, 5px);
+  align-items: flex-end;
+}
+.train-dates .train-scrub {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+  margin: 0;
+  opacity: 0;
+}
+.train-dates:has(:focus-visible) {
+  outline: 1px solid var(--chapter-color);
+  outline-offset: var(--space-1);
+  border-radius: var(--r-6);
+}
+.train-dates i {
+  position: relative;
+  flex: 1;
+  border-radius: var(--r-full);
+  background: var(--note-line);
+  transform-origin: bottom;
+}
+.train-dates [data-day] {
+  background: color-mix(in srgb, var(--chapter-color) 55%, transparent);
+}
+.train-dates [data-lit]::after {
+  content: "";
+  position: absolute;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--r-round);
+  left: 50%;
+  top: 0;
+  background: var(--chapter-color);
+  transform: translate(-50%, -40%);
+  box-shadow: 0 0 11px var(--chapter-color);
+}
+.train-dates [data-lit] {
+  background: var(--chapter-color);
+  box-shadow: 0 1px 13px color-mix(in srgb, var(--chapter-color) 46%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .train-dates i {
+    animation: rt-arrive 0.37s var(--easing-out) both;
+    transition: background var(--dur-300);
+  }
+}
+@keyframes rt-arrive {
+  from {
+    scale: 1 0.08;
+    opacity: 0.25;
+  }
+}
+.train-span,
+.train-day {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--note-muted);
+  font: var(--fs-12)/1.54 var(--mono-font);
+  margin-top: var(--space-2);
+}
+.train-span small {
+  font: var(--fs-12)/1.45 var(--serif);
+}
+.train-day {
+  margin: var(--space-4) 0 var(--space-1);
+  border-top: 1px dashed var(--note-line);
+  padding-top: var(--space-2);
+  color: var(--chapter-color);
+}
+.earth-landscape .collection .train-day button {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-12);
+}
+.earth-landscape .collection .train-day button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
+}
+.train-pieces {
+  display: grid;
+  gap: var(--space-1);
+}
+.train-pieces a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--note-body);
+  line-height: var(--lh-185);
+  min-height: 44px;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  text-decoration: none;
+  border-radius: var(--r-12);
+  background: var(--note-soft);
+}
+.train-pieces a span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.train-pieces a svg {
+  flex: none;
+}
+@media (max-aspect-ratio: 47/50) {
+  .earth-landscape .collection .scene-reading:has(.train-pass) .scene-note-content {
+    max-height: min(69svh, 540px);
+  }
+  .earth-landscape .collection-index .collection-open :is(span, svg) {
+    white-space: nowrap;
+  }
+  .earth-landscape .collection-index .collection-open > span:first-of-type {
+    max-width: 26vw;
+  }
+  .earth-landscape .collection .collection-open {
+    gap: var(--space-1);
+  }
+  .earth-landscape .collection-index .collection-open .collection-range {
+    font-size: var(--fs-12);
+  }
+}
+@media (max-width: 415px) {
+  .earth-landscape .collection-index:has(button + button) .collection-open > svg {
+    display: none;
+  }
+}
+
+html.no-gpu .earth-landscape[data-place="blackhole"]:not([data-look]) {
+  --rim: url("/worlds/low-power/photon-rim.webp");
+  --core: url("/worlds/low-power/tidal-core.webp");
+}
+@media (max-aspect-ratio: 47/50) {
+  html.no-gpu .earth-landscape[data-place="blackhole"]:not([data-look]) {
+    --rim: url("/worlds/low-power/photon-rim-phone.webp");
+    --core: url("/worlds/low-power/tidal-core-phone.webp");
+  }
+}
+html.no-gpu .earth-landscape[data-place="blackhole"]:not([data-look])::before,
+html.no-gpu .earth-landscape[data-place="blackhole"]:not([data-look])::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+}
+html.no-gpu .earth-landscape[data-place="blackhole"]:not([data-look])::before {
+  background-image: linear-gradient(0deg, var(--world-surface-strong), transparent 33%), var(--rim);
+  opacity: clamp(0, (var(--walk, 0) - 0.12) * 4, 1);
+}
+html.no-gpu .earth-landscape[data-place="blackhole"]:not([data-look])::after {
+  background-image: linear-gradient(0deg, var(--world-surface-strong), transparent 33%), var(--core);
+  opacity: clamp(0, (var(--walk, 0) - 0.43) * 4, 1);
+}
+html.no-gpu .earth-landscape:not([data-look="look-ink-flight"], [data-look="look-crosswind"]) :is(dialog.collection-sheet, .scene-note.dw-root) {
+  background: color-mix(in srgb, var(--note-glass) 44%, var(--earth-photo-bg));
+}
+@media (prefers-reduced-transparency: reduce) {
+  .earth-landscape:not([data-look="look-ink-flight"], [data-look="look-crosswind"]) :is(dialog.collection-sheet, .scene-note.dw-root) {
+    background: var(--earth-photo-bg);
+    backdrop-filter: none;
+  }
+}
+/* The map, ticket and calendar let the light back in as they close. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+    .earth-landscape dialog:is(.collection-sheet, .rail-board, .era-book) {
+      --away: 0 14px;
+      transition:
+        translate var(--dur-300) var(--easing-out),
+        scale var(--dur-300),
+        opacity var(--dur-250),
+        overlay var(--dur-300) allow-discrete,
+        display var(--dur-300) allow-discrete;
+    }
+    .earth-landscape dialog.collection-sheet {
+      --away: 16px 7px;
+    }
+    .earth-landscape dialog:is(.collection-sheet, .rail-board, .era-book)[open] {
+      animation: none;
+      opacity: 1;
+      translate: none;
+      scale: 1;
+      transition: translate var(--dur-500) var(--easing-out), opacity var(--dur-400), scale var(--dur-400) var(--easing-out);
+    }
+    .earth-landscape dialog:is(.collection-sheet, .rail-board, .era-book):not([open]) {
+      pointer-events: none;
+      translate: var(--away);
+      opacity: 0;
+      scale: .981;
+    }
+    .earth-landscape dialog:is(.collection-sheet, .rail-board, .era-book)::backdrop {
+      transition: opacity var(--dur-300), overlay var(--dur-300) allow-discrete, display var(--dur-300) allow-discrete;
+    }
+    .earth-landscape dialog:is(.collection-sheet, .rail-board, .era-book):not([open])::backdrop {
+      opacity: 0;
+    }
+    @starting-style {
+      .earth-landscape dialog:is(.collection-sheet, .rail-board, .era-book)[open] {
+        translate: var(--away);
+        opacity: 0;
+        scale: .981;
+      }
+      .earth-landscape dialog:is(.collection-sheet, .rail-board, .era-book)[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+/* The compass stays with the view controls. The bottom edge belongs
+   to the boat, the actual title of the record, and the distance control. */
+.earth-landscape[data-inlet] .landscape-caption {
+  background: radial-gradient(ellipse 320px 157px at var(--edge) calc(var(--scene-nav-height, 65px) + 32px), rgb(8 33 51 / 57%), transparent);
+}
+.earth-landscape[data-inlet] .landscape-caption :is(.world-breadcrumb, .landscape-depth a) {
+  color: #fff;
+  text-shadow: 0 1px 3px #041929, 0 2px 9px #04192999;
+}
+.earth-landscape[data-sea] .landscape-controls .open-journey[aria-haspopup] {
+  inset: calc(62px + 3vh) calc(var(--edge) + 48px) auto auto;
+  z-index: 2;
+  min-width: 44px;
+  justify-content: center;
+}
+/* Keep the owner's links beside the compass, clear of the upright title. */
+.earth-landscape[data-sea]:has(.open-journey) .landscape-edition {
+  right: calc(var(--edge) + 154px);
+}
+.earth-landscape[data-sea]:has(.open-journey) .landscape-edition:lang(en) {
+  right: calc(var(--edge) + 186px);
+}
+.earth-landscape[data-sea] .landscape-controls .landscape-caption #landscape-title {
+  height: fit-content;
+  width: fit-content;
+  max-width: min(64vw, 520px);
+}
+.earth-landscape[data-sea] .landscape-controls #landscape-title:lang(en) {
+  inset: max(182px, 26svh) auto auto var(--edge);
+  font-size: clamp(24px, 3.4vw, 53px);
+}
+.earth-landscape[data-sea] .landscape-controls .open-journey svg {
+  display: block;
+  filter: drop-shadow(0 1px 4px #071932b2);
+}
+@media (max-width: 860px), (max-aspect-ratio: 47/50), (max-height: 565px) {
+  .earth-landscape[data-sea] .landscape-controls .open-journey span {
+    display: none;
+  }
+  .earth-landscape[data-sea] .landscape-controls .open-journey[aria-haspopup] {
+    top: calc(var(--scene-nav-height) - 2px);
+  }
+  .earth-landscape[data-sea] .landscape-controls :is(.landscape-quiet, .world-breadcrumb, .landscape-edition) {
+    top: var(--scene-nav-height);
+  }
+  .earth-landscape[data-sea]:has(.open-journey) .landscape-controls .landscape-edition {
+    right: calc(var(--edge) + 50px);
+  }
+  .earth-landscape[data-sea]:has(.landscape-edition) .landscape-controls .open-journey[aria-haspopup] {
+    top: calc(var(--scene-nav-height) + 42px);
+    right: var(--edge);
+  }
+  .earth-landscape[data-sea]:has(.landscape-edition) #landscape-title:is(:lang(zh), :lang(ja), :lang(ko)) {
+    top: max(calc(var(--scene-nav-height) + 98px), 19svh);
+  }
+  .earth-landscape[data-sea] .landscape-controls .landscape-caption #landscape-title:is(:lang(zh), :lang(ja), :lang(ko)) {
+    bottom: auto;
+  }
+  .earth-landscape[data-sea] .landscape-controls .walk-control input {
+    height: 35px;
+    width: clamp(57px, 17vw, 106px);
+  }
+}
+@media (max-width: 735px), (max-aspect-ratio: 47/50) {
+  .earth-landscape[data-sea] .landscape-controls:not(:has(.reading-bar)) .walk-control {
+    bottom: var(--bottom);
+  }
+  .earth-landscape[data-sea] .landscape-controls .walk-control .walk-hint {
+    max-width: min(32vw, 132px);
+    text-wrap: balance;
+  }
+}
+@media (max-width: 369px) {
+  .earth-landscape[data-sea] .landscape-controls .walk-control .walk-hint {
+    max-width: 89px;
+    letter-spacing: normal;
+    gap: 4px;
+  }
+  .earth-landscape[data-sea] .landscape-controls #landscape-title:lang(en) {
+    top: 149px;
+    font-size: 21px;
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 47/50) {
+  .earth-landscape[data-inlet] .landscape-caption {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0 20px;
+    padding: var(--scene-nav-height) calc(var(--edge) + 102px) 0 var(--edge);
+  }
+  .earth-landscape[data-inlet] .landscape-caption :is(.world-breadcrumb, .landscape-depth) {
+    position: static;
+  }
+}
+@media (max-height: 487px) {
+  .earth-landscape[data-sea] .landscape-controls .landscape-caption #landscape-title {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* A reader can visit a place, or choose the story next to it. */
+.route-with-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  align-items: center;
+}
+.earth-landscape .route-stack .route-with-reading .route-stop {
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  padding-right: 0;
+}
+.earth-landscape .route-stack .route-with-reading .route-preview {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 8px 5px 8px 8px;
+  min-width: 0;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-12);
+  font: 400 var(--fs-13)/1.5 var(--sans);
+  color: var(--note-body);
+  cursor: pointer;
+}
+.earth-landscape .route-stack .route-with-reading .route-preview:is(:hover, :focus-visible) {
+  background-color: var(--note-soft);
+  color: var(--note-ink);
+}
+.route-preview svg,
+.route-preview b {
+  flex: none;
+  color: var(--chapter-color);
+}
+.route-preview b {
+  font: 500 12px var(--mono-font);
+  margin-right: 3px;
+}
+.route-preview em {
+  font-style: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  min-width: 0;
+}
+@media (max-width: 500px) {
+  .route-with-reading {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 4px;
+  }
+  .earth-landscape .route-stack .route-with-reading .route-stop {
+    grid-template-columns: 2.1em minmax(0, 1fr);
+    gap: var(--space-2);
+    min-height: 38px;
+    padding: 6px var(--space-1);
+  }
+  .earth-landscape .route-stack .route-with-reading .route-preview {
+    margin-left: 32px;
+    min-height: 40px;
+    padding: 6px;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .route-preview svg:last-child {
+    margin-left: auto;
+  }
+}

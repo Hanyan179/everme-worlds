@@ -1,0 +1,601 @@
+/* Leave the sky clear during free fall. The selected month, reading
+   control and the way back remain available in the same positions. */
+.earth-landscape[data-place="blackhole"] .landscape-caption h1{
+  transition: color var(--dur-500),text-shadow var(--dur-500);
+}
+.earth-landscape[data-place="blackhole"]:has(.walk-control[data-falling]) .landscape-caption h1 {
+  color:transparent;
+  text-shadow:none;
+}
+.well-scale {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  font:var(--fs-12) var(--sans);
+}
+.walk-control .well-trip {
+  display:flex;
+  justify-content:center;
+  gap:var(--space-2);
+  width:auto;
+  min-width:var(--space-12);
+  text-shadow:inherit;
+  letter-spacing:var(--ls-6);
+}
+.walk-control .well-trip svg {
+  fill:currentColor;
+  filter:drop-shadow(0 0 5px rgb(133 181 255 / 64%));
+}
+.walk-control .well-trip:hover {
+  color:var(--world-ink);
+  text-shadow:0 0 8px rgb(133 181 255 / 83%);
+}
+.earth-landscape[data-time] {
+  --note-glass: rgb(8 17 32 / 83%);
+  --chapter-color: #ecce9c;
+}
+.era-compass,
+.era-none {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: var(--bottom);
+  color: var(--world-ink);
+  display: flex;
+  align-items: center;
+  font: var(--fs-13)/1.5 var(--sans);
+  gap: var(--space-3);
+  max-width: calc(100% - 2 * var(--edge));
+  white-space: nowrap;
+}
+.era-compass :is(label, span, a, button),
+.era-turn,
+.era-book :is(button, a, header, footer, small) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.era-compass :is(button, a),
+.era-book :is(button, a),
+.era-none button {
+  font: inherit;
+  min-height: 44px;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 var(--space-2);
+  cursor: pointer;
+}
+.era-compass label {
+  position: relative;
+  min-height: 44px;
+  color: var(--chapter-color);
+  font: var(--fs-16) var(--serif);
+}
+.era-compass label:focus-within {
+  outline: 1px solid currentColor;
+  outline-offset: var(--space-1);
+}
+.era-compass select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+.era-turn {
+  gap: 0;
+}
+.era-compass .era-continue,
+.era-book footer a {
+  border: 1px solid var(--note-border);
+  border-radius: var(--r-full);
+  padding: 0 var(--space-4);
+  background: linear-gradient(130deg, var(--note-line), var(--note-soft));
+}
+.era-compass :is(button, a):hover,
+.era-book :is(button, a):hover {
+  color: var(--chapter-color);
+}
+.earth-landscape:has(dialog[open]) .era-compass,
+html[data-passage="travel"] .era-compass,
+html[data-passage="prepare"] .era-compass {
+  visibility: hidden;
+}
+.era-book {
+  box-sizing: border-box;
+  margin: auto auto auto var(--edge);
+  width: min(90vw, 493px);
+  max-height: 81svh;
+  color: var(--note-ink);
+  background: radial-gradient(ellipse 85% 43% at 9% 0%, rgb(97 138 174 / 21%), transparent), var(--note-glass);
+  border: 1px solid var(--note-border);
+  border-radius: var(--r-24);
+  box-shadow: var(--note-shadow);
+  backdrop-filter: blur(var(--blur-20)) saturate(1.14);
+  padding: clamp(19px, 3vw, 32px);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  font: var(--fs-13)/1.58 var(--sans);
+}
+.era-book::backdrop {
+  background: linear-gradient(90deg, rgb(0 2 8 / 35%), transparent 87%);
+}
+.era-book :is(header, footer) {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.era-book header {
+  align-items: flex-start;
+}
+.era-book header button {
+  border-radius: var(--r-full);
+  background: var(--note-soft);
+  width: 44px;
+  padding: 0;
+}
+.era-book :is(h2, h3, p) {
+  margin: 0;
+  color: inherit;
+}
+.era-book h2 {
+  font: 400 clamp(27px, 3.1vw, 37px)/1.5 var(--serif);
+}
+.era-book small {
+  color: var(--chapter-color);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-4);
+}
+.era-book small i {
+  display: block;
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.era-top {
+  display: flex;
+  gap: var(--space-3);
+  margin-block: var(--space-2) var(--space-4);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.era-top button {
+  flex: none;
+  color: var(--note-muted);
+  padding-inline: var(--space-1);
+}
+.era-top button[aria-pressed="true"] {
+  color: var(--chapter-color);
+  box-shadow: inset 0 -1px 0 currentColor;
+}
+.era-leaves {
+  display: grid;
+  gap: var(--space-4);
+}
+.era-leaves article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--note-line);
+}
+.era-leaves h3 {
+  margin: var(--space-2) 0;
+  font: 400 var(--fs-20)/1.48 var(--serif);
+}
+.era-leaves p {
+  color: var(--note-body);
+  font: var(--fs-14)/1.85 var(--sans);
+  white-space: pre-line;
+}
+.era-leaves a {
+  padding: 0;
+  color: var(--chapter-color);
+}
+.era-book footer {
+  margin-top: var(--space-6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .era-book[open] {
+    animation: era-opening var(--dur-500) var(--easing-out) both;
+  }
+  @keyframes era-opening {
+    from {
+      opacity: 0;
+      translate: 0 17px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}
+@media (max-width: 1160px) {
+  .era-compass,
+  .era-none {
+    bottom: calc(var(--bottom) + var(--space-16));
+  }
+  .earth-landscape[data-time] .landscape-caption h1 {
+    bottom: calc(var(--bottom) + 123px);
+  }
+}
+@media (max-width: 680px), (max-aspect-ratio: 47/50) {
+  .era-book {
+    margin: auto auto var(--bottom);
+    max-height: 76svh;
+  }
+  .era-compass,
+  .era-none {
+    bottom: calc(var(--bottom) + 145px);
+    gap: var(--space-1);
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 90vw;
+  }
+  .era-compass .era-turn {
+    width: 100%;
+  }
+  .era-turn button {
+    width: 44px;
+  }
+  .era-compass .era-glimpse,
+  .era-compass .era-continue {
+    padding-inline: var(--space-3);
+  }
+}
+@media (max-height: 514px) and (min-width: 614px) {
+  .era-compass {
+    inset: auto var(--edge) var(--bottom) auto;
+    translate: none;
+    gap: 0;
+  }
+  .earth-landscape[data-time] .walk-control {
+    bottom: calc(var(--bottom) + 49px);
+  }
+  .earth-landscape[data-time] .landscape-caption h1 {
+    bottom: calc(var(--bottom) + 55px);
+  }
+  .era-book {
+    margin: auto;
+  }
+}
+
+.earth-landscape[data-quiet="true"] :is(.era-compass, .era-none),
+.earth-landscape[data-time]:has(.era-book[open]) .landscape-caption {
+  visibility: hidden;
+}
+.earth-landscape[data-place="blackhole"] .landscape-caption h1,
+.earth-landscape[data-place="valley"]:has(.landscape-depth) .landscape-caption h1 {
+  top: auto;
+  bottom: calc(var(--bottom) + 64px);
+}
+.earth-landscape[data-look="look-forest"] {
+  --chapter-color: #f6d397;
+  --note-glass: rgb(15 31 31 / 78%);
+  background:
+    radial-gradient(ellipse 38% 24% at 2% 7%, rgb(5 25 26 / 47%), transparent),
+    linear-gradient(0deg, rgb(3 21 26 / 53%), transparent 26%);
+}
+@media (max-width: 1160px) {
+  .earth-landscape[data-place="blackhole"][data-time] .landscape-caption h1 {
+    bottom: calc(var(--bottom) + 123px);
+  }
+}
+@media (max-width: 767px), (max-aspect-ratio: 47/50) {
+  .earth-landscape:is([data-place="valley"], [data-place="blackhole"]):has(.landscape-depth) .landscape-caption h1,
+  .earth-landscape:is([data-place="saturn"], [data-place="blackhole"])[data-time] .landscape-caption h1 {
+    top: calc(var(--scene-nav-height) + 110px);
+    bottom: auto;
+    font-size: clamp(22px, 6.2vw, 32px);
+    letter-spacing: var(--ls-6);
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 47/50) {
+  .earth-landscape:is([data-place="valley"], [data-place="blackhole"], [data-place="saturn"]):has(.landscape-depth)
+    .landscape-caption
+    h1 {
+    top: auto;
+    bottom: calc(var(--bottom) + 52px);
+    font-size: var(--fs-20);
+  }
+}
+
+/* A single mark follows the selected month, including when the observer
+   zooms or reverses. The rest of the calendar stays in the starlight. */
+.era-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  z-index: 1;
+  color: var(--chapter-color);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: var(--r-full);
+}
+.era-pin::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-2);
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
+  box-shadow: 0 0 15px rgb(253 188 117 / 16%);
+  transition:
+    scale var(--dur-250),
+    border-color var(--dur-250);
+}
+.era-pin:is(:hover, :focus-visible)::before {
+  scale: 1.24;
+  border-color: currentColor;
+}
+.era-pin span {
+  position: absolute;
+  pointer-events: none;
+  width: max-content;
+  left: 50%;
+  top: calc(100% + var(--space-1));
+  translate: -50% 0;
+  font: var(--fs-12) var(--serif);
+  color: var(--world-ink);
+  text-shadow:
+    0 1px 4px var(--black-65),
+    0 2px 12px var(--black-65);
+}
+@media (max-width: 680px), (max-aspect-ratio: 47/50) {
+  /* The compass already spells out the active month below the star. */
+  .era-pin span {
+    display: none;
+  }
+  .earth-landscape[data-time] .era-compass {
+    text-shadow: 0 1px 4px var(--black-65), 0 1px 14px var(--black-65);
+  }
+}
+@media (max-height: 680px) and (max-aspect-ratio: 47/50) {
+  .earth-landscape[data-place="blackhole"][data-time] .landscape-caption h1 {
+    top: calc(var(--scene-nav-height) + 84px);
+    text-shadow: 0 1px 4px var(--black-65), 0 0 18px var(--black-65);
+  }
+  .earth-landscape[data-time] .era-compass {
+    bottom: calc(var(--bottom) + 116px);
+  }
+  .earth-landscape[data-time] .walk-control {
+    bottom: calc(var(--bottom) + 22px);
+  }
+  .earth-landscape[data-time] .era-compass::before {
+    content: "";
+    position: absolute;
+    inset: -42% -22%;
+    background: radial-gradient(ellipse at center, rgb(7 16 30 / 82%), transparent 71%);
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+.earth-landscape:is([data-quiet="true"], :has(dialog[open])) .era-pin,
+html[data-passage] .era-pin {
+  visibility: hidden;
+  pointer-events: none;
+}
+.era-book .era-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+}
+.era-book .era-revisit {
+  color: var(--note-muted);
+}
+.era-book:not([data-replay]) article[data-marked] {
+  border-color: color-mix(in srgb, var(--chapter-color) 66%, transparent);
+}
+.era-book[data-replay] {
+  --chapter-color: #d0e3ff;
+  background:
+    radial-gradient(98% 74% at 7% -9%, rgb(124 153 219 / 24%), transparent),
+    radial-gradient(104% 74% at 106% 119%, rgb(121 89 184 / 18%), transparent),
+    linear-gradient(146deg, rgb(21 31 54 / 85%), rgb(10 14 28 / 78%));
+  width: min(91vw, 498px);
+  border-radius: var(--r-24);
+  border-color: rgb(190 217 255 / 21%);
+}
+.era-book[data-replay] .era-top {
+  margin-bottom: var(--space-1);
+}
+.era-book[data-replay] .era-leaves {
+  min-height: min(28svh, 222px);
+  align-items: center;
+}
+.era-book[data-replay] article {
+  position: relative;
+  border-top: none;
+  padding-block: var(--space-6) var(--space-2);
+}
+.era-book[data-replay] .era-leaves h3 {
+  font: 400 clamp(23px, 2.42vw, 31px) / 1.38 var(--serif);
+  margin: var(--space-3) 0;
+  text-wrap: pretty;
+}
+.era-book[data-replay] .era-leaves p {
+  font: var(--fs-16)/1.88 var(--serif);
+  color: var(--note-ink);
+  white-space: pre-line;
+  max-height: min(34svh, 26rem);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.era-book[data-replay] footer {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--note-line);
+  padding-top: var(--space-4);
+}
+.era-strip {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 44px;
+  line-height: var(--lh-100);
+  color: var(--chapter-color);
+}
+.era-strip button {
+  width: 44px;
+  padding: 0;
+  flex: none;
+}
+.era-strip button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.era-strip span {
+  flex: none;
+  font: var(--fs-12)/1.4 var(--mono-font);
+  font-variant-numeric: tabular-nums;
+}
+.era-strip input {
+  appearance: none;
+  background:
+    linear-gradient(var(--note-line), var(--note-line)) center / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--note-border) 0 1px, transparent 1px 7px) center / 100% 7px no-repeat;
+  height: 44px;
+  margin: 0;
+  min-width: 32px;
+  flex: 1;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.era-strip input::-webkit-slider-thumb {
+  appearance: none;
+  height: 9px;
+  width: 9px;
+  border-radius: var(--r-full);
+  background: var(--chapter-color);
+  box-shadow: 0 0 12px var(--chapter-color);
+}
+.era-strip input::-moz-range-thumb {
+  height: 9px;
+  width: 9px;
+  border-radius: var(--r-full);
+  background: var(--chapter-color);
+  border: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .era-book[data-replay][open] article {
+    animation: recollect var(--dur-400) var(--easing-out) both;
+  }
+  @keyframes recollect {
+    from {
+      opacity: 0.7;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 680px), (max-aspect-ratio: 47/50) {
+  .era-book[data-replay] {
+    max-height: min(79svh, 664px);
+    padding: var(--space-5);
+  }
+  .era-book[data-replay] article {
+    padding-top: var(--space-2);
+  }
+  .era-book[data-replay] .era-leaves {
+    min-height: 0;
+  }
+  .era-book[data-replay] .era-leaves p {
+    max-height: min(19svh, 12rem);
+  }
+  .era-book[data-replay] footer {
+    margin-top: var(--space-1);
+  }
+}
+.era-compass .era-page-title {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  display: block;
+  font: 500 var(--fs-16)/var(--lh-150) var(--serif);
+  letter-spacing: var(--ls-2);
+  width: max-content;
+  text-shadow: 0 2px 8px var(--black-65);
+  max-width: min(37vw, 30rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-aspect-ratio: 47/50), (max-width: 680px) {
+  .era-compass .era-page-title {
+    max-width: 81vw;
+    font-size: var(--fs-14);
+  }
+}
+@media (max-height: 600px) {
+  .era-compass .era-page-title { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .era-compass .era-page-title { animation: landscape-arrive var(--dur-500) var(--easing-out) both; }
+  .era-book[open] .era-leaves[aria-live] article { animation: landscape-arrive var(--dur-400) var(--easing-out) both; }
+}
+.era-book .era-search {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  border-bottom: 1px solid var(--note-line);
+  min-height: 44px;
+  color: var(--note-muted);
+  margin: 0 0 var(--space-3);
+}
+.era-book .era-search:focus-within {
+  color: var(--chapter-color);
+  border-color: currentColor;
+}
+.era-search input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  background: transparent;
+  color: var(--note-ink);
+  border: 0;
+  font: var(--fs-16)/var(--lh-150) var(--sans);
+  outline: none;
+}
+.era-search input::placeholder {
+  color: var(--note-muted);
+  font-size: var(--fs-13);
+}
+.era-search output {
+  font-variant-numeric: tabular-nums;
+}
+.era-book .era-no-match {
+  font: var(--fs-14)/var(--lh-170) var(--sans);
+  padding-block: var(--space-4);
+  color: var(--note-body);
+}
+
+.era-book .era-daily {
+  display: grid;
+  gap: var(--space-4);
+  margin-block: var(--space-3);
+}
+.era-book .era-daily aside {
+  border-inline-start: 1px solid var(--note-line);
+  padding-inline-start: var(--space-4);
+}
+.era-book .era-daily aside p {
+  color: var(--note-body);
+  font: var(--fs-14)/var(--lh-185) var(--sans);
+}
+.era-book .era-daily a {
+  justify-self: start;
+}
+.era-book .era-actions button[aria-expanded] {
+  color: var(--chapter-color);
+  padding-inline: 0;
+  min-height: 44px;
+}

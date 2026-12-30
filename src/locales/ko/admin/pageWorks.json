@@ -1,0 +1,18 @@
+{
+  "saved": "작업 페이지를 업데이트했습니다",
+  "noNumbers": "아직 수치가 없습니다",
+  "noLanguages": "언어 데이터 없음",
+  "pick": "내 GitHub에서 고르기",
+  "pickAs": "내 GitHub에서 고르기({{account}})",
+  "noAccount": "사이트 설정에 GitHub 계정이 아직 없어서, 아래에 URL을 붙여 넣는 방식으로만 추가할 수 있습니다.",
+  "added": "추가됨",
+  "addArrow": "추가 →",
+  "paste": "저장소 URL 또는 owner/name",
+  "add": "추가",
+  "listHead": "작품 목록",
+  "empty": "GitHub 저장소를 선택하거나 붙여 넣으세요.",
+  "origin": "첫 항목",
+  "name": "표시 이름 · 비워 두면 repo 이름 사용",
+  "what": "작품 설명",
+  "setOrigin": "맨 앞으로"
+}

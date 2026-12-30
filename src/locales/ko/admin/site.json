@@ -1,0 +1,103 @@
+{
+  "settings": {
+    "title": "사이트 설정",
+    "latin": "Site",
+    "identityHead": "사이트 정보",
+    "localesHead": "사이트 언어",
+    "pagesHead": "섹션 관리",
+    "saved": "사이트 설정을 저장했습니다",
+    "invalid": "저장하기 전에 표시된 항목을 확인하세요",
+    "descriptionsHead": "섹션 이름과 설명",
+    "confirmTitle": "기본 언어를 변경할까요?",
+    "confirmDesc": "기본 언어가 {{from}}에서 {{to}}로 변경됩니다. {{host}}/blog 등 언어 접두사가 없는 링크는 {{to}}로 표시됩니다. {{from}} 페이지는 /{{fromPrefix}}/로 이동하고 /{{toPrefix}}/ 링크는 접두사가 없는 주소로 연결됩니다.",
+    "confirmOk": "확인 후 저장",
+    "cancel": "취소",
+    "displayName": "표시 이름",
+    "summary": "설명",
+    "englishName": "영문 표시 이름",
+    "editEntries": "{{name}} 항목 편집",
+    "area": "설정 섹션",
+    "overview": "설정 요약",
+    "section": "섹션 선택",
+    "enabled": "활성 섹션",
+    "openLocales": "사용 언어",
+    "changes": "저장 대기 중인 변경 사항",
+    "pending": "{{count}}개 섹션 변경",
+    "draft": "저장 안 됨",
+    "legacy": "이전 설정의 초안은 보존되며 이번 저장에 포함되지 않습니다.",
+    "clean": "설정 저장됨"
+  },
+  "descriptions": {
+    "home": "홈",
+    "aboutLead": "프로필 메뉴 소개",
+    "notes": "문서",
+    "moments": "단상",
+    "works": "제품",
+    "collection": "컬렉션",
+    "about": "소개",
+    "setup": "라이브러리",
+    "log": "사이트 연혁",
+    "messages": "방명록",
+    "photos": "문서 이미지",
+    "friends": "추천 링크",
+    "colophon": "사이트 소개",
+    "filled": "{{count}}개 작성함",
+    "chronicle": "연대기"
+  },
+  "lang": {
+    "defaultLabel": "기본 언어",
+    "othersLabel": "추가 언어"
+  },
+  "identity": {
+    "name": "사이트 이름",
+    "author": "작성자",
+    "authorHint": "기본값은 사이트 이름",
+    "url": "주소",
+    "description": "사이트 설명",
+    "email": "공개 이메일",
+    "github": "GitHub 사용자 이름",
+    "optional": "선택",
+    "shareCard": "공유 카드 미리 보기",
+    "launchPad": "지도 기준 좌표",
+    "launchPadHint": "지리 화면에 사용하는 기준점입니다. 소수점 한 자리로 공개됩니다.",
+    "lat": "위도",
+    "lon": "경도",
+    "locate": "현재 위치 사용",
+    "locating": "위치 확인 중…",
+    "locateFailed": "위치를 가져오지 못했어요(브라우저 권한이 없거나 https가 아님). 위도·경도를 직접 입력해도 돼요",
+    "errors": {
+      "nameRequired": "사이트 이름은 비워 둘 수 없습니다",
+      "nameTooLong": "사이트 이름은 최대 {{max}}자입니다",
+      "authorTooLong": "작성자 이름은 최대 {{max}}자입니다",
+      "descriptionTooLong": "소개는 최대 {{max}}자입니다",
+      "email": "이메일 형식이 올바르지 않습니다",
+      "github": "GitHub 사용자 이름은 영문, 숫자, 하이픈만 쓸 수 있고 최대 39자입니다",
+      "launchPad": "위도는 -{{max}}~{{max}}, 경도는 -180~180 사이여야 해요"
+    }
+  },
+  "pages": {
+    "groupContent": "콘텐츠",
+    "groupProfile": "개인 사이트 섹션",
+    "groupSite": "사이트 및 소통",
+    "desc": {
+      "moments": "짧은 글과 일상의 관찰",
+      "works": "제품 및 인터랙티브 작품",
+      "collection": "책, 영상, 음악 모음",
+      "setup": "읽기 자료, 추천 사이트 및 외부 자료",
+      "log": "날짜별 주요 사건과 이정표",
+      "messages": "방문자 메시지와 답글",
+      "photos": "공개 문서의 이미지",
+      "friends": "추천 사이트와 링크 신청",
+      "colophon": "사이트 안내와 자주 묻는 질문"
+    }
+  },
+  "sky": {
+    "preview": "미리보기",
+    "standby": "미리보기",
+    "yourHome": "당신의 홈",
+    "note": "활성 섹션을 방문자에게 표시합니다. 글과 소개는 항상 공개됩니다.",
+    "menuAbout": "소개",
+    "menuMore": "더 보기",
+    "off": "끔"
+  }
+}

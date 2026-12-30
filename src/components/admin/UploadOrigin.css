@@ -1,0 +1,25 @@
+.up-origin {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--adm-quiet);
+  font-size: var(--fs-13);
+  padding: var(--space-4);
+}
+.up-origin > div,
+.up-origin strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.up-origin strong {
+  color: var(--ink);
+  gap: var(--space-2);
+}
+.up-origin bdi {
+  font-family: var(--mono-font);
+  overflow-wrap: anywhere;
+}
+.up-origin a {
+  margin-inline-start: auto;
+}

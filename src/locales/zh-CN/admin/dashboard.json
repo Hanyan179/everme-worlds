@@ -1,0 +1,46 @@
+{
+  "title": "仪表盘",
+  "writeThought": "新建动态",
+  "writePost": "新建文档",
+  "go": {
+    "review": "去审核 →",
+    "look": "查看详情 →",
+    "continue": "继续写 →",
+    "list": "看清单 →"
+  },
+  "todo": {
+    "heading": "待处理事项",
+    "headingCount": "等你处理 · {{count}} 件",
+    "loading": "正在加载待办",
+    "empty": "暂无待办事项",
+    "comments": "待审核评论",
+    "newestCommentOnPost": "最新一条来自 {{author}}，在〈{{title}}〉",
+    "newestCommentElsewhere": "最新一条来自 {{author}}，在动态记录或留言板",
+    "friends": "友链申请",
+    "newestFriend": "最新一份是〈{{name}}〉，{{date}} 发来的",
+    "drafts": "文档草稿",
+    "stalestDraft": "最早更新 · {{date}} · {{title}}",
+    "gaps": "待补译文档",
+    "gapsDetail": "缺 EN {{en}} · 日 {{ja}} · 韩 {{ko}}（简中由繁中转换，不计在内）"
+  },
+  "tiles": {
+    "label": "站点概览",
+    "posts": "文档",
+    "postsSub": "已发布 · 草稿 {{drafts}}",
+    "postsSubScheduled": "已发布 · 草稿 {{drafts}} · 下一篇定时 {{when}}",
+    "recent": "近 30 天",
+    "recentSub": "篇新写的",
+    "comments": "留言",
+    "commentsSub": "近 7 天 · 待审核 {{pending}}",
+    "views": "浏览",
+    "viewsSub": "所有文档加起来"
+  },
+  "recent": {
+    "heading": "最近编辑",
+    "all": "全部文档",
+    "allLabel": "查看全部文档",
+    "empty": "尚无文档",
+    "meta": "文档 · {{category}} · {{when}}",
+    "uncategorized": "未分类"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "expand": "展开侧边栏",
+  "collapse": "收起侧边栏",
+  "profileMenu": "设置与个人偏好",
+  "personalization": "个性化",
+  "siteSettings": "站点设置",
+  "accounts": "账号管理",
+  "viewSite": "查看网站",
+  "preferencesDescription": "调整后台的外观和语言。",
+  "appearance": "外观",
+  "appearanceDescription": "更改后立即生效，不会影响公开网站。",
+  "languageDescription": "仅切换后台界面语言，不改变已发布的内容。",
+  "light": "浅色",
+  "dark": "深色",
+  "system": "跟随系统",
+  "savedAutomatically": "更改会自动保存在当前浏览器",
+  "accent": "主题色",
+  "accentDescription": "选择强调色，明暗模式共用并自动保存。",
+  "accents": {
+    "graphite": "石墨",
+    "blue": "蓝色",
+    "violet": "紫罗兰",
+    "teal": "青绿",
+    "amber": "琥珀",
+    "rose": "玫红"
+  }
+}

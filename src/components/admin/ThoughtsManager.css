@@ -1,0 +1,577 @@
+/* 碎念（元件見 ThoughtsManager.tsx）：撰寫框、附上的作品、前台預覽、發過的、最近的紀錄。 */
+
+.adm-th-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+/* ── 撰寫框：統一 Liquid Glass 卡片與柔和輸入區 ── */
+.adm-th-compose {
+  display: flex;
+  flex-direction: column;
+  background: var(--admin-glass-panel);
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-20);
+  box-shadow: var(--admin-glass-card-shadow);
+  transition: border-color var(--dur-200) ease;
+}
+
+.adm-th-compose:focus-within {
+  border-color: var(--line-strong);
+}
+
+.adm-th-text {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-3);
+}
+
+.adm-th-text .adm-prompt-mark {
+  font-size: var(--fs-16);
+  line-height: var(--lh-170);
+}
+
+.adm-th-text textarea,
+.adm-th-text textarea.adm-glass-textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  border-radius: 0;
+  outline: none;
+  resize: vertical;
+  color: var(--ink);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-16);
+  line-height: var(--lh-170);
+}
+
+.adm-th-text textarea.adm-glass-textarea:hover:not(:disabled),
+.adm-th-text textarea.adm-glass-textarea:focus-visible {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.adm-th-text textarea::placeholder {
+  color: var(--ink-subtle);
+}
+
+.adm-th-url {
+  margin: 0 var(--space-5) var(--space-4);
+}
+
+.adm-th-attached {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0 var(--space-5) var(--space-4) calc(var(--space-5) + var(--space-6));
+  padding: var(--space-3-5);
+  border: 1px solid var(--admin-glass-border-subtle);
+  border-radius: var(--r-16);
+  background: var(--wash);
+}
+
+.adm-th-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.adm-th-attachments,
+.adm-th-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.adm-th-actions {
+  justify-content: flex-end;
+}
+
+.adm-th-attachments {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.adm-th-attachments :is(.adm-btn, .adm-glass-btn)[aria-pressed="true"] {
+  background: var(--wash-strong);
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.adm-th-attachments svg {
+  flex: none;
+}
+
+.adm-th-attach-label {
+  font-size: var(--fs-12);
+  font-weight: 500;
+  color: var(--ink-subtle);
+}
+
+.adm-kbd {
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  opacity: 0.8;
+}
+
+.adm-th-bar kbd {
+  margin-left: var(--space-1-5);
+}
+
+@media (max-width: 480px) {
+  .adm-th-attachments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adm-th-attachments > .adm-meta {
+    grid-column: 1 / -1;
+  }
+
+  .adm-th-actions > :is(.adm-btn-primary, .adm-glass-btn-primary) {
+    flex: 1;
+  }
+}
+
+/* ── 附上的作品：海報、種類與小字、名字 ── */
+.adm-th-card {
+  min-width: 0;
+  display: flex;
+  gap: var(--space-4);
+}
+
+.adm-th-attached .adm-th-card {
+  flex: 1;
+}
+
+.adm-th-poster {
+  flex: none;
+  box-sizing: border-box;
+  width: 64px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.adm-th-poster[data-square],
+.adm-th-thumb[data-square] {
+  aspect-ratio: 1;
+}
+
+.adm-th-card[data-compact] .adm-th-poster {
+  width: 48px;
+}
+
+.adm-th-card-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1-5);
+}
+
+.adm-th-card-title {
+  font-size: var(--fs-18);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.adm-th-card[data-compact] .adm-th-card-title {
+  font-size: var(--fs-16);
+}
+
+/* ── 前台预览：与后台一致的 Liquid Glass 预览卡片 ── */
+.adm-th-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  background: var(--admin-glass-panel);
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-20);
+  box-shadow: var(--admin-glass-card-shadow);
+}
+
+.adm-th-preview-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2-5);
+  font-size: var(--fs-14);
+}
+
+.adm-th-preview-author {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.adm-th-preview-text {
+  margin: 0;
+  font-size: var(--fs-14);
+  line-height: var(--lh-170);
+  color: var(--ink-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.adm-th-placeholder {
+  color: var(--ink-subtle);
+}
+
+.adm-th-preview .adm-th-card {
+  padding: var(--space-3);
+  border: 1px solid var(--admin-glass-border-subtle);
+  border-radius: var(--r-16);
+  background: var(--wash);
+}
+
+/* ── 分段胶囊切换 ── */
+.adm-seg-glass {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1);
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-full);
+  background: var(--admin-glass-panel);
+  box-shadow: inset 0 1px 0 var(--admin-glass-specular);
+}
+
+.adm-seg-glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 var(--space-3-5);
+  border: 0;
+  border-radius: var(--r-full);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-150) ease,
+    color var(--dur-150) ease;
+}
+
+.adm-seg-glass-btn:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.adm-seg-glass-btn[aria-pressed="true"] {
+  background: var(--signal);
+  color: var(--on-signal);
+  font-weight: 600;
+  box-shadow: var(--admin-glass-field-shadow);
+}
+
+.adm-seg-glass-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* ── 發過的、最近的紀錄：一列一則，點線分隔 ── */
+.adm-th-list,
+.adm-th-records {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-th-records .adm-row-title {
+  font-size: var(--fs-14);
+}
+
+.adm-th-list .adm-row[data-editing] .adm-row-title {
+  color: var(--signal);
+}
+
+.adm-th-thumb {
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--admin-glass-border-subtle);
+  border-radius: var(--r-6);
+}
+
+/* 寫過的退成淡墨：還是可以再寫一則 */
+.adm-th-records .adm-row[data-done] .adm-row-title,
+.adm-th-records .adm-row[data-done] :is(.adm-btn, .adm-glass-btn) {
+  color: var(--ink-subtle);
+}
+
+.adm-th-taxonomy,
+.adm-th-compose .adm-origin-fields {
+  padding-inline: var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.adm-th-library {
+  scroll-margin-top: var(--space-5);
+}
+
+.adm-th-list-controls,
+.adm-th-pager,
+.adm-th-batch-bar,
+.adm-th-check-label,
+.adm-th-list-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.adm-th-list-controls,
+.adm-th-batch-bar,
+.adm-th-list-footer {
+  padding-block: var(--space-3);
+}
+
+.adm-th-list-controls > .adm-meta {
+  margin-inline-end: auto;
+}
+
+.adm-th-list-controls .adm-select {
+  width: auto;
+}
+
+.adm-th-pager input {
+  width: 4.5rem;
+  text-align: center;
+}
+
+.adm-th-batch-bar {
+  border-block: 1px solid var(--line);
+  column-gap: var(--space-3);
+}
+
+.adm-th-batch-bar > :is(.adm-btn-primary, .adm-glass-btn-primary) {
+  margin-inline-start: auto;
+}
+
+.adm-th-row-check,
+.adm-th-check-label {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.adm-th-row-check {
+  align-self: flex-start;
+  padding-inline: var(--space-1);
+}
+
+.adm-th-list .adm-row {
+  padding-inline: var(--space-3);
+  transition: background-color var(--dur-150) ease;
+}
+
+.adm-th-list .adm-row[data-selected] {
+  border-radius: var(--r-16);
+  border-bottom-color: transparent;
+  background: var(--signal-wash);
+}
+
+.adm-th-list-footer {
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .adm-th-list .adm-row {
+    flex-wrap: wrap;
+  }
+  .adm-th-list .adm-row-main {
+    min-width: 8rem;
+  }
+  .adm-th-list .adm-row-actions {
+    margin-inline-start: auto;
+  }
+}
+
+.adm-th-row-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.adm-th-row-details .content-origin {
+  font-size: inherit;
+}
+
+.adm-th-picker {
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--line);
+}
+
+.adm-th-picker .adm-th-records {
+  max-height: min(22rem, 50vh);
+  overflow-y: auto;
+}
+.adm-th-images {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+}
+.adm-th-image-bar,
+.adm-th-photo-actions,
+.adm-th-compare-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.adm-th-image-bar > .adm-meta {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+.adm-th-photo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--space-3);
+}
+.adm-th-photo-list li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: var(--space-16) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+.adm-th-photo-list li > :first-child {
+  grid-row: span 2;
+  width: 100%;
+  height: 100%;
+  max-height: var(--space-20);
+  object-fit: cover;
+  background: var(--wash);
+  border-radius: var(--r-10);
+}
+.adm-th-photo-actions { justify-content: end; }
+.adm-th-photo-actions > .adm-meta { margin-right: auto; }
+.adm-th-photo-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  max-width: 36rem;
+}
+.adm-th-photo-preview[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.adm-th-photo-preview > * {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1.41;
+  object-fit: cover;
+  border-radius: var(--r-10);
+}
+.adm-th-photo-preview[data-count="1"] img {
+  max-height: 42svh;
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+.adm-th-photo-preview[data-count="3"] > :first-child {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+.adm-th-poster.adm-cover-empty {
+  display: grid;
+  place-items: center;
+  color: var(--signal);
+  background: var(--wash);
+}
+.adm-th-review {
+  scroll-margin-block: var(--space-16) var(--space-6);
+  min-width: 0;
+}
+.adm-th-compare {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  min-width: 0;
+}
+.adm-th-compare h3, .adm-th-compare p {
+  margin: 0;
+}
+.adm-th-compare-field {
+  min-width: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.adm-th-compare-field > legend {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-13);
+  font-weight: 500;
+}
+.adm-th-compare-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.adm-th-compare-pair > div {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--space-2);
+}
+.adm-th-compare-value {
+  color: var(--ink-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: var(--lh-160);
+  font-size: var(--fs-14);
+  max-height: min(27vh,16rem);
+  overflow-y: auto;
+}
+.adm-th-compare-actions { justify-content: end; }
+.adm-th-proof {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit,minmax(min(6rem,100%),1fr));
+  gap: var(--space-3);
+}
+.adm-th-proof figure {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+.adm-th-proof img {
+  width: min(100%,var(--space-16));
+  height: var(--space-12);
+  object-fit: cover;
+  border-radius: var(--r-6);
+}
+@media(max-width: 640px) {
+  .adm-th-images { padding-inline: var(--space-3); }
+  .adm-th-image-bar > .adm-meta { flex-basis: 100%; }
+  .adm-th-compare { padding: var(--space-3); }
+  .adm-th-compare-pair { grid-template-columns: minmax(0, 1fr); }
+}

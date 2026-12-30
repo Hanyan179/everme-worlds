@@ -1,0 +1,21 @@
+{
+  "site": "Personal website",
+  "title": "Content admin",
+  "description": "Manage your articles, documents and projects.",
+  "noAccess": "This account has no admin access. Sign in with an administrator account.",
+  "username": "Username",
+  "password": "Password",
+  "submit": "Sign in",
+  "submitting": "Signing in…",
+  "back": "Back to website",
+  "errors": {
+    "invalidCredentials": "Incorrect username or password. Please try again.",
+    "rateLimited": "Too many sign-in attempts. Please try again later.",
+    "unavailable": "Sign-in is temporarily unavailable. Please try again later.",
+    "invalidResponse": "Sign-in did not complete. Please try again.",
+    "sessionUnavailable": "Unable to verify your session. Please try again later.",
+    "forbidden": "This account has no admin access.",
+    "network": "Unable to connect. Check your connection and try again.",
+    "failed": "Sign-in failed. Please try again."
+  }
+}

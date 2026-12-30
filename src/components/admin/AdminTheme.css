@@ -1,0 +1,1132 @@
+/* 后台使用独立的 Liquid Glass 主题，柔和环境光晕衬托折射玻璃；公开站点继续使用自身的自然场景与排版。
+   同时映射共享语义变量与 shadcn 变量，body.admin-mode 使 portal 也继承正确配色。 */
+:is(.admin-layout, .admin-mode) {
+  --admin-ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: var(--admin-ui-font);
+  --latin-display: var(--admin-ui-font);
+  --ground: #fff;
+  --ground-rgb: 255, 255, 255;
+  --admin-canvas: #eef1f6;
+  --admin-brand-surface: #fff;
+  --admin-monitor: #071621;
+  --admin-monitor-text: #fff;
+  --admin-monitor-shade: linear-gradient(0deg, rgb(5 11 22 / 88%), transparent 52%, transparent 72%, rgb(5 11 22 / 40%));
+  --admin-control-radius: var(--r-12);
+  --admin-card-radius: var(--r-20);
+  --admin-accent-color: #252a32;
+  --on-signal: #fff;
+  --admin-switch-on: var(--signal);
+  --paper: #20242a;
+  --paper-rgb: 34, 34, 34;
+  --amber: #171717;
+  --amber-rgb: 23, 23, 23;
+  --flare: #b42318;
+  --flare-rgb: 180, 35, 24;
+  --ink: #20242a;
+  --ink-body: #454d58;
+  --ink-muted: #606873;
+  --ink-subtle: #717b88;
+  --line: rgb(15 23 42 / 10%);
+  --line-strong: rgb(15 23 42 / 22%);
+  --wash: rgb(255 255 255 / 54%);
+  --wash-strong: rgb(255 255 255 / 78%);
+  --veil-1: rgb(0 0 0 / 15%);
+  --veil-2: rgb(15 23 42 / 28%);
+  --veil-3: rgb(255 255 255 / 88%);
+  --signal: var(--admin-accent-color);
+  --signal-wash: color-mix(in srgb, var(--signal) 9%, rgb(255 255 255 / 72%));
+  --danger: var(--flare);
+  --corner-frame: none;
+  --admin-sidebar: rgb(255 255 255 / 66%);
+  --admin-primary-hover: color-mix(in srgb, var(--signal) 88%, black);
+  --admin-code-ground: #181818;
+  --admin-code-ink: #e8e8e8;
+  --admin-code-muted: #aaa;
+  --admin-code-line: #3c3c3c;
+
+  /* Liquid Glass 柔和环境光晕与半透玻璃材质变量 */
+  --admin-ambient-bg:
+    radial-gradient(920px 620px at 8% 6%, color-mix(in srgb, var(--signal) 18%, transparent), transparent 64%),
+    radial-gradient(
+      840px 580px at 92% 14%,
+      color-mix(in srgb, var(--signal) 13%, rgb(148 163 184 / 22%)),
+      transparent 62%
+    ),
+    radial-gradient(
+      760px 560px at 64% 94%,
+      color-mix(in srgb, var(--signal) 11%, rgb(148 163 184 / 20%)),
+      transparent 65%
+    ),
+    linear-gradient(155deg, #e5eaf3 0%, #edf1f7 50%, #e7ecf5 100%);
+  --admin-glass-sidebar: rgb(255 255 255 / 66%);
+  --admin-glass-surface: rgb(255 255 255 / 66%);
+  --admin-glass-editor-surface: rgb(255 255 255 / 92%);
+  --admin-glass-panel: rgb(255 255 255 / 64%);
+  --admin-glass-panel-hover: rgb(255 255 255 / 80%);
+  --admin-glass-input: rgb(255 255 255 / 48%);
+  --admin-glass-tint-surface: rgb(255 255 255 / 58%);
+  --admin-glass-ghost-hover: rgb(15 23 42 / 6%);
+  --admin-glass-border: rgb(255 255 255 / 78%);
+  --admin-glass-border-subtle: rgb(15 23 42 / 9%);
+  --admin-glass-checkbox-border: rgb(15 23 42 / 18%);
+  --admin-glass-specular: rgb(255 255 255 / 90%);
+  --admin-glass-shadow: 0 12px 36px rgb(15 23 42 / 7%), 0 2px 8px rgb(15 23 42 / 4%);
+  --admin-glass-card-shadow:
+    inset 0 1px 0 var(--admin-glass-specular), 0 2px 10px rgb(15 23 42 / 3.5%), 0 1px 2px rgb(15 23 42 / 3%);
+  --admin-glass-dock-shadow:
+    inset 0 1px 0 var(--admin-glass-specular), 0 6px 20px rgb(15 23 42 / 5%), 0 1px 3px rgb(15 23 42 / 4%);
+  --admin-glass-elev: 0 20px 52px rgb(15 23 42 / 14%), 0 4px 14px rgb(15 23 42 / 6%);
+  --admin-tabs-highlight: #ffffff;
+  --admin-glass-field-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 88%), inset 0 1px 2px rgb(15 23 42 / 4%), 0 1px 2px rgb(15 23 42 / 3%);
+  --admin-glass-focus-border: color-mix(in srgb, var(--signal) 38%, rgb(15 23 42 / 14%));
+  --admin-glass-focus-ring:
+    inset 0 1px 0 rgb(255 255 255 / 92%), 0 0 0 3px color-mix(in srgb, var(--signal) 12%, transparent);
+  --admin-glass-active-border: color-mix(in srgb, var(--signal) 22%, rgb(255 255 255 / 74%));
+  --admin-glass-checked-bg: linear-gradient(180deg, color-mix(in srgb, var(--signal) 82%, white 18%), var(--signal));
+  --admin-glass-checked-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 34%), 0 2px 6px color-mix(in srgb, var(--signal) 26%, transparent);
+  --admin-sticky-shadow: -8px 0 14px -10px rgb(15 23 42 / 10%);
+  --glass-tint: #ffffff;
+  --admin-surface-solid: #f7f8fb;
+  --admin-ink-light: #20242a;
+  --admin-ink-dark: #eceff3;
+  --admin-glass-danger-bg: #dc2626;
+  --admin-glass-danger-ink: #ffffff;
+  --admin-glass-danger-soft-bg: rgb(220 38 38 / 12%);
+  --admin-glass-danger-soft-ink: #b42318;
+  --admin-glass-success-soft-bg: rgb(22 163 74 / 12%);
+  --admin-glass-success-soft-ink: #15803d;
+  --admin-glass-warning-soft-bg: rgb(217 119 6 / 13%);
+  --admin-glass-warning-soft-ink: #b45309;
+
+  --background: 0 0% 100%;
+  --foreground: 0 0% 13.3%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 13.3%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 13.3%;
+  --primary: 0 0% 9%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 0 0% 20%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 42%;
+  --accent: 0 0% 93%;
+  --accent-foreground: 0 0% 13.3%;
+  --destructive: 4 77% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 90%;
+  --input: 0 0% 83%;
+  --ring: 0 0% 20%;
+  --radius: 0.75rem;
+
+  /* 中和全域 button 紫色變數 */
+  --clr-button: transparent;
+  --clr-button-text: var(--ink);
+
+  color-scheme: light;
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+  background: var(--admin-ambient-bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* One color source for the built-in logo in navigation, login and identity previews.
+   Uploaded images keep their original colors; the public site's palette is independent. */
+:is(.admin-layout, .admin-mode) svg[data-system-logo="default"] {
+  color: var(--signal);
+}
+
+/* 黑色外观只选中后台容器，portal 通过 body.admin-mode 同步继承。 */
+html[data-admin-theme="dark"] :is(.admin-layout, .admin-mode),
+:is(.admin-layout.dark, body.admin-mode.dark, .admin-layout[data-theme="dark"]) {
+  --ground: #1b1e22;
+  --admin-canvas: #101318;
+  --admin-accent-color: #d8dde5;
+  --on-signal: #171a1e;
+  --admin-switch-on: color-mix(in srgb, var(--signal) 66%, var(--ground));
+  --ground-rgb: 27, 30, 34;
+  --paper: #eee;
+  --paper-rgb: 238, 238, 238;
+  --amber: #eee;
+  --amber-rgb: 238, 238, 238;
+  --flare: #f49a94;
+  --flare-rgb: 244, 154, 148;
+  --ink: #eceff3;
+  --ink-body: #c7ced7;
+  --ink-muted: #b0b8c3;
+  --ink-subtle: #a2acb9;
+  --line: rgb(255 255 255 / 11%);
+  --line-strong: rgb(255 255 255 / 26%);
+  --wash: rgb(255 255 255 / 6%);
+  --wash-strong: rgb(255 255 255 / 11%);
+  --veil-1: rgb(0 0 0 / 35%);
+  --veil-2: rgb(0 0 0 / 56%);
+  --veil-3: rgb(26 30 37 / 88%);
+  --signal: var(--admin-accent-color);
+  --signal-wash: color-mix(in srgb, var(--signal) 15%, rgb(24 28 34 / 72%));
+  --danger: var(--flare);
+  --admin-sidebar: rgb(24 28 34 / 68%);
+  --admin-primary-hover: color-mix(in srgb, var(--signal) 86%, white);
+
+  --admin-ambient-bg:
+    radial-gradient(920px 620px at 10% 8%, color-mix(in srgb, var(--signal) 20%, transparent), transparent 64%),
+    radial-gradient(840px 580px at 90% 16%, color-mix(in srgb, var(--signal) 12%, rgb(56 68 88 / 28%)), transparent 62%),
+    radial-gradient(760px 560px at 62% 94%, color-mix(in srgb, var(--signal) 10%, rgb(30 41 59 / 34%)), transparent 65%),
+    linear-gradient(155deg, #0d1015 0%, #13171f 52%, #0e1117 100%);
+  --admin-glass-sidebar: rgb(24 28 34 / 68%);
+  --admin-glass-surface: rgb(24 28 34 / 72%);
+  --admin-glass-editor-surface: rgb(24 28 34 / 92%);
+  --admin-glass-panel: rgb(32 37 45 / 64%);
+  --admin-glass-panel-hover: rgb(42 48 58 / 78%);
+  --admin-glass-input: rgb(18 22 28 / 58%);
+  --admin-glass-tint-surface: rgb(32 37 45 / 60%);
+  --admin-glass-ghost-hover: rgb(255 255 255 / 9%);
+  --admin-glass-border: rgb(255 255 255 / 12%);
+  --admin-glass-border-subtle: rgb(255 255 255 / 10%);
+  --admin-glass-checkbox-border: rgb(255 255 255 / 22%);
+  --admin-glass-specular: rgb(255 255 255 / 14%);
+  --admin-glass-shadow: 0 14px 40px rgb(0 0 0 / 34%), 0 2px 10px rgb(0 0 0 / 22%);
+  --admin-glass-card-shadow: inset 0 1px 0 var(--admin-glass-specular), 0 4px 16px rgb(0 0 0 / 22%);
+  --admin-glass-dock-shadow: inset 0 1px 0 var(--admin-glass-specular), 0 8px 24px rgb(0 0 0 / 32%);
+  --admin-tabs-highlight: #2e3440;
+  --admin-glass-elev: 0 24px 64px rgb(0 0 0 / 50%), 0 6px 18px rgb(0 0 0 / 30%);
+  --admin-glass-field-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 2px 8px rgb(0 0 0 / 24%);
+  --admin-glass-focus-border: color-mix(in srgb, var(--signal) 52%, rgb(255 255 255 / 14%));
+  --admin-glass-focus-ring:
+    inset 0 1px 0 rgb(255 255 255 / 16%), 0 0 0 3px color-mix(in srgb, var(--signal) 22%, transparent);
+  --admin-glass-active-border: color-mix(in srgb, var(--signal) 34%, rgb(255 255 255 / 14%));
+  --admin-glass-checked-bg: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--signal) 90%, white 10%),
+    color-mix(in srgb, var(--signal) 88%, black 12%)
+  );
+  --admin-glass-checked-shadow: inset 0 1px 0 rgb(255 255 255 / 26%), 0 2px 8px rgb(0 0 0 / 32%);
+  --admin-sticky-shadow: -8px 0 16px -10px rgb(0 0 0 / 36%);
+  --glass-tint: #1e232c;
+  --admin-surface-solid: #161a21;
+  --admin-glass-danger-bg: #ef4444;
+  --admin-glass-danger-ink: #ffffff;
+  --admin-glass-danger-soft-bg: rgb(248 113 113 / 16%);
+  --admin-glass-danger-soft-ink: #fca5a5;
+  --admin-glass-success-soft-bg: rgb(74 222 128 / 15%);
+  --admin-glass-success-soft-ink: #86efac;
+  --admin-glass-warning-soft-bg: rgb(251 191 36 / 16%);
+  --admin-glass-warning-soft-ink: #fcd34d;
+
+  --background: 0 0% 9.8%;
+  --foreground: 0 0% 93.3%;
+  --card: 0 0% 14.9%;
+  --card-foreground: 0 0% 93.3%;
+  --popover: 0 0% 14.9%;
+  --popover-foreground: 0 0% 93.3%;
+  --primary: 0 0% 93.3%;
+  --primary-foreground: 0 0% 9.8%;
+  --secondary: 0 0% 17%;
+  --secondary-foreground: 0 0% 86.7%;
+  --muted: 0 0% 17%;
+  --muted-foreground: 0 0% 66.7%;
+  --accent: 0 0% 20%;
+  --accent-foreground: 0 0% 93.3%;
+  --destructive: 4 82% 77%;
+  --destructive-foreground: 0 0% 9.8%;
+  --border: 0 0% 21%;
+  --input: 0 0% 28%;
+  --ring: 0 0% 75%;
+  color-scheme: dark;
+}
+
+/* Radix locks body overflow while menus are open. Keep the document's full
+   content height so opening a menu on a scrolled page cannot collapse it to
+   the global 100% body height and reset the viewport to the top. */
+body.admin-mode,
+body.admin-mode #root {
+  height: auto;
+  min-height: 100vh;
+}
+
+body.admin-mode::before,
+body.admin-mode::after {
+  display: none;
+}
+
+/* 全局 :lang() 会在每个后代重新声明字体，后台在同样的层级覆盖，避免标题和表单退回宋体。
+   这里只替换界面字体别名，代码的 --mono-font 保留。 */
+:is(body.admin-mode, .admin-layout, .admin-password-login) * {
+  --serif: var(--admin-ui-font);
+  --latin-display: var(--admin-ui-font);
+}
+
+/* ── 表格：列與列之間是點線，滑過墊一層很淡的墨 ── */
+:is(.admin-layout, .admin-mode) table {
+  background: transparent;
+}
+
+:is(.admin-layout, .admin-mode) thead tr {
+  border-color: var(--line);
+}
+
+:is(.admin-layout, .admin-mode) tbody tr {
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--dur-150) ease;
+}
+
+:is(.admin-layout, .admin-mode) tbody tr:hover {
+  background: var(--wash);
+}
+
+:is(.admin-layout, .admin-mode) tbody tr[data-state="selected"] {
+  background: var(--signal-wash);
+}
+
+/* ── 輸入框：统一对齐 Liquid Glass 胶囊与柔角玻璃容器，排除编辑器专属及嵌套无框控件 ── */
+/* 編輯器的標題框（.pe-title）只有一條點線、不是方框，排除在外，由 PostEditor.css 自己畫 */
+:is(.admin-layout, .admin-mode)
+input:not(
+  .monaco-toolbar *,
+  .astryx-text-input *,
+  .pe-title,
+  .writing-tools input,
+  .adm-prompt input,
+  .adm-model-search input,
+  [type="checkbox"],
+  [type="radio"],
+  [type="file"],
+  [type="hidden"],
+  [data-glass-host],
+  [data-glass-host] *,
+  [data-glass-skip],
+  [data-glass-skip] *,
+  [data-adm-glass],
+  [data-adm-glass] *
+),
+:is(.admin-layout, .admin-mode)
+  select:not(
+    .monaco-toolbar *,
+    .adm-prompt select,
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *,
+    [data-adm-glass],
+    [data-adm-glass] *
+  ),
+:is(.admin-layout, .admin-mode)
+  textarea:not(
+    .monaco-toolbar *,
+    .astryx-text-area *,
+    .adm-prompt textarea,
+    .adm-th-text textarea,
+    .writing-composer-input,
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *,
+    [data-adm-glass],
+    [data-adm-glass] *
+  ),
+.admin-layout .astryx-text-area {
+  background: var(--admin-glass-input);
+  /* ⚠ !important 不能拿掉：shadcn 的 <Input>/<Select> 用 border-input 這類 utility，
+     實測拿掉之後邊框從細線變成 rgb(228,228,231)（zinc-200 的亮色），
+     整個後台表單會變成淺色邊框配深色底。 */
+  border-color: var(--admin-glass-border-subtle) !important;
+  color: var(--ink);
+  border-radius: var(--r-16);
+  box-shadow: var(--admin-glass-field-shadow);
+  backdrop-filter: blur(var(--blur-8)) saturate(1.4);
+  transition:
+    border-color var(--dur-200) ease,
+    background-color var(--dur-200) ease,
+    box-shadow var(--dur-200) ease;
+}
+
+:is(.admin-layout, .admin-mode)
+  input:not(
+    .monaco-toolbar *,
+    .astryx-text-input *,
+    .pe-title,
+    .writing-tools input,
+    .adm-prompt input,
+    .adm-model-search input,
+    [type="checkbox"],
+    [type="radio"],
+    [type="file"],
+    [type="hidden"],
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *,
+    [data-adm-glass],
+    [data-adm-glass] *
+  ),
+:is(.admin-layout, .admin-mode)
+  select:not(
+    .monaco-toolbar *,
+    .adm-prompt select,
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *,
+    [data-adm-glass],
+    [data-adm-glass] *
+  ) {
+  border-radius: var(--r-full);
+}
+
+:is(.admin-layout, .admin-mode)
+  input:not(
+    .astryx-text-input *,
+    .pe-title,
+    .writing-tools input,
+    .adm-prompt input,
+    .adm-model-search input,
+    [type="checkbox"],
+    [type="radio"],
+    [type="file"],
+    [type="hidden"],
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *,
+    [data-adm-glass],
+    [data-adm-glass] *
+  ):hover,
+:is(.admin-layout, .admin-mode)
+  select:not(
+    .adm-prompt select,
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *,
+    [data-adm-glass],
+    [data-adm-glass] *
+  ):hover,
+:is(.admin-layout, .admin-mode)
+  textarea:not(
+    .astryx-text-area *,
+    .adm-prompt textarea,
+    .adm-th-text textarea,
+    .writing-composer-input,
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *,
+    [data-adm-glass],
+    [data-adm-glass] *
+  ):hover,
+.admin-layout .astryx-text-area:hover {
+  /* base 的 border-color 帶了 !important（見上），狀態變體就必須跟著帶，
+     否則 base 會反過來蓋掉 hover/focus——實測過，hover 時邊框完全不變色。 */
+  border-color: var(--line-strong) !important;
+}
+
+:is(.admin-layout, .admin-mode)
+  input:not(
+    .astryx-text-input *,
+    .pe-title,
+    .writing-tools input,
+    .adm-prompt input,
+    .adm-model-search input,
+    [type="checkbox"],
+    [type="radio"],
+    [type="file"],
+    [type="hidden"],
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *,
+    [data-adm-glass],
+    [data-adm-glass] *
+  ):focus,
+:is(.admin-layout, .admin-mode)
+  select:not(
+    .adm-prompt select,
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *,
+    [data-adm-glass],
+    [data-adm-glass] *
+  ):focus,
+:is(.admin-layout, .admin-mode)
+  textarea:not(
+    .astryx-text-area *,
+    .adm-prompt textarea,
+    .adm-th-text textarea,
+    .writing-composer-input,
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *,
+    [data-adm-glass],
+    [data-adm-glass] *
+  ):focus,
+.admin-layout .astryx-text-area:focus-within {
+  /* 同上：base 帶了 !important，focus 也要帶 */
+  border-color: var(--admin-glass-focus-border) !important;
+  outline: none;
+  background: var(--admin-glass-panel-hover);
+  box-shadow: var(--admin-glass-focus-ring);
+}
+
+:is(.admin-layout, .admin-mode) ::placeholder {
+  color: var(--ink-subtle);
+}
+
+:is(.admin-layout, .admin-mode) input[type="search"]:not(.adm-glass-input-inner) {
+  padding-left: var(--space-10);
+}
+
+/* 核取方塊與單選：玻璃圆角方框（checkbox）与圆框（radio），保留 indeterminate 半选能力 */
+:is(.admin-layout, .admin-mode)
+:is(input[type="checkbox"], input[type="radio"]):not(
+  .astryx-checkbox-input *,
+  [data-glass-host] *,
+  [data-glass-skip] *,
+  [data-adm-glass] *
+) {
+  appearance: none;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--admin-glass-checkbox-border);
+  border-radius: var(--r-6);
+  background: var(--admin-glass-input);
+  box-shadow: var(--admin-glass-field-shadow);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-150) ease,
+    background-color var(--dur-150) ease,
+    box-shadow var(--dur-150) ease;
+}
+
+:is(.admin-layout, .admin-mode) input[type="radio"]:not([data-glass-host] *, [data-glass-skip] *, [data-adm-glass] *) {
+  border-radius: var(--r-round);
+}
+
+:is(.admin-layout, .admin-mode)
+  :is(input[type="checkbox"], input[type="radio"]):not(
+    .astryx-checkbox-input *,
+    [data-glass-host] *,
+    [data-glass-skip] *,
+    [data-adm-glass] *
+  ):hover {
+  border-color: var(--line-strong);
+  background: var(--admin-glass-panel-hover);
+}
+
+:is(.admin-layout, .admin-mode)
+  :is(input[type="checkbox"], input[type="radio"]):not(
+    .astryx-checkbox-input *,
+    [data-glass-host] *,
+    [data-glass-skip] *,
+    [data-adm-glass] *
+  ):focus-visible {
+  border-color: var(--admin-glass-focus-border);
+  box-shadow: var(--admin-glass-focus-ring);
+  outline: none;
+}
+
+:is(.admin-layout, .admin-mode)
+  input[type="checkbox"]:not(
+    .astryx-checkbox-input *,
+    [data-glass-host] *,
+    [data-glass-skip] *,
+    [data-adm-glass] *
+  ):checked {
+  border-color: transparent;
+  background: var(--admin-glass-checked-bg);
+  box-shadow: var(--admin-glass-checked-shadow);
+}
+
+:is(.admin-layout, .admin-mode)
+  input[type="checkbox"]:not(
+    .astryx-checkbox-input *,
+    [data-glass-host] *,
+    [data-glass-skip] *,
+    [data-adm-glass] *
+  ):checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border-right: 2px solid var(--on-signal);
+  border-bottom: 2px solid var(--on-signal);
+  transform: rotate(45deg);
+}
+
+:is(.admin-layout, .admin-mode)
+  input[type="radio"]:not([data-glass-host] *, [data-glass-skip] *, [data-adm-glass] *):checked {
+  border-color: var(--signal);
+  box-shadow:
+    inset 0 0 0 3px var(--admin-surface-solid),
+    inset 0 0 0 9px var(--signal);
+}
+
+:is(.admin-layout, .admin-mode)
+  input[type="checkbox"]:not(
+    .astryx-checkbox-input *,
+    [data-glass-host] *,
+    [data-glass-skip] *,
+    [data-adm-glass] *
+  ):indeterminate {
+  border-color: transparent;
+  background: var(--admin-glass-checked-bg);
+  box-shadow: var(--admin-glass-checked-shadow);
+}
+
+:is(.admin-layout, .admin-mode)
+  input[type="checkbox"]:not(
+    .astryx-checkbox-input *,
+    [data-glass-host] *,
+    [data-glass-skip] *,
+    [data-adm-glass] *
+  ):indeterminate::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 7px;
+  height: 2px;
+  border-radius: var(--r-full);
+  background: var(--on-signal);
+}
+
+:is(.admin-layout, .admin-mode)
+  :is(input[type="checkbox"], input[type="radio"]):not(
+    .astryx-checkbox-input *,
+    [data-glass-host] *,
+    [data-glass-skip] *,
+    [data-adm-glass] *
+  ):disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 来源徽章：统一渲染为轻量毛玻璃迷你胶囊 */
+:is(.admin-layout, .admin-mode) .content-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-height: 24px;
+  padding: var(--space-0-5) var(--space-2-5);
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-full);
+  background: var(--admin-glass-panel);
+  backdrop-filter: blur(var(--blur-8)) saturate(1.4);
+  box-shadow: var(--admin-glass-field-shadow);
+  color: var(--ink-muted);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: var(--lh-120);
+  text-decoration: none;
+}
+
+:is(.admin-layout, .admin-mode) a.content-origin:hover,
+:is(.admin-layout, .admin-mode) a.content-origin:focus-visible {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  background: var(--wash-strong);
+}
+
+:is(.admin-layout, .admin-mode) .content-origin .origin-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--signal);
+}
+
+/* 數字欄位右邊那對上下箭頭是瀏覽器畫的：收掉，打字就好 */
+:is(.admin-layout, .admin-mode) input[type="number"] {
+  appearance: textfield;
+}
+
+:is(.admin-layout, .admin-mode) input[type="number"]::-webkit-inner-spin-button,
+:is(.admin-layout, .admin-mode) input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+:is(.admin-layout, .admin-mode) label {
+  color: var(--ink-muted);
+  font-size: var(--fs-14);
+}
+
+/* ── 浮層：非 Liquid Glass 的既有浮層沿用毛玻璃质感，Liquid Glass 节点由引擎绘制 ── */
+:is(.admin-layout, .admin-mode)
+[role="menu"]:not(
+  .astryx-dropdown-menu,
+  [data-glass-host],
+  [data-glass-host] *,
+  [data-glass-popup],
+  [data-glass-popup] *,
+  [data-glass-skip],
+  [data-glass-skip] *
+),
+:is(.admin-layout, .admin-mode)
+  [role="dialog"]:not(
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-popup],
+    [data-glass-popup] *,
+    [data-glass-skip],
+    [data-glass-skip] *
+  ),
+:is(.admin-layout, .admin-mode)
+  [role="alertdialog"]:not(
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-popup],
+    [data-glass-popup] *,
+    [data-glass-skip],
+    [data-glass-skip] *
+  ),
+:is(.admin-layout, .admin-mode)
+  [role="tooltip"]:not(
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-popup],
+    [data-glass-popup] *,
+    [data-glass-skip],
+    [data-glass-skip] *
+  ),
+:is(.admin-layout, .admin-mode)
+  [data-radix-popper-content-wrapper]
+  [role="listbox"]:not([data-glass-popup], [data-glass-popup] *),
+:is(.admin-layout, .admin-mode) [data-sonner-toast] {
+  background: var(--veil-3);
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-16);
+  box-shadow: var(--admin-glass-elev);
+  color: var(--ink);
+  backdrop-filter: blur(var(--blur-20)) saturate(1.8);
+}
+
+:is(.admin-layout, .admin-mode) [data-sonner-toast][data-type="error"] {
+  color: var(--danger);
+}
+
+:is(.admin-layout, .admin-mode) [role="menuitem"]:not([data-glass-popup] *, [data-glass-skip] *):hover,
+:is(.admin-layout, .admin-mode) [role="option"]:not([data-glass-popup] *, [data-glass-skip] *):hover {
+  background: var(--wash);
+}
+
+:is(.admin-layout, .admin-mode)
+  [class*="overlay"]:not(
+    .monaco-editor *,
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-skip],
+    [data-glass-skip] *
+  ) {
+  background: var(--veil-2);
+}
+
+/* 只给真正的分隔元素着色；菜单也带 data-orientation，不能一起涂灰。 */
+:is(.admin-layout, .admin-mode) hr,
+:is(.admin-layout, .admin-mode) .separator,
+:is(.admin-layout, .admin-mode)
+  [role="separator"]:not(.astryx-resize-handle, [data-glass-host] *, [data-glass-popup] *, [data-glass-skip] *) {
+  border-color: var(--line);
+  background: var(--line);
+}
+
+/* ── 分頁籤：選中的是墨色底線，不是一塊底色 ── */
+:is(.admin-layout, .admin-mode) [role="tab"][data-state="active"]:not([data-glass-host] *, [data-adm-glass] *) {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+:is(.admin-layout, .admin-mode) [role="progressbar"] {
+  background: var(--line);
+}
+
+:is(.admin-layout, .admin-mode) [role="progressbar"] > div {
+  background: var(--ink);
+}
+
+/* ── 連結：墨 70%，滑過換成實墨，排除玻璃按鈕連結 ── */
+:is(.admin-layout, .admin-mode)
+a:not(
+  [data-glass-host],
+  [data-glass-host] *,
+  [data-glass-popup] *,
+  [data-glass-skip] *,
+  [data-adm-glass] *,
+  .adm-glass-btn,
+  .adm-glass-btn *
+) {
+  color: var(--ink-muted);
+  transition: color var(--dur-150) ease;
+}
+
+:is(.admin-layout, .admin-mode)
+  a:not(
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-popup] *,
+    [data-glass-skip] *,
+    [data-adm-glass] *,
+    .adm-glass-btn,
+    .adm-glass-btn *
+  ):hover,
+:is(.admin-layout, .admin-mode)
+  a:not(
+    [data-glass-host],
+    [data-glass-host] *,
+    [data-glass-popup] *,
+    [data-glass-skip] *,
+    [data-adm-glass] *,
+    .adm-glass-btn,
+    .adm-glass-btn *
+  ):focus-visible {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+/* ── 焦點：一條細墨框，排除自绘焦点边框的玻璃组件 ── */
+:is(.admin-layout, .admin-mode)
+:is(button, a, select, [role="tab"]):not(
+  .astryx-selector *,
+  [data-glass-host],
+  [data-glass-host] *,
+  [data-glass-popup] *,
+  [data-glass-skip],
+  [data-glass-skip] *,
+  [data-adm-glass],
+  [data-adm-glass] *
+):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ── Reset global button base styles for admin ──
+   中和 index.css 那條全站 `button { 紫底 + padding .6em 1.2em + radius 8px }`。
+   後台的按鈕全部由共享控件或 utility 決定外觀，排除 Liquid Glass 控件避免覆盖玻璃样式。 */
+@layer base {
+  :is(.admin-layout, .admin-mode)
+    button:not(
+      [data-glass-host],
+      [data-glass-host] *,
+      [data-glass-popup] *,
+      [data-glass-skip],
+      [data-glass-skip] *,
+      [data-adm-glass],
+      [data-adm-glass] *
+    ) {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    box-shadow: none;
+  }
+
+  :is(.admin-layout, .admin-mode)
+    button:not(
+      [data-glass-host],
+      [data-glass-host] *,
+      [data-glass-popup] *,
+      [data-glass-skip],
+      [data-glass-skip] *,
+      [data-adm-glass],
+      [data-adm-glass] *
+    ):hover,
+  :is(.admin-layout, .admin-mode)
+    button:not(
+      [data-glass-host],
+      [data-glass-host] *,
+      [data-glass-popup] *,
+      [data-glass-skip],
+      [data-glass-skip] *,
+      [data-adm-glass],
+      [data-adm-glass] *
+    ):focus {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* 主要操作使用黑底白字，次要操作保留细边框。 */
+:is(.admin-layout, .admin-mode) .bg-primary:not([data-glass-host], [data-glass-skip] *, [data-adm-glass] *),
+:is(.admin-layout, .admin-mode) [class*="bg-primary"]:not([data-glass-host], [data-glass-skip] *, [data-adm-glass] *) {
+  background: var(--signal);
+  color: var(--on-signal);
+  border: 1px solid var(--signal);
+}
+
+:is(.admin-layout, .admin-mode) .bg-primary:not([data-glass-host], [data-glass-skip] *, [data-adm-glass] *):hover,
+:is(.admin-layout, .admin-mode)
+  [class*="bg-primary"]:not([data-glass-host], [data-glass-skip] *, [data-adm-glass] *):hover {
+  background: var(--admin-primary-hover);
+  border-color: var(--admin-primary-hover);
+}
+
+/* 正文沿用公开站点的高亮输出，代码区保留深色背景以匹配其内联语法色。
+   作用域仅限后台预览，不改变公开文章，也不覆盖 Monaco 的独立浅色主题。 */
+.admin-layout .pe-preview :is(.code-block-wrapper, .terminal-block) {
+  --ground: var(--admin-code-ground);
+  --ink: var(--admin-code-ink);
+  --ink-body: var(--admin-code-ink);
+  --ink-muted: var(--admin-code-muted);
+  --ink-subtle: var(--admin-code-muted);
+  --line: var(--admin-code-line);
+  --wash: var(--admin-code-line);
+  background: var(--ground);
+  color: var(--ink);
+  border-radius: var(--admin-control-radius);
+}
+
+/* Shared switches use a filled track and a clear thumb in both themes. */
+:is(.admin-layout, .admin-mode) .ui-switch {
+  width: 40px;
+  height: 24px;
+  padding: var(--space-0-5);
+  border-radius: var(--r-full);
+  border: 0;
+  background: var(--line);
+  color: var(--ink);
+}
+:is(.admin-layout, .admin-mode) .ui-switch[data-state="checked"] {
+  background: var(--signal);
+}
+:is(.admin-layout, .admin-mode) .ui-switch > .ui-switch-thumb {
+  translate: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  background: var(--ground);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+:is(.admin-layout, .admin-mode) .ui-switch[data-state="checked"] > .ui-switch-thumb {
+  transform: translateX(16px);
+  background: var(--on-signal);
+}
+:is(.admin-layout, .admin-mode) .ui-switch[data-state="unchecked"] > .ui-switch-thumb {
+  transform: translateX(0);
+}
+
+:is(.admin-layout, .admin-mode) .text-primary {
+  color: var(--ink-muted);
+}
+
+:is(.admin-layout, .admin-mode) .text-primary:hover {
+  color: var(--ink);
+}
+
+/* ── 會刪東西的按鈕：朱色字配點線框，滑過才變實線 ── */
+:is(.admin-layout, .admin-mode) .bg-destructive:not([data-glass-host], [data-glass-skip] *, [data-adm-glass] *),
+:is(.admin-layout, .admin-mode)
+  [class*="bg-destructive"]:not([data-glass-host], [data-glass-skip] *, [data-adm-glass] *) {
+  background: transparent;
+  color: var(--danger);
+  border: 1px dotted var(--danger);
+}
+
+:is(.admin-layout, .admin-mode) .bg-destructive:not([data-glass-host], [data-glass-skip] *, [data-adm-glass] *):hover,
+:is(.admin-layout, .admin-mode)
+  [class*="bg-destructive"]:not([data-glass-host], [data-glass-skip] *, [data-adm-glass] *):hover {
+  background: transparent;
+  border-style: solid;
+}
+
+/* The document can expand inside the editor while keeping admin navigation accessible. */
+body.zen-mode-active .pe-workspace[data-owner] .pe-workspace-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+body.zen-mode-active .pe-workspace .article-chat {
+  display: none;
+}
+body.zen-mode-active .pe-frame {
+  scroll-margin-top: var(--space-6);
+}
+
+html[data-admin-accent="graphite"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #252a32;
+}
+html[data-admin-theme="dark"][data-admin-accent="graphite"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #d8dde5;
+}
+:is(.admin-layout, .admin-mode) [data-accent="graphite"] {
+  --admin-swatch: #252a32;
+}
+html[data-admin-theme="dark"] :is(.admin-layout, .admin-mode) [data-accent="graphite"] {
+  --admin-swatch: #d8dde5;
+}
+
+html[data-admin-accent="blue"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #2563eb;
+}
+html[data-admin-theme="dark"][data-admin-accent="blue"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #8eacf4;
+}
+:is(.admin-layout, .admin-mode) [data-accent="blue"] {
+  --admin-swatch: #2563eb;
+}
+html[data-admin-theme="dark"] :is(.admin-layout, .admin-mode) [data-accent="blue"] {
+  --admin-swatch: #8eacf4;
+}
+
+html[data-admin-accent="violet"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #7656d6;
+}
+html[data-admin-theme="dark"][data-admin-accent="violet"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #b8a4ed;
+}
+:is(.admin-layout, .admin-mode) [data-accent="violet"] {
+  --admin-swatch: #7656d6;
+}
+html[data-admin-theme="dark"] :is(.admin-layout, .admin-mode) [data-accent="violet"] {
+  --admin-swatch: #b8a4ed;
+}
+
+html[data-admin-accent="teal"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #0f766e;
+}
+html[data-admin-theme="dark"][data-admin-accent="teal"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #78c7b8;
+}
+:is(.admin-layout, .admin-mode) [data-accent="teal"] {
+  --admin-swatch: #0f766e;
+}
+html[data-admin-theme="dark"] :is(.admin-layout, .admin-mode) [data-accent="teal"] {
+  --admin-swatch: #78c7b8;
+}
+
+html[data-admin-accent="amber"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #b45309;
+}
+html[data-admin-theme="dark"][data-admin-accent="amber"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #f3bc78;
+}
+:is(.admin-layout, .admin-mode) [data-accent="amber"] {
+  --admin-swatch: #b45309;
+}
+html[data-admin-theme="dark"] :is(.admin-layout, .admin-mode) [data-accent="amber"] {
+  --admin-swatch: #f3bc78;
+}
+
+html[data-admin-accent="rose"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #be123c;
+}
+html[data-admin-theme="dark"][data-admin-accent="rose"] :is(.admin-layout, .admin-mode) {
+  --admin-accent-color: #f295ad;
+}
+:is(.admin-layout, .admin-mode) [data-accent="rose"] {
+  --admin-swatch: #be123c;
+}
+html[data-admin-theme="dark"] :is(.admin-layout, .admin-mode) [data-accent="rose"] {
+  --admin-swatch: #f295ad;
+}
+
+/* Astryx's tokens are scoped to the admin and its themed portal roots.
+   Keep the public site's html[data-theme] and Tailwind token bridge untouched. */
+body.admin-mode [data-astryx-theme="neutral"],
+.admin-layout[data-astryx-theme="neutral"] {
+  --font-family-body: var(--admin-ui-font);
+  --font-family-heading: var(--admin-ui-font);
+  --font-family-ui: var(--admin-ui-font);
+  --color-accent: var(--signal);
+  --color-accent-muted: var(--signal-wash);
+  --color-text-accent: var(--signal);
+  --color-on-accent: var(--on-signal);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--ink-muted);
+  --color-background-surface: var(--admin-glass-surface);
+  --color-background-body: transparent;
+  --color-background-card: var(--admin-glass-panel);
+  --color-background-popover: var(--veil-3);
+  --color-background-muted: var(--wash);
+  --color-border: var(--line);
+  --color-border-emphasized: var(--line-strong);
+  --radius-element: var(--admin-control-radius);
+  --radius-container: var(--admin-card-radius);
+}
+
+/* Workspace surfaces and chart series are scoped to the admin, including
+   portalled command search. The visitor site retains its own theme. */
+:is(.admin-layout, .admin-mode) {
+  --adm-nav-current: color-mix(in srgb, var(--signal) 10%, var(--adm-raised));
+  --adm-nav-accent: color-mix(in srgb, var(--signal) 80%, var(--ink));
+  --adm-nav-edge: color-mix(in srgb, var(--signal) 11%, transparent);
+  --adm-nav-hover: color-mix(in srgb, var(--signal) 6%, transparent);
+  --adm-dusk: #142042;
+  --adm-dusk-edge: #111c37;
+  --adm-dusk-ink: #fff;
+  --adm-dusk-label: #e2eaff;
+  --adm-dusk-meta: #c1cfe9;
+  --adm-dusk-rule: rgb(211 227 255 / 19%);
+  --adm-dusk-hover: rgb(215 230 255 / 8%);
+  --adm-calendar-strong: #3657ce;
+  --adm-calendar-mid: #4563c4;
+  --adm-series-sky: #7789f8;
+  --adm-series-sea: #31c3aa;
+  --adm-lens-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 95%), inset 0 -2px 2px rgb(216 241 255 / 77%), inset 0 0 5px 1px rgb(
+      255 255 255 /
+      51%
+    ), inset 0 -8px 15px rgb(255 255 255 / 12%), 0 5px 14px rgb(6 19 40 / 27%);
+  --adm-lens-light: linear-gradient(
+    143deg,
+    rgb(255 255 255 / 43%),
+    transparent 25%,
+    transparent 82%,
+    rgb(255 255 255 / 31%)
+  );
+  --adm-lens-tint: rgb(15 27 53 / 65%);
+  --adm-calendar-ink: #fff;
+  --adm-desk: rgb(249 250 252 / 91%);
+  --adm-surface: rgb(255 255 255 / 92%);
+  --adm-rail: rgb(250 252 255 / 85%);
+  --adm-header: rgb(255 255 255 / 90%);
+  --adm-raised: rgb(255 255 255 / 82%);
+  --adm-stroke: rgb(31 47 76 / 11%);
+  --adm-shade: rgb(56 76 114 / 4%);
+  --adm-elevation: 0 1px 2px rgb(20 35 64 / 3%), 0 4px 12px rgb(20 35 64 / 2%);
+  --adm-frame-shadow: 0 3px 14px rgb(29 42 63 / 5%), inset 0 1px 0 rgb(255 255 255 / 72%);
+  --adm-data-a: #4767db;
+  --adm-data-b: #088b81;
+  --adm-data-c: #8858ca;
+  --adm-data-d: #ae650c;
+  --adm-quiet: #5c687d;
+  --adm-control-border: rgb(39 55 86 / 14%);
+  --adm-plot: #f0f3fb;
+}
+html[data-admin-theme="dark"] :is(.admin-layout, .admin-mode),
+:is(.admin-layout.dark, .admin-layout[data-theme="dark"]) {
+  --adm-desk: rgb(20 23 29 / 92%);
+  --adm-surface: rgb(32 36 44 / 96%);
+  --adm-rail: rgb(27 31 38 / 88%);
+  --adm-header: rgb(26 30 37 / 93%);
+  --adm-raised: rgb(36 40 50 / 85%);
+  --adm-stroke: rgb(223 230 247 / 12%);
+  --adm-shade: rgb(204 221 255 / 6%);
+  --adm-elevation: 0 1px 3px rgb(0 0 0 / 9%);
+  --adm-frame-shadow: 0 4px 20px rgb(0 0 0 / 16%), inset 0 1px 0 rgb(255 255 255 / 3%);
+  --adm-data-a: #95abff;
+  --adm-data-b: #55d0bb;
+  --adm-data-c: #b997f4;
+  --adm-data-d: #f3b461;
+  --adm-quiet: #aeb7c7;
+  --adm-series-sky: #6986eb;
+  --adm-series-sea: #209989;
+  --adm-calendar-strong: #97b4fd;
+  --adm-calendar-mid: #7798ec;
+  --adm-calendar-ink: #111827;
+  --adm-control-border: rgb(218 231 248 / 18%);
+  --adm-plot: #282f40;
+}

@@ -1,0 +1,616 @@
+/* 後台「頁面」：一筆一列，欄位依寬度排；動作（上移、下移、刪除）在列尾。分隔只用點線 */
+.pg-editor {
+	gap: var(--space-4);
+	max-width: 880px;
+}
+
+/* 语系切换栏使用悬浮毛玻璃条，避免滚动时呈现硬白矩形条切穿工作区 */
+.pg-langs {
+	position: sticky;
+	top: calc(var(--adm-sticky-top) + var(--space-3));
+	z-index: 2;
+	display: flex;
+	gap: var(--space-2) var(--space-4);
+	align-items: center;
+	flex-wrap: wrap;
+	min-width: 0;
+	margin: 0;
+	padding: var(--space-2) var(--space-3-5);
+	border: 1px solid var(--admin-glass-border);
+	border-radius: var(--r-20);
+	background: var(--admin-glass-surface);
+	backdrop-filter: blur(var(--blur-16)) saturate(1.6);
+	box-shadow: var(--admin-glass-dock-shadow);
+}
+
+/* 设置内容按清楚的标题和留白分组，不沿用前台叙事的字距。 */
+.pg-editor .adm-section-head {
+	margin-top: var(--space-6);
+	margin-bottom: 0;
+	font-family: var(--admin-ui-font);
+	font-size: var(--fs-16);
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--ink);
+	counter-reset: pg-row;
+}
+
+/* 欄位上面那行小字放大一階；一句話的欄位不需要四行高的框 */
+.pg-editor .adm-field > .adm-caps {
+	font-size: var(--fs-13);
+}
+
+.pg-editor .adm-field textarea {
+	min-height: 4.5em;
+}
+
+.pg-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: var(--space-3) var(--space-4);
+	align-items: end;
+	padding-bottom: var(--space-4);
+	border-bottom: 1px solid var(--line);
+}
+
+.pg-row-chapter {
+	grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.pg-wide {
+	grid-column: 1 / -1;
+}
+
+/* 每一筆最上面一行：左邊是第幾筆（每一段重新數），右邊是上移、下移、刪除。
+   原本動作排在欄位底下，跟下一筆貼在一起，看不出是哪一筆的 */
+.pg-row {
+	counter-increment: pg-row;
+}
+
+.pg-row > .adm-row-actions {
+	order: -1;
+	grid-column: 1 / -1;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.pg-row:not(.pg-row-part) > .adm-row-actions::before {
+	content: counter(pg-row, decimal-leading-zero);
+	margin-right: auto;
+	font-family: var(--mono-font);
+	font-size: var(--fs-12);
+	color: var(--ink-subtle);
+}
+
+.pg-add {
+	justify-self: start;
+	align-self: flex-start;
+}
+
+.pg-editor > :is(.adm-btn, .adm-glass-btn),
+.pg-editor
+	:is(.profile-entries, .profile-entry)
+	> :is(.adm-btn, .adm-glass-btn) {
+	justify-self: start;
+	align-self: flex-start;
+}
+
+.pg-save {
+	position: sticky;
+	bottom: var(--space-3);
+	z-index: 2;
+	align-items: center;
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--admin-glass-border);
+	border-radius: var(--r-20);
+	background: var(--admin-glass-surface);
+	backdrop-filter: blur(var(--blur-16)) saturate(1.6);
+	box-shadow: var(--admin-glass-dock-shadow);
+}
+
+.pg-save .adm-meta {
+	margin-right: auto;
+}
+
+@media (max-width: 640px) {
+	.pg-row,
+	.pg-row-chapter {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* 作品：從自己的 GitHub 挑的清單、貼網址那一列、每一件的標頭（repo 與它會長成什麼星球的數字） */
+.pg-pick {
+	display: grid;
+	gap: var(--space-1);
+	max-height: 18rem;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.pg-pick li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	gap: var(--space-3);
+	align-items: center;
+	padding-block: var(--space-1);
+	border-bottom: 1px dotted var(--line);
+}
+
+.pg-pick-name,
+.pg-work-repo {
+	font-family: var(--mono-font);
+	font-size: var(--fs-13);
+	overflow-wrap: anywhere;
+}
+
+.pg-paste {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--space-3);
+	align-items: end;
+}
+
+/* 一件作品的標頭：repo 在左，數字與動作（設為起點、上移、下移、刪除）在右 */
+.pg-work-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-4);
+	align-items: center;
+}
+
+.pg-work-head > .adm-meta {
+	margin-left: auto;
+}
+
+.pg-origin {
+	margin-right: var(--space-2);
+	color: var(--signal);
+}
+
+.pg-work-actions {
+	display: flex;
+	gap: var(--space-3);
+	align-items: center;
+	justify-content: flex-end;
+}
+
+/* 設備：勾選框、部件列（編號＋名稱＋規格＋動作）、上傳的圖上放部件 */
+.pg-check {
+	display: flex;
+	flex-direction: row;
+	gap: var(--space-2);
+	align-items: center;
+}
+
+.pg-check input {
+	width: auto;
+	min-height: 0;
+}
+
+.pg-row-part {
+	grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1fr) auto;
+	align-items: end;
+}
+
+/* 部件列自己有編號、動作留在列尾（不套上面「動作在最上面一行」那條） */
+.pg-row-part .adm-row-actions {
+	order: 0;
+	grid-column: auto;
+}
+
+.pg-part-no {
+	padding-bottom: var(--space-2);
+	color: var(--ink-subtle);
+	font-family: var(--mono-font);
+	font-size: var(--fs-12);
+}
+
+.pg-error {
+	color: var(--danger);
+}
+
+.pg-placer {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.pg-placer-art {
+	position: relative;
+	width: min(100%, 40rem);
+	max-width: 100%;
+	padding: 0;
+	border: 1px dashed var(--line-strong);
+	border-radius: var(--r-16);
+	background: var(--admin-glass-panel);
+	overflow: hidden;
+	cursor: crosshair;
+}
+
+.pg-placer-art img,
+.pg-placer-art svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.pg-placer-art svg line {
+	stroke: var(--ink-subtle);
+	stroke-width: 0.3;
+}
+
+.pg-placer-at,
+.pg-placer-b {
+	position: absolute;
+	translate: -50% -50%;
+}
+
+.pg-placer-at {
+	width: var(--space-1-5);
+	height: var(--space-1-5);
+	border-radius: var(--r-round);
+	background: var(--signal);
+}
+
+.pg-placer-b {
+	display: grid;
+	place-items: center;
+	width: var(--space-5);
+	height: var(--space-5);
+	border: 1px solid var(--signal);
+	border-radius: var(--r-round);
+	background: var(--admin-surface-solid);
+	color: var(--signal);
+	font-family: var(--mono-font);
+	font-size: var(--fs-11);
+	font-style: normal;
+}
+
+.pg-placer-arm {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-4);
+}
+
+@media (max-width: 640px) {
+	.pg-row-part {
+		grid-template-columns: 2rem minmax(0, 1fr);
+	}
+
+	/* 編號留在左邊那一欄，其餘（名稱、規格、勾選、動作）一個一行疊在右邊 */
+	.pg-row-part > :not(.pg-part-no) {
+		grid-column: 2;
+	}
+}
+
+/* 譯文可能過期：原文改過、這個語系還是對著舊的寫的（lib/i18nSync）。不用琥珀（那是「現在」），用警示色的字 */
+.pg-stale {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-3);
+	align-items: center;
+	font-size: var(--fs-12);
+	color: var(--danger);
+}
+
+.pg-stale-count {
+	margin-left: var(--space-1-5);
+	font-family: var(--mono-font);
+	font-size: var(--fs-10);
+	color: var(--danger);
+}
+
+/* ── 設備 ── */
+
+/* 選哪一艙：跟前台太空梭上的標籤一樣（編號＋大標）。上面的頁面分頁是圓點、語系是格子，這排是底線 */
+.pg-bays {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--space-6);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.pg-bay {
+	min-height: 36px;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-1-5) var(--space-3);
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: var(--r-full);
+	color: var(--ink-muted);
+	font-family: var(--admin-ui-font);
+	font-size: var(--fs-14);
+	cursor: pointer;
+	transition:
+		color var(--dur-150) ease,
+		background-color var(--dur-150) ease,
+		border-color var(--dur-150) ease;
+}
+
+.pg-bay:hover {
+	color: var(--ink);
+	background: var(--wash);
+}
+
+.pg-bay[aria-pressed="true"] {
+	background: var(--signal-wash);
+	border-color: var(--admin-glass-active-border);
+	box-shadow: inset 0 1px 0 var(--admin-glass-specular);
+	color: var(--ink);
+	font-weight: 500;
+}
+
+.pg-bay:focus-visible {
+	outline: none;
+	box-shadow: var(--admin-glass-focus-ring);
+}
+
+.pg-bay-no,
+.pg-bay-off {
+	font-family: var(--mono-font);
+	font-size: var(--fs-11);
+	color: var(--ink-subtle);
+}
+
+.pg-bay[aria-pressed="true"] .pg-bay-no {
+	color: var(--signal);
+}
+
+/* 部件：左邊是圖紙（捲動時黏著），右邊是清單；滑到哪一列圖上就亮哪一個 */
+.pg-split {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: var(--space-8);
+	align-items: start;
+}
+
+.pg-split-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	min-width: 0;
+}
+
+.pg-sheet {
+	position: sticky;
+	top: calc(var(--adm-sticky-top) + var(--space-16));
+	margin: 0;
+}
+
+.pg-sheet .pg-placer-art {
+	width: 100%;
+	border-style: solid;
+	cursor: default;
+}
+
+.pg-sheet svg line {
+	stroke: var(--line-strong);
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+.pg-sheet .pg-placer-at {
+	background: var(--ink-subtle);
+}
+
+.pg-sheet .pg-placer-b {
+	padding: 0;
+	border-color: var(--line-strong);
+	color: var(--ink-muted);
+	cursor: pointer;
+}
+
+.pg-sheet svg line[data-hot] {
+	stroke: var(--signal);
+}
+
+.pg-sheet .pg-placer-at[data-hot] {
+	background: var(--signal);
+}
+
+.pg-sheet .pg-placer-b[data-hot] {
+	border-color: var(--signal);
+	color: var(--signal);
+}
+
+/* 有一個亮著的時候，其他的退後 */
+.pg-sheet[data-hot] svg line:not([data-hot]),
+.pg-sheet[data-hot] .pg-placer-b:not([data-hot]),
+.pg-sheet[data-hot] .pg-placer-at:not([data-hot]) {
+	opacity: 0.35;
+}
+
+/* 清單上的編號畫成跟圖上一樣的圈 */
+.pg-split .pg-part-no {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: var(--space-5);
+	height: var(--space-5);
+	margin-bottom: var(--space-2-5);
+	padding: 0;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--r-round);
+	font-size: var(--fs-11);
+}
+
+.pg-split .pg-row-part[data-hot] .pg-part-no {
+	border-color: var(--signal);
+	color: var(--signal);
+}
+
+/* 隱藏的部件：不佔號、圈是虛線 */
+.pg-split .pg-row-part[data-hidden] .pg-part-no {
+	border-style: dashed;
+}
+
+.pg-split .pg-row-part[data-hidden] input:not([type="checkbox"]) {
+	color: var(--ink-subtle);
+}
+
+.pg-posts {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-2);
+}
+
+@media (max-width: 900px) {
+	.pg-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pg-sheet {
+		position: static;
+		max-width: 28rem;
+	}
+}
+
+
+.profile-entries,
+.profile-entry {
+	display: grid;
+	min-width: 0;
+	gap: var(--space-3);
+}
+.profile-entry {
+	border: 1px solid var(--admin-glass-border);
+	border-radius: var(--r-20);
+	background: var(--admin-glass-panel);
+	backdrop-filter: blur(var(--blur-12)) saturate(1.5);
+	box-shadow: var(--admin-glass-card-shadow);
+	padding: var(--space-5);
+}
+.profile-entry > legend {
+	float: left;
+	width: 100%;
+	margin-bottom: var(--space-1);
+	padding: 0;
+	color: var(--ink);
+	font-size: var(--fs-14);
+	font-weight: 600;
+}
+.profile-check {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+.profile-check input {
+	width: auto;
+}
+.profile-private {
+	margin-block: var(--space-3);
+}
+.profile-private summary {
+	cursor: pointer;
+	padding-block: var(--space-2);
+}
+.profile-private .adm-field {
+	margin-block: var(--space-2);
+}
+
+.selection-browser,
+.selection-list,
+.selection-choice > span {
+	display: grid;
+	gap: var(--space-2);
+	min-width: 0;
+}
+.selection-browser {
+	gap: var(--space-3);
+}
+.selection-filters {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+	gap: var(--space-3);
+}
+.selection-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	gap: 0;
+}
+.selection-list li {
+	border-top: 1px solid var(--line);
+}
+.selection-choice,
+.selection-check,
+.selection-footer,
+.selection-tools,
+.selection-current {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+.selection-choice {
+	padding: var(--space-2) 0;
+	width: 100%;
+	text-align: start;
+	min-height: 40px;
+	overflow-wrap: anywhere;
+}
+.selection-choice input,
+.selection-check input {
+	width: auto;
+	flex: none;
+}
+.selection-choice small {
+	display: block;
+	color: var(--ink-muted);
+}
+.selection-choice b {
+	font-weight: 500;
+}
+.selection-tools,
+.selection-footer,
+.selection-current {
+	flex-wrap: wrap;
+}
+.section-preview-frame iframe {
+	display: block;
+	width: 100%;
+	height: 72dvh;
+	min-height: 20rem;
+	border: 1px solid var(--admin-glass-border);
+	border-radius: var(--r-20);
+	background: var(--admin-surface-solid);
+}
+.section-preview-frame > p {
+	margin-bottom: var(--space-3);
+}
+
+.selection-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+.selection-actions > :is(.adm-btn, .adm-glass-btn) {
+	margin-left: auto;
+}
+.selection-list {
+	max-height: min(56dvh, 36rem);
+	overflow: auto;
+}
+
+.portal-settings h2 {
+  font-size:var(--fs-16);
+  color:var(--ink);
+  margin:0 0 var(--space-1);
+  font-weight:600;
+}
+.portal-settings h2:not(:first-child) {
+  margin-top:var(--space-3);
+  border-top:1px solid var(--adm-stroke);
+  padding-top:var(--space-5)
+}

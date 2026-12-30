@@ -1,0 +1,34 @@
+# Private CPU inference for an installation that opts in. Only the backend
+# shares the socket. The model container has no network, site login, or DB.
+services:
+  backend-rs:
+    environment:
+      EVERME_RECORDING_SOCKET: /run/everme-voice/engine.sock
+    volumes:
+      - voice-ipc:/run/everme-voice:ro
+    depends_on:
+      recording-engine:
+        condition: service_healthy
+  recording-engine:
+    build:
+      context: ./packages/mcp-server/asr
+      dockerfile: analysis/Dockerfile
+    image: everme/voice-engine:local
+    pull_policy: never
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+    volumes:
+      - voice-ipc:/run/everme-voice
+      - ${EVERME_VOICE_MODELS:-${HOME}/.local/share/everme/voice/models}:/models:ro
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /run/everme-voice/engine.sock"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+volumes:
+  voice-ipc:

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Everme 场景创作"
+  short_description: "把本人描述的画面和动作做成可进入、阅读、返回的场景"
+  default_prompt: "按我描述的画面用 $everme-scenes 在当前工程实现并验证场景，保留已有资料与权限。"

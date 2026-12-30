@@ -1,0 +1,20 @@
+{
+  "saved": "サイトの歩みを保存しました",
+  "level": {
+    "0": "通常",
+    "1": "重要",
+    "2": "主要な節目"
+  },
+  "startHead": "開始日",
+  "startHint": "空欄の場合は最初の記事の公開日を使用します。",
+  "date": "日付",
+  "startDate": "起点の日付",
+  "milestonesHead": "主な出来事",
+  "milestoneDate": "マイルストーン{{n}}の日付",
+  "what": "説明",
+  "milestone": "マイルストーン",
+  "size": "重要度",
+  "milestoneSize": "出来事{{n}}の重要度",
+  "milestoneN": "マイルストーン{{n}}",
+  "add": "＋ 出来事を追加"
+}

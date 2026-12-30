@@ -1,0 +1,274 @@
+/* 流量頁（AdminAnalytics.tsx）。材料跟總覽同一套：等寬小字、點線、琥珀只給資料本身。 */
+
+/* 總數、走勢、排行三段：段跟段之間要比段內鬆 */
+.adm-an-report {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+}
+
+/* 數字格裡的單位（分、秒、%）：小一號、不用等寬 */
+.adm-an-unit {
+	margin: 0 var(--space-1) 0 var(--space-0-5);
+	font-family: var(--serif);
+	font-size: var(--fs-14);
+	color: var(--ink-subtle);
+}
+
+/* ── 柱狀圖 ── */
+.adm-an-chart {
+	margin: var(--space-4) 0 0;
+}
+
+.adm-an-plot {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+/* 最大值標在左上，配一條極淡的線當刻度；其他格線都不畫 */
+.adm-an-max {
+	font-family: var(--mono-font);
+	font-size: var(--fs-11);
+	color: var(--ink-subtle);
+}
+
+.adm-an-bars {
+	display: flex;
+	align-items: stretch;
+	gap: var(--space-px);
+	height: 220px;
+	border-top: 1px dotted var(--line);
+	border-bottom: 1px solid var(--line);
+}
+
+/* 一格一欄；感應區是整欄，柱子貼著底 */
+.adm-an-col {
+	flex: 1 1 0;
+	min-width: 0;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+}
+
+.adm-an-col:hover {
+	background: var(--wash);
+}
+
+.adm-an-bar {
+	width: min(100%, 28px);
+	min-height: 1px;
+	background: var(--signal);
+	border-radius: var(--r-6) var(--r-6) 0 0;
+	transition: background var(--dur-150) var(--easing-standard);
+}
+
+.adm-an-col:hover .adm-an-bar {
+	background: var(--signal);
+}
+
+.adm-an-axis {
+	display: flex;
+	justify-content: space-between;
+	font-family: var(--mono-font);
+	font-size: var(--fs-11);
+	color: var(--ink-subtle);
+}
+
+/* ── 排行：四張表兩兩一排，窄的時候一張一排 ──
+   最小寬 560：內容區最寬約 1650，放不下三張，就不會排成 3＋1 */
+.adm-an-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr));
+	gap: var(--space-10) var(--space-12);
+}
+
+.adm-an-rank-wrap {
+	min-width: 0;
+}
+
+.adm-an-rank {
+	margin: var(--space-3) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* 背後那條長條是跟第一名比的比例（--w 由元件給） */
+.adm-an-rank li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--space-4);
+	min-height: 36px;
+	padding: 0 var(--space-2-5);
+	background: linear-gradient(
+			to right,
+			var(--signal-wash) var(--w),
+			transparent var(--w)
+		)
+		no-repeat;
+	border-bottom: 1px dotted var(--line);
+	border-radius: var(--r-6);
+	font-size: var(--fs-13);
+	color: var(--ink-muted);
+}
+
+.adm-an-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.adm-an-name[data-mono] {
+	font-family: var(--mono-font);
+	font-size: var(--fs-12);
+}
+
+.adm-an-count {
+	font-family: var(--mono-font);
+	font-size: var(--fs-12);
+	color: var(--ink);
+}
+
+/* ── 還沒設 key 的說明 ── */
+.adm-an-setup {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	max-width: 720px;
+	font-size: var(--fs-14);
+	line-height: var(--lh-170);
+	color: var(--ink-muted);
+}
+
+.adm-an-setup ol {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2-5);
+	margin: 0;
+	padding-left: var(--space-5);
+	list-style: decimal;
+}
+
+.adm-an-setup code {
+	font-family: var(--mono-font);
+	font-size: var(--fs-12);
+	color: var(--signal);
+}
+
+.adm-an-setup b {
+	font-weight: 500;
+	color: var(--ink);
+}
+
+/* ── 開頭那句話 ── */
+.adm-an-summary {
+	margin: 0;
+	max-width: 760px;
+	font-family: var(--serif);
+	font-size: var(--fs-20);
+	line-height: var(--lh-160);
+	color: var(--ink-muted);
+}
+
+.adm-an-summary b {
+	font-weight: 500;
+	color: var(--signal);
+}
+
+/* 總數格裡跟上一段比的那一行 */
+.adm-an-delta {
+	font-family: var(--mono-font);
+	font-size: var(--fs-12);
+	color: var(--ink-muted);
+}
+
+/* 每一段開頭的白話說明 */
+.adm-an-note {
+	margin: 0;
+	max-width: 760px;
+	font-size: var(--fs-13);
+	line-height: var(--lh-170);
+	color: var(--ink-subtle);
+}
+
+.adm-an-note code {
+	font-family: var(--mono-font);
+	font-size: var(--fs-12);
+	color: var(--ink-muted);
+}
+
+/* ── 每篇文章、搜尋字詞：列首是內容不是表頭，不用表頭那套等寬小字 ── */
+.adm-an-posts tbody th {
+	padding: var(--space-3-5) var(--space-3) var(--space-3-5) 0;
+	border-bottom: 1px dotted var(--line);
+	font-family: inherit;
+	font-size: var(--fs-14);
+	letter-spacing: normal;
+	text-transform: none;
+	text-align: left;
+	color: var(--ink);
+}
+
+.adm-an-posts tbody td {
+	border-bottom: 1px dotted var(--line);
+	font-family: var(--mono-font);
+	font-size: var(--fs-13);
+	color: var(--ink-muted);
+	text-align: right;
+}
+
+.adm-an-posts thead th:not(:first-child) {
+	text-align: right;
+}
+
+.adm-an-posts a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.adm-an-posts a:hover {
+	text-decoration: underline dotted;
+}
+
+/* ── 從哪裡來：一個來源一塊，塊裡是它帶進來的人先看的頁面 ── */
+.adm-an-sources {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+	gap: var(--space-8) var(--space-10);
+}
+
+.adm-an-src {
+	min-width: 0;
+}
+
+.adm-an-src-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: var(--space-4);
+	padding-bottom: var(--space-2);
+	border-bottom: 1px solid var(--line);
+	font-size: var(--fs-14);
+	color: var(--ink);
+}
+
+/* ── 收起來的那段：熱門頁面、國家、裝置 ── */
+.adm-an-more {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+.adm-an-more summary {
+	cursor: pointer;
+	font-family: var(--mono-font);
+	font-size: var(--fs-12);
+	letter-spacing: var(--ls-12);
+	color: var(--ink-muted);
+}
+
+.adm-an-more[open] summary {
+	margin-bottom: var(--space-6);
+}

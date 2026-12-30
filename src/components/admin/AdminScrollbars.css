@@ -1,0 +1,17 @@
+/* Native scrolling retains touch, keyboard, OS preferences and horizontal tracks.
+   Modern Web Guidance: customize-scrollbar-color-and-thickness. */
+body.admin-mode,
+body.admin-mode * {
+	scrollbar-width: auto;
+	scrollbar-color: var(--ink-subtle) transparent;
+}
+body.admin-mode
+	:is(.adm-side, .adm-side > *, .pe-document-scroll, .article-chat-log) {
+	overscroll-behavior: contain;
+}
+@media (forced-colors: active) {
+	body.admin-mode,
+	body.admin-mode * {
+		scrollbar-color: auto;
+	}
+}

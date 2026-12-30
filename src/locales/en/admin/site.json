@@ -1,0 +1,103 @@
+{
+  "settings": {
+    "title": "Site settings",
+    "latin": "Site",
+    "identityHead": "Site identity",
+    "localesHead": "Site languages",
+    "pagesHead": "Sections",
+    "saved": "Site settings saved",
+    "invalid": "Check the highlighted fields before saving",
+    "descriptionsHead": "Section names and descriptions",
+    "confirmTitle": "Change the default language?",
+    "confirmDesc": "The default will change from {{from}} to {{to}}. Links without a language prefix, including {{host}}/blog, will show {{to}}. {{from}} pages move to /{{fromPrefix}}/. Links under /{{toPrefix}}/ will redirect to unprefixed URLs.",
+    "confirmOk": "Confirm and save",
+    "cancel": "Cancel",
+    "displayName": "Display name",
+    "summary": "Description",
+    "englishName": "English display name",
+    "editEntries": "Edit {{name}} entries",
+    "area": "Settings section",
+    "overview": "Configuration summary",
+    "section": "Select a section",
+    "enabled": "Enabled sections",
+    "openLocales": "Enabled languages",
+    "changes": "Pending changes",
+    "pending": "{{count}} sections changed",
+    "draft": "Unsaved",
+    "legacy": "The legacy draft is preserved separately from these changes.",
+    "clean": "Settings saved"
+  },
+  "descriptions": {
+    "home": "Home",
+    "aboutLead": "Profile navigation intro",
+    "notes": "Documents",
+    "moments": "Notes",
+    "works": "Products",
+    "collection": "Collections",
+    "about": "About me",
+    "setup": "Library",
+    "log": "Site history",
+    "messages": "Guestbook",
+    "photos": "Document images",
+    "friends": "Links",
+    "colophon": "About this site",
+    "filled": "{{count}} written",
+    "chronicle": "Chronicle"
+  },
+  "lang": {
+    "defaultLabel": "Default language",
+    "othersLabel": "Additional languages"
+  },
+  "identity": {
+    "name": "Site name",
+    "author": "Author",
+    "authorHint": "Defaults to the site name",
+    "url": "Address",
+    "description": "Site description",
+    "email": "Public email",
+    "github": "GitHub username",
+    "optional": "optional",
+    "shareCard": "Share card preview",
+    "launchPad": "Map coordinates",
+    "launchPadHint": "Reference point for geographic views. Public coordinates are rounded to one decimal place.",
+    "lat": "Latitude",
+    "lon": "Longitude",
+    "locate": "Use my location",
+    "locating": "Locating…",
+    "locateFailed": "Couldn't get your location (no browser permission, or the site isn't on https). Typing the coordinates works just as well",
+    "errors": {
+      "nameRequired": "The site name can't be empty",
+      "nameTooLong": "The site name can be at most {{max}} characters",
+      "authorTooLong": "The author name can be at most {{max}} characters",
+      "descriptionTooLong": "The description can be at most {{max}} characters",
+      "email": "That email address doesn't look right",
+      "github": "A GitHub username only has letters, digits and hyphens, up to 39 characters",
+      "launchPad": "Latitude must be between -{{max}} and {{max}}, longitude between -180 and 180"
+    }
+  },
+  "pages": {
+    "groupContent": "Content",
+    "groupProfile": "Personal site sections",
+    "groupSite": "Site and community",
+    "desc": {
+      "moments": "Short posts and observations",
+      "works": "Products and interactive work",
+      "collection": "Books, media and music",
+      "setup": "Reading, recommendations and external resources",
+      "log": "Dated events and milestones",
+      "messages": "Visitor messages and replies",
+      "photos": "Images from published documents",
+      "friends": "Recommended sites and link requests",
+      "colophon": "Site information and FAQs"
+    }
+  },
+  "sky": {
+    "preview": "Preview",
+    "standby": "Preview",
+    "yourHome": "Your home page",
+    "note": "Enabled sections are accessible to visitors. Articles and About are always available.",
+    "menuAbout": "About",
+    "menuMore": "More",
+    "off": "OFF"
+  }
+}

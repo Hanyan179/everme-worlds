@@ -1,0 +1,16 @@
+{
+  "format": "everme.scene.v1",
+  "place": "coast",
+  "look": "look-sea-rail",
+  "rule": {
+    "category": "local",
+    "keyword": false,
+    "tag_count": 0,
+    "untagged": false,
+    "match_any": false,
+    "kind": "",
+    "media": "",
+    "status": "",
+    "limit": 30
+  }
+}

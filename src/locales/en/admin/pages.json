@@ -1,0 +1,34 @@
+{
+  "title": "Personal site content",
+  "meta": "Manage your biography, products, selected writing and reading resources.",
+  "sectionLabel": "Page content",
+  "tab": {
+    "about": "About",
+    "products": "Products",
+    "perspectives": "Selected perspectives",
+    "library": "Library",
+    "worlds": "Spaces"
+  },
+  "localeName": {
+    "zh-TW": "Traditional Chinese",
+    "en": "English",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "zh-CN": "Simplified Chinese"
+  },
+  "whichLocale": "Language to edit",
+  "required": "{{lang}} is required",
+  "fallsBack": "Leave empty to show {{lang}}",
+  "staleCount": "{{count}} may be outdated",
+  "stale": "The {{lang}} text changed since this was written",
+  "markSynced": "Checked",
+  "moveUp": "Move {{name}} up",
+  "moveDown": "Move {{name}} down",
+  "remove": "Delete {{name}}",
+  "unsaved": "Unsaved",
+  "inSync": "Same as the live site",
+  "projectDocuments": "Project documents",
+  "editSectionCopy": "Section settings",
+  "privateSaved": "Private · Visitor view unchanged",
+  "visitorSaved": "Matches the visitor selection"
+}

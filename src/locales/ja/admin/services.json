@@ -1,0 +1,47 @@
+{
+  "description": "用途ごとにモデルを選択します。",
+  "scope": "選択は自動保存されます。確認では固定のサンプルを送信し、今回の結果だけを表示します。",
+  "providersLink": "プロバイダーを管理",
+  "model": "モデルを選択",
+  "modelNamed": "{{name}}のモデル",
+  "enableNamed": "{{name}}を有効にする",
+  "enabledOnly": "有効かつ対応するモデルのみ",
+  "unassigned": "未設定",
+  "unavailable": "以前のモデルは利用不可",
+  "unavailableHint": "モデルが無効、削除済み、または能力が一致しません。選び直すか無効にしてください。",
+  "noModels": "モデルプロバイダーからモデルを追加して機能を設定してください。",
+  "loadFailed": "読み込めません。再試行してください。",
+  "conflict": "設定が変更されました。下書きは保持されています。再読み込みしてください。",
+  "invalidModel": "有効かつ対応するモデルを選択してください。",
+  "saveFailed": "保存できませんでした。編集内容は保持されています。",
+  "title": "AI サービス",
+  "purposes": {
+    "basic": {
+      "title": "基本モデル",
+      "description": "汎用テキストと対話の既定モデル。"
+    },
+    "title_summary": {
+      "title": "タイトルと要約",
+      "description": "コンテンツのタイトルと要約用。"
+    },
+    "image_generation": {
+      "title": "画像生成",
+      "description": "画像生成用のモデル。"
+    },
+    "document_translation": {
+      "title": "原稿翻訳",
+      "description": "指定した言語の原稿を作成します。"
+    }
+  },
+  "configured": "設定済み・未確認",
+  "paused": "無効",
+  "pending": "保存待ち",
+  "passed": "今回の確認に成功",
+  "failed": "今回の確認に失敗",
+  "checkNamed": "{{name}} を確認",
+  "runCheck": "確認する",
+  "imageCost": "テスト画像を 1 枚生成します。料金が発生する場合があります。形式と寸法を確認し、画像は保存しません。",
+  "textCost": "設定済みモデルに固定テキストを送ります。料金が発生する場合があります。サイトの文書は送信・変更しません。",
+  "elapsed": "{{ms}} ミリ秒",
+  "missingCapability": "プロバイダーで {{capability}} に対応するモデルを有効にしてください。"
+}

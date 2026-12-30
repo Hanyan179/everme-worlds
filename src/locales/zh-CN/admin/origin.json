@@ -1,0 +1,14 @@
+{
+  "label": "来源",
+  "unknown": "未标注",
+  "url": "原文链接（选填）",
+  "showUrl": "向访客展示原文链接",
+  "platform": {
+    "site": "本站",
+    "x": "X",
+    "feishu": "飞书",
+    "douyin": "抖音",
+    "xiaohongshu": "小红书",
+    "other": "其他"
+  }
+}

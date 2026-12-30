@@ -1,0 +1,36 @@
+/* Borderless Matte Obsidian WebGL2 Optical Glass Container */
+.dw-root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--earth-glass-bg);
+  backdrop-filter: blur(var(--blur-16)) saturate(1.25);
+  border: var(--space-px) solid var(--earth-glass-border);
+}
+
+.dw-refract-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 7;
+  pointer-events: none;
+  display: none;
+  background: var(--earth-glass-refract-bg);
+  backdrop-filter: blur(var(--blur-8)) saturate(1.25);
+  will-change: opacity, mask-image;
+}
+
+.dw-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  z-index: 8;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.dw-canvas--ambient {
+  mix-blend-mode: screen;
+}

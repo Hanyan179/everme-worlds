@@ -1,0 +1,18 @@
+{
+  "saved": "作品页已更新",
+  "noNumbers": "还没有数据",
+  "noLanguages": "没有语言数据",
+  "pick": "从你的 GitHub 挑选",
+  "pickAs": "从你的 GitHub 挑选（{{account}}）",
+  "noAccount": "站点设置里还没填 GitHub 账号，只能用下面粘贴网址的方式添加。",
+  "added": "已添加",
+  "addArrow": "添加 →",
+  "paste": "仓库地址或 owner/name",
+  "add": "添加",
+  "listHead": "作品列表",
+  "empty": "尚未添加作品。可选择或粘贴 GitHub 仓库。",
+  "origin": "首项",
+  "name": "显示的名字 · 留空则用 repo 名",
+  "what": "作品简介",
+  "setOrigin": "移到首位"
+}

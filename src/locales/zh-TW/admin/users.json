@@ -1,0 +1,46 @@
+{
+  "role": {
+    "owner": "站長",
+    "admin": "管理員",
+    "reader": "讀者"
+  },
+  "roleChanged": "已把 {{name}} 改成{{role}}",
+  "roleChangeFailed": "更改角色失敗",
+  "meta": "站長 {{owner}} · 管理員 {{admin}} · 讀者 {{reader}}",
+  "refresh": "重新整理",
+  "listLabel": "帳號清單",
+  "hint": "僅列出第三方登入的帳號。角色變更需站長確認。",
+  "searchLabel": "搜尋帳號",
+  "searchPlaceholder": "名字、Email、登入方式",
+  "noMatch": "找不到符合的帳號。",
+  "empty": "尚無第三方登入紀錄。本機帳號另外管理。",
+  "col": {
+    "name": "帳號名稱",
+    "email": "Email",
+    "provider": "登入方式",
+    "role": "角色",
+    "joined": "首次登入",
+    "changeRole": "角色管理"
+  },
+  "you": "你",
+  "roleSelectLabel": "{{name}}的角色",
+  "someone": "這位",
+  "confirmTitle": "更改角色？",
+  "confirmDesc": "把 {{name}} 從{{from}}改成{{to}}。",
+  "confirmDescAdmin": "將「{{name}}」的角色從{{from}}變更為{{to}}。管理員可進入後台、編輯文件與審核留言。",
+  "cancel": "取消",
+  "confirm": "確認更改",
+  "session": "目前登入",
+  "local": "本機帳號",
+  "directory": "第三方登入帳號",
+  "summary": "檢視登入身分與角色權限",
+  "allRoles": "全部角色",
+  "filterRole": "依角色篩選",
+  "permission": "角色權限",
+  "scope": {
+    "OWNER": "管理全站、私人資料與帳號權限",
+    "ADMIN": "維護站點內容，處理留言與訂閱",
+    "USER": "瀏覽公開內容，無後台存取權"
+  },
+  "readOnly": "不可修改"
+}

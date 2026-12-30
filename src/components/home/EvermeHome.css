@@ -1,0 +1,526 @@
+/* Everme 首頁 —— 統一三維微光地球、即時球面信標與漸進式披露極簡科技介面 */
+
+.everme-home {
+  position: relative;
+  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
+  color: var(--world-ink);
+  isolation: isolate;
+}
+
+.everme-home.is-diving .everme-waypoints,
+.everme-home.is-diving .everme-whisper,
+.everme-home.is-diving .everme-horizon-dial {
+  opacity: 0;
+  transition: opacity var(--dur-250) ease;
+  pointer-events: none;
+}
+
+/* ── 1. 即時鎖定三維旋轉地球的 5 顆精密座標信標 ── */
+.everme-waypoints {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity var(--dur-400) ease;
+}
+
+.everme-waypoints.is-roaming {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.everme-wp {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-2);
+  text-decoration: none;
+  color: var(--world-ink);
+  pointer-events: auto;
+  translate: -15px -50%;
+  transition: opacity var(--dur-300) ease;
+}
+
+.everme-wp--left {
+  flex-direction: row-reverse;
+  translate: calc(-100% + 15px) -50%;
+}
+
+.everme-wp.is-dim {
+  opacity: 0.35;
+}
+
+.everme-wp.is-occluded {
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.everme-wp-node {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.everme-wp-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-round);
+  border: 1px solid var(--world-line-strong);
+  scale: 0.8;
+  opacity: 0.55;
+  transition:
+    scale var(--dur-300) var(--easing-out),
+    border-color var(--dur-250) ease,
+    opacity var(--dur-250) ease;
+}
+
+.everme-wp-core {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-round);
+  background: var(--world-ink);
+  box-shadow: 0 0 10px var(--world-warm);
+  animation: evermeNodeBreath 3.2s ease-in-out infinite;
+}
+
+.everme-wp--moments .everme-wp-core {
+  animation-delay: 0.6s;
+}
+.everme-wp--works .everme-wp-core {
+  animation-delay: 1.2s;
+}
+.everme-wp--setup .everme-wp-core {
+  animation-delay: 1.8s;
+}
+.everme-wp--about .everme-wp-core {
+  animation-delay: 2.4s;
+}
+
+@keyframes evermeNodeBreath {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.everme-wp-code {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-8);
+  color: var(--world-ink-subtle);
+  opacity: 0.55;
+  transition:
+    opacity var(--dur-200) ease,
+    color var(--dur-200) ease;
+}
+
+/* 靜止時引線與文字完全隱藏，滑鼠靠近或聚焦才漸進拉出 */
+.everme-wp-stem {
+  width: 0;
+  height: 1px;
+  background: var(--world-warm);
+  opacity: 0;
+  transition:
+    width var(--dur-300) var(--easing-out),
+    opacity var(--dur-250) ease;
+}
+
+.everme-wp-meta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  opacity: 0;
+  translate: calc(var(--space-1-5) * -1) 0;
+  pointer-events: none;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 8px var(--black-65),
+    0 2px 18px var(--black-50);
+  transition:
+    opacity var(--dur-250) ease,
+    translate var(--dur-300) var(--easing-out);
+}
+
+.everme-wp--left .everme-wp-meta {
+  align-items: flex-end;
+  translate: var(--space-1-5) 0;
+}
+
+.everme-wp-meta::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--space-2) * -1) calc(var(--space-4) * -1);
+  z-index: -1;
+  background: var(--world-label-halo);
+  pointer-events: none;
+}
+
+.everme-wp:hover .everme-wp-ring,
+.everme-wp:focus-visible .everme-wp-ring,
+.everme-wp.is-active .everme-wp-ring {
+  scale: 1.45;
+  border-color: var(--world-warm);
+  opacity: 1;
+}
+
+.everme-wp:hover .everme-wp-core,
+.everme-wp:focus-visible .everme-wp-core,
+.everme-wp.is-active .everme-wp-core {
+  background: var(--world-warm);
+}
+
+.everme-wp:hover .everme-wp-code,
+.everme-wp:focus-visible .everme-wp-code,
+.everme-wp.is-active .everme-wp-code {
+  color: var(--world-warm);
+  opacity: 1;
+}
+
+.everme-wp:hover .everme-wp-stem,
+.everme-wp:focus-visible .everme-wp-stem,
+.everme-wp.is-active .everme-wp-stem {
+  width: var(--space-6);
+  opacity: 1;
+}
+
+.everme-wp:hover .everme-wp-meta,
+.everme-wp:focus-visible .everme-wp-meta,
+.everme-wp.is-active .everme-wp-meta {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.everme-wp-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--serif);
+  font-size: var(--fs-14);
+  line-height: var(--lh-120);
+  letter-spacing: var(--ls-6);
+  color: var(--world-ink);
+}
+
+.everme-wp-badge {
+  font-style: normal;
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-4);
+  color: var(--world-warm);
+}
+
+.everme-wp-coord {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-8);
+  color: var(--world-ink-subtle);
+}
+
+/* ── 2. 左下極簡簽名與漸進預覽區 ── */
+.everme-whisper {
+  position: fixed;
+  left: var(--space-10);
+  bottom: var(--space-9);
+  z-index: 3;
+  width: min(380px, calc(100vw - var(--space-20)));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
+  transition: opacity var(--dur-300) ease;
+}
+
+.everme-identity-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3-5);
+}
+
+.everme-companion-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.8;
+  transition:
+    opacity var(--dur-200) ease,
+    translate var(--dur-250) var(--easing-out);
+}
+
+.everme-companion-btn:hover {
+  opacity: 1;
+  translate: 0 -2px;
+}
+
+.everme-identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.everme-whisper-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 500;
+  line-height: var(--lh-110);
+  letter-spacing: var(--ls-n2);
+  color: var(--world-ink);
+  text-shadow: 0 2px 18px var(--black-50);
+}
+
+.everme-whisper-tagline {
+  margin: 0;
+  font-family: var(--latin-display);
+  font-size: var(--fs-16);
+  font-style: italic;
+  line-height: var(--lh-130);
+  letter-spacing: var(--ls-2);
+  color: var(--world-ink-muted);
+  text-shadow: 0 1px 12px var(--black-50);
+}
+
+.everme-readout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  padding-top: var(--space-3);
+  animation: evermeReadoutIn var(--dur-250) var(--easing-out);
+}
+
+.everme-readout::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--world-warm) 0%, var(--world-line) 55%, transparent 100%);
+  transform-origin: left center;
+  animation: evermeLineDraw var(--dur-400) var(--easing-out);
+}
+
+@keyframes evermeReadoutIn {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-1-5);
+  }
+}
+
+@keyframes evermeLineDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.everme-readout-primary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  text-decoration: none;
+  color: inherit;
+}
+
+.everme-readout-title {
+  font-family: var(--serif);
+  font-size: var(--fs-16);
+  font-weight: 500;
+  line-height: var(--lh-140);
+  color: var(--world-ink);
+  text-shadow: 0 1px 12px var(--black-50);
+  transition: color var(--dur-200) ease;
+}
+
+.everme-readout-primary:hover .everme-readout-title {
+  color: var(--world-warm);
+}
+
+.everme-readout-desc {
+  margin: 0;
+  font-size: var(--fs-13);
+  line-height: var(--lh-170);
+  color: var(--world-ink-muted);
+  text-shadow: 0 1px 10px var(--black-50);
+}
+
+.everme-readout-quote {
+  font-family: var(--serif);
+  font-size: var(--fs-14);
+  line-height: var(--lh-170);
+  color: var(--world-ink);
+}
+
+.everme-readout-stamp {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-8);
+  color: var(--world-warm);
+}
+
+/* ── 3. 右下極簡遙測海拔與連續巡航角標 ── */
+.everme-horizon-dial {
+  position: fixed;
+  right: var(--space-10);
+  bottom: var(--space-9);
+  z-index: 3;
+}
+
+.everme-world-whisper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: var(--space-1-5) 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-6);
+  color: var(--world-ink-subtle);
+  text-shadow: 0 1px 12px var(--black-50);
+  opacity: 0.8;
+  transition:
+    color var(--dur-200) ease,
+    opacity var(--dur-200) ease;
+}
+
+.everme-world-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-round);
+  background: var(--world-warm);
+  opacity: 0.8;
+}
+
+.everme-world-telemetry {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-12);
+  color: var(--world-ink-subtle);
+}
+
+.everme-world-hint {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-4);
+  color: var(--world-warm);
+  transition:
+    max-width var(--dur-300) var(--easing-out),
+    opacity var(--dur-250) ease;
+}
+
+.everme-world-whisper:hover,
+.everme-world-whisper:focus-visible {
+  color: var(--world-ink);
+  opacity: 1;
+}
+
+.everme-world-whisper:hover .everme-world-hint,
+.everme-world-whisper:focus-visible .everme-world-hint {
+  max-width: 5rem;
+  opacity: 1;
+}
+
+.everme-mobile-index {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .everme-home {
+    height: auto;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--page-top) var(--space-5) var(--space-8);
+    background: var(--world-whisper-scrim);
+  }
+
+  .everme-waypoints,
+  .everme-horizon-dial {
+    display: none;
+  }
+
+  .everme-whisper {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    gap: var(--space-5);
+  }
+
+  .everme-mobile-index {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--world-line);
+  }
+
+  .everme-mobile-index li {
+    border-bottom: 1px solid var(--world-line);
+  }
+
+  .everme-mobile-index a {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    text-decoration: none;
+    color: var(--world-ink);
+  }
+
+  .everme-mobile-idx {
+    font-family: var(--mono-font);
+    font-size: var(--fs-10);
+    letter-spacing: var(--ls-8);
+    color: var(--world-warm);
+  }
+
+  .everme-mobile-name {
+    font-family: var(--serif);
+    font-size: var(--fs-18);
+    line-height: var(--lh-130);
+    color: var(--world-ink);
+  }
+
+  .everme-mobile-realm {
+    font-family: var(--mono-font);
+    font-size: var(--fs-10);
+    letter-spacing: var(--ls-6);
+    color: var(--world-ink-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .everme-home *,
+  .everme-home *::before,
+  .everme-home *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,152 @@
+/* Touch and focus reach the whole hit area. At rest the room shows only
+   the glint of light on the glass, the book and the water. */
+.study-hud {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-chrome);
+  pointer-events: none;
+}
+:where(.study-hud) :where(button) {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.study-hotspot {
+  position: fixed;
+  inset: 0 auto auto 0;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-round);
+  color: #fff3df;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.study-hotspot[data-visible="true"]:not(:disabled) {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 0.8;
+}
+.study-hud.is-peek {
+  display: none;
+}
+.study-hotspot.is-book {
+  width: 64px;
+  height: 58px;
+}
+.study-hotspot.is-sea {
+  color: #e1faff;
+}
+.study-hotspot-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--r-round);
+  position: relative;
+  background: currentColor;
+  box-shadow:
+    0 0 7px currentColor,
+    0 0 14px #23130994;
+}
+.study-hotspot-dot::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1px solid currentColor;
+  opacity: 0.55;
+}
+.study-hotspot span,
+.study-stage-hint {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 6px;
+  color: #fcf9f4;
+  font: var(--fs-13)/1.5 var(--sans);
+  white-space: nowrap;
+  background: rgb(12 23 39 / 83%);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgb(255 255 255 / 13%);
+  backdrop-filter: blur(var(--blur-20));
+  box-shadow: 0 12px 30px rgb(4 12 30 / 19%);
+  border-radius: var(--r-12);
+  pointer-events: none;
+  opacity: 0;
+}
+.study-hotspot.is-lamp span {
+  translate: -71% 6px;
+}
+.study-hotspot:is(:hover, :focus-visible) span,
+.study-stage-bar:is(:hover, :focus-within) .study-stage-hint {
+  opacity: 1;
+  translate: -50% 0;
+}
+.study-hotspot.is-lamp:is(:hover, :focus-visible) span {
+  translate: -71% 0;
+}
+.study-hotspot:is(:hover, :focus-visible) .study-hotspot-dot::before {
+  scale: 1.43;
+  opacity: 0.9;
+}
+.study-hud button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+.study-stage-bar {
+  position: fixed;
+  right: max(2.76vw, env(safe-area-inset-right));
+  bottom: max(3.6svh, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: #fffaf1;
+  border-radius: var(--r-full);
+  border: 1px solid rgb(240 245 255 / 16%);
+  padding-inline: var(--space-4);
+  background: rgb(15 24 36 / 61%);
+  backdrop-filter: blur(var(--blur-24)) saturate(1.42);
+  pointer-events: auto;
+}
+.study-stage-pages {
+  font: var(--fs-12) var(--mono-font);
+  color: #f6d5a5;
+}
+.study-stage-peek {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font: var(--fs-13) var(--sans);
+}
+.study-stage-peek:is(:hover, :focus-visible) {
+  color: #ffdbac;
+}
+.study-stage-hint {
+  left: auto;
+  right: 0;
+  bottom: calc(100% + 9px);
+  translate: 0 5px;
+}
+.study-stage-bar:is(:hover, :focus-within) .study-stage-hint {
+  translate: 0 0;
+}
+@media (max-width: 1023px) {
+  .study-hud {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-hotspot,
+  .study-hotspot span,
+  .study-stage-hint,
+  .study-hotspot-dot::before {
+    transition:
+      opacity var(--dur-250),
+      scale var(--dur-400) var(--easing-out),
+      translate var(--dur-300) var(--easing-out);
+  }
+}

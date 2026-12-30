@@ -1,0 +1,103 @@
+{
+  "settings": {
+    "title": "站点设置",
+    "latin": "Site",
+    "identityHead": "站点信息",
+    "localesHead": "站点语言",
+    "pagesHead": "栏目管理",
+    "saved": "站点设置已保存",
+    "invalid": "请检查标出的字段后再保存",
+    "descriptionsHead": "栏目名称与简介",
+    "confirmTitle": "更改默认语言？",
+    "confirmDesc": "默认语言将从{{from}}改为{{to}}。{{host}}/blog 等无语言前缀的链接将显示{{to}}。原{{from}}页面将使用 /{{fromPrefix}}/，原 /{{toPrefix}}/ 链接将重定向至无前缀地址。",
+    "confirmOk": "确认并保存",
+    "cancel": "取消",
+    "displayName": "显示名称",
+    "summary": "简介",
+    "englishName": "英文显示名称",
+    "editEntries": "维护{{name}}内容",
+    "area": "设置分区",
+    "overview": "配置概览",
+    "section": "选择栏目",
+    "enabled": "已启用栏目",
+    "openLocales": "已启用语言",
+    "changes": "待保存修改",
+    "pending": "{{count}} 个分区有修改",
+    "draft": "未保存",
+    "legacy": "旧版草稿已保留，不随本次设置提交。",
+    "clean": "设置已保存"
+  },
+  "descriptions": {
+    "home": "首页",
+    "aboutLead": "个人导航简介",
+    "notes": "文档",
+    "moments": "动态记录",
+    "works": "产品",
+    "collection": "收藏",
+    "about": "关于我",
+    "setup": "资源库",
+    "log": "站点历程",
+    "messages": "留言板",
+    "photos": "文档图片",
+    "friends": "友情链接",
+    "colophon": "关于本站",
+    "filled": "已配置 {{count}} 个栏目",
+    "chronicle": "纪事"
+  },
+  "lang": {
+    "defaultLabel": "默认语言",
+    "othersLabel": "附加语言"
+  },
+  "identity": {
+    "name": "站点名称",
+    "author": "作者",
+    "authorHint": "默认使用站点名称",
+    "url": "网址",
+    "description": "站点简介",
+    "email": "公开邮箱",
+    "github": "GitHub 用户名",
+    "optional": "选填",
+    "shareCard": "分享卡片预览",
+    "launchPad": "地图参考坐标",
+    "launchPadHint": "用于地理可视化的参考坐标，公开精度为一位小数。",
+    "lat": "纬度",
+    "lon": "经度",
+    "locate": "用当前位置",
+    "locating": "定位中…",
+    "locateFailed": "无法获取位置，请手动输入经纬度。",
+    "errors": {
+      "nameRequired": "请输入站点名称",
+      "nameTooLong": "站点名称最多 {{max}} 个字",
+      "authorTooLong": "作者名最多 {{max}} 个字",
+      "descriptionTooLong": "站点简介最多 {{max}} 个字",
+      "email": "邮箱格式无效",
+      "github": "GitHub 用户名只能有英文、数字与连字符，最多 39 个字",
+      "launchPad": "纬度要在 -{{max}}～{{max}} 之间，经度在 -180～180 之间"
+    }
+  },
+  "pages": {
+    "groupContent": "内容展示",
+    "groupProfile": "个人站栏目",
+    "groupSite": "站点与互动",
+    "desc": {
+      "moments": "短篇文字与日常观察",
+      "works": "产品与交互作品",
+      "collection": "阅读、影视和音乐收藏",
+      "setup": "阅读资料、推荐网站与外部资源",
+      "log": "按日期整理重要事件",
+      "messages": "访客留言与回复",
+      "photos": "已发布文档中的配图",
+      "friends": "推荐网站与友链申请",
+      "colophon": "站点说明与常见问题"
+    }
+  },
+  "sky": {
+    "preview": "预览",
+    "standby": "预览",
+    "yourHome": "首页预览",
+    "note": "文档和关于页始终公开。",
+    "menuAbout": "关于",
+    "menuMore": "更多",
+    "off": "关"
+  }
+}

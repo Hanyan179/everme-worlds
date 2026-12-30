@@ -1,0 +1,21 @@
+{
+  "site": "個人網站",
+  "title": "內容後台",
+  "description": "管理你的文章、文件和作品。",
+  "noAccess": "目前帳號沒有後台權限，請使用管理員帳號登入。",
+  "username": "帳號",
+  "password": "密碼",
+  "submit": "登入後台",
+  "submitting": "正在登入…",
+  "back": "返回網站",
+  "errors": {
+    "invalidCredentials": "帳號或密碼不正確，請重新輸入。",
+    "rateLimited": "登入嘗試過於頻繁，請稍後再試。",
+    "unavailable": "登入服務暫時無法使用，請稍後重試。",
+    "invalidResponse": "登入未完成，請重新嘗試。",
+    "sessionUnavailable": "無法確認登入狀態，請稍後重試。",
+    "forbidden": "這個帳號沒有後台權限。",
+    "network": "暫時無法連線，請檢查網路後重試。",
+    "failed": "登入失敗，請重試。"
+  }
+}

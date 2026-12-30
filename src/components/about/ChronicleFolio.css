@@ -1,0 +1,394 @@
+.journal-tools,
+.ev-about .unfold-time {
+  display: flex;
+  align-items: center;
+}
+.journal-tools {
+  gap: var(--space-2) var(--space-5);
+  flex-wrap: wrap;
+}
+.ev-about .unfold-time {
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0;
+  font: var(--fs-13)/1.4 var(--sans);
+  color: #ffe5b9;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.unfold-time:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.ev-about .journal-tools .journal-pages {
+  gap: 0;
+}
+html:has(.folio[open]) {
+  overflow: hidden;
+}
+.ev-about dialog.folio {
+  --folio-paper: #fcf3df;
+  --folio-ink: #132f38;
+  --folio-red: #9a3c27;
+  --folio-rule: rgb(92 62 23 / 19%);
+  --folio-soft: #544d43;
+  --folio-pad: clamp(22px, 4.57vw, 54px);
+  margin: auto;
+  padding: 0;
+  width: min(92vw, 964px);
+  max-width: none;
+  max-height: 94svh;
+  color: var(--folio-ink);
+  background: var(--folio-paper);
+  border: 0;
+  border-radius: var(--r-12);
+  box-shadow: var(--elev);
+  text-shadow: none;
+  overscroll-behavior: contain;
+}
+.folio::backdrop {
+  background: rgb(9 17 26 / 56%);
+  backdrop-filter: blur(var(--blur-8));
+}
+.folio-paper {
+  position: relative;
+  padding: var(--space-3);
+  background:
+    linear-gradient(132deg, transparent 56%, rgb(206 173 108 / 16%)),
+    repeating-linear-gradient(122deg, rgb(67 53 34 / 2%) 0 1px, transparent 1px 4px);
+}
+.folio-paper button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.folio-paper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.folio-paper .fold-close {
+  position: absolute;
+  right: var(--space-6);
+  top: var(--space-6);
+  width: 44px;
+  height: 44px;
+  color: var(--folio-paper);
+  background: rgb(8 31 45 / 52%);
+  backdrop-filter: blur(var(--blur-4));
+  border-radius: var(--r-full);
+}
+.folio-paper .fold-close:hover {
+  background: var(--folio-ink);
+}
+.folio-paper > canvas.folio-view {
+  display: block;
+  width: 100%;
+  height: clamp(194px, min(38vw, 43svh), 404px);
+  border-radius: var(--r-6);
+  background: linear-gradient(170deg, #69a7af, #e3a06f 58%, #356c74 59%);
+}
+.folio-paper > canvas.folio-view[data-travel="true"] {
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+}
+.folio-contents {
+  padding: var(--space-5) var(--folio-pad) var(--space-2);
+}
+.folio-contents :is(footer, nav, .fold-dates, .fold-dates label span, .folio-ruler > div) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.fold-dates > span {
+  font: clamp(24px, 3.4vw, 34px)/1.2 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--folio-red);
+}
+.fold-dates label {
+  position: relative;
+  font: var(--fs-12) var(--mono-font);
+  letter-spacing: var(--ls-4);
+  color: var(--folio-soft);
+}
+.fold-dates label span {
+  min-height: var(--space-10);
+}
+.fold-dates label span svg {
+  rotate: 90deg;
+}
+.fold-dates select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  color-scheme: light;
+  cursor: pointer;
+}
+.fold-dates label:focus-within {
+  outline: 2px solid var(--folio-red);
+}
+.folio-ruler input {
+  display: block;
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  height: 32px;
+  cursor: ew-resize;
+  background:
+    repeating-linear-gradient(to right, var(--folio-rule) 0 1px, transparent 1px 11px) center / calc(100% - 12px) 5px
+      no-repeat,
+    linear-gradient(var(--folio-rule), var(--folio-rule)) center / calc(100% - 12px) 1px no-repeat;
+}
+.folio-ruler input::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: var(--r-round);
+  background: var(--folio-red);
+  border: 2px solid var(--folio-paper);
+  box-shadow: 0 0 0 1px var(--folio-red);
+}
+.folio-ruler input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--folio-red);
+  border: 2px solid var(--folio-paper);
+  border-radius: var(--r-round);
+}
+.folio-ruler > div {
+  font: var(--fs-11)/1.32 var(--mono-font);
+  color: var(--folio-soft);
+}
+.folio-record {
+  margin: var(--space-4) 0;
+  min-height: 6.5em;
+  max-height: max(137px, 23svh);
+  overflow: auto;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.folio-record h2 {
+  font: 500 clamp(20px, 2.41vw, 29px)/1.4 var(--serif);
+  margin: 0;
+  color: var(--folio-ink);
+}
+.folio-record small {
+  display: block;
+  margin: var(--space-1) 0;
+  color: var(--folio-soft);
+  font: var(--fs-13)/1.58 var(--sans);
+}
+.folio-record p {
+  max-width: 52em;
+  font: var(--fs-16)/1.83 var(--serif);
+  color: var(--folio-ink);
+  margin: var(--space-2) 0 0;
+  white-space: pre-line;
+}
+.folio-paper footer {
+  border-top: 1px solid var(--folio-rule);
+  padding-top: var(--space-2);
+}
+.folio-paper footer nav {
+  gap: var(--space-1);
+}
+.folio-paper footer button:not(:disabled):hover {
+  color: var(--folio-red);
+}
+.folio-paper .fold-read {
+  gap: var(--space-2);
+  font: var(--fs-13) var(--sans);
+  margin-left: auto;
+  color: var(--folio-red);
+}
+@media (max-width: 599px) {
+  .ev-about dialog.folio {
+    --folio-pad: var(--space-3);
+    width: 94vw;
+  }
+  .folio-paper {
+    padding: var(--space-2);
+  }
+  .folio-paper > canvas.folio-view {
+    height: clamp(197px, min(71vw, 35svh), 306px);
+  }
+  .folio-contents {
+    padding-block: var(--space-3) var(--space-1);
+  }
+  .folio-record {
+    min-height: 10em;
+    max-height: 29svh;
+  }
+  .folio-record p {
+    font-size: var(--fs-14);
+  }
+  .folio-paper .fold-close {
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+  .journal-tools {
+    gap: 0 var(--space-2);
+  }
+}
+@media (max-height: 630px) and (min-width: 620px) {
+  .folio-paper {
+    display: grid;
+    grid-template-columns: 38% 62%;
+  }
+  .folio-paper > canvas.folio-view {
+    height: 100%;
+    min-height: 303px;
+    max-height: 87svh;
+  }
+  .folio-paper .fold-close {
+    left: var(--space-5);
+    top: var(--space-5);
+  }
+  .folio-contents {
+    padding: var(--space-2) var(--space-5);
+  }
+  .folio-record {
+    margin: var(--space-2) 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folio[open] {
+    animation: unfold-paper var(--dur-700) var(--easing-out) both;
+  }
+  .folio[open] .folio-record article {
+    animation: ink-settle var(--dur-500) var(--easing-out) both;
+  }
+  @keyframes unfold-paper {
+    from {
+      opacity: 0;
+      transform: translate(var(--paper-x), var(--paper-y)) perspective(1300px) rotateX(23deg) scale(0.396);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ink-settle {
+    from {
+      opacity: 0;
+      translate: 0 5px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}
+
+/* Long entries are readable in the paper. Their length should not
+   move the room into the next scene as the book changes page. */
+.ev-about[data-home-journey] [data-journal] .ev-about-step-body > :is(h3, p) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.ev-about[data-home-journey] [data-journal] .ev-about-step-body > p.ev-about-step-text {
+  -webkit-line-clamp: 5;
+}
+.ev-about [data-journal] {
+  overflow-anchor: none;
+}
+.folio-record:focus-visible {
+  outline: 1px solid var(--folio-rule);
+  outline-offset: var(--space-1);
+}
+@media (max-height: 649px) {
+  .ev-about[data-home-journey] [data-journal] .ev-about-step-body > p.ev-about-step-text {
+    -webkit-line-clamp: 3;
+  }
+}
+
+.ev-about .paper-miniature {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 3;
+  cursor: zoom-in;
+  color: var(--world-ink);
+  background: none;
+  border: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.ev-about .paper-miniature[hidden] {
+  display: none;
+}
+.paper-miniature span {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 50%;
+  white-space: nowrap;
+  translate: -50% 6px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--black-65);
+  border-radius: var(--r-12);
+  opacity: 0;
+  pointer-events: none;
+  font: var(--fs-12) var(--sans);
+  transition:
+    opacity var(--dur-250) ease-out,
+    translate var(--dur-300) var(--easing-out);
+}
+.paper-miniature:is(:hover, :focus-visible) span {
+  opacity: 1;
+  translate: -50% 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-miniature span {
+    transition: none;
+  }
+}
+/* Close toward the control that unfolded the chronicle. Keep native
+   Escape handling and return focus as soon as the dialog is dismissed. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+    .ev-about dialog.folio {
+      --folded: translate(var(--paper-x, 0), var(--paper-y, 0)) perspective(1300px) rotateX(23deg) scale(.396);
+      transition:
+        transform var(--dur-500) var(--easing-standard),
+        opacity var(--dur-300) var(--dur-150),
+        overlay var(--dur-500) allow-discrete,
+        display var(--dur-500) allow-discrete;
+    }
+    .ev-about dialog.folio[open] {
+      opacity: 1;
+      transform: none;
+      animation: none;
+      transition: opacity var(--dur-400), transform var(--dur-700) var(--easing-out);
+    }
+    .ev-about dialog.folio:not([open]) {
+      opacity: 0;
+      pointer-events: none;
+      transform: var(--folded);
+    }
+    .ev-about dialog.folio::backdrop {
+      transition: opacity var(--dur-400), overlay var(--dur-500) allow-discrete, display var(--dur-500) allow-discrete;
+    }
+    .ev-about dialog.folio:not([open])::backdrop {
+      opacity: 0;
+    }
+    @starting-style {
+      .ev-about dialog.folio[open] {
+        transform: var(--folded);
+        opacity: 0;
+      }
+      .ev-about dialog.folio[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}

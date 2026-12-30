@@ -1,0 +1,68 @@
+.adm-preferences-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: 920px;
+}
+.adm-preferences-section {
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 var(--space-8);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.adm-preferences-section legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: 0;
+  color: var(--ink);
+  font-size: var(--fs-18);
+  font-weight: 600;
+}
+:where(.adm-preferences-section legend) svg {
+  width: var(--space-5);
+  height: var(--space-5);
+  stroke-width: 1.7;
+}
+.adm-preferences-description,
+.adm-preferences-note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--fs-14);
+  line-height: var(--lh-160);
+}
+.adm-preference-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.adm-language-options {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.adm-accent-swatch {
+  display: block;
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--r-round);
+  background: var(--admin-swatch);
+}
+@media (max-width: 680px) {
+  .adm-preference-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .adm-preference-choice {
+    padding: var(--space-3);
+  }
+}
+.pe-pref-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-14);
+  margin-bottom: var(--space-3);
+}

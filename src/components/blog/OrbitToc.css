@@ -1,0 +1,517 @@
+/* Everme 丝带书签目录（Silk Bookmark Ribbon TOC） */
+
+.orbit-toc {
+  grid-column: 4;
+  position: sticky;
+  top: var(--page-top);
+  align-self: start;
+  z-index: 2;
+  width: 100%;
+  max-height: calc(100vh - var(--page-top) - var(--space-12));
+  display: flex;
+  flex-direction: column;
+  font-family: var(--serif);
+  color: var(--ink);
+  text-shadow: none;
+  color: var(--outline-color);
+  min-height: 0;
+  transition: opacity var(--dur-300) ease;
+}
+
+html[data-pt="leave"] .orbit-toc {
+  opacity: 0;
+}
+
+.orbit-toc-grip {
+  display: none;
+}
+
+.orbit-toc-panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 0;
+  max-height: calc(100dvh - var(--page-top) - 52px);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  color: var(--outline-color);
+  border-radius: var(--r-20);
+  border: 1px solid var(--outline-edge);
+  background: linear-gradient(155deg, var(--earth-surface-hover), transparent 52%), rgb(var(--page-toc) / 83%);
+  backdrop-filter: blur(var(--blur-24)) saturate(1.28);
+  box-shadow: var(--sheet-shadow);
+}
+
+.orbit-toc-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: var(--fs-12)/1.55 var(--sans);
+  color: var(--outline-muted);
+  font-variant-numeric: tabular-nums;
+}
+.orbit-toc-hd > span:first-child {
+  font: 500 var(--fs-16) var(--serif);
+  color: var(--outline-color);
+  margin-right: auto;
+}
+.orbit-toc-hd b {
+  font: var(--fs-12) var(--mono-font);
+  color: var(--outline-accent);
+}
+.orbit-toc-hd .toc-end {
+  display: none;
+}
+.orbit-toc-nav {
+  position: relative;
+  min-height: 0;
+  padding: 0 var(--space-1) 0 var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.orbit-toc-nav.is-beats {
+  min-height: clamp(98px, 33svh, 288px);
+  overflow: visible;
+}
+.orbit-toc-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* 静谧细轨 + 垂落的琥珀丝带与燕尾书签尖端 */
+.orbit-toc-rail {
+  position: absolute;
+  top: var(--space-1);
+  bottom: var(--space-2);
+  left: 6px;
+  width: 2px;
+  border-radius: var(--r-full);
+  background: var(--folio-rail);
+  pointer-events: none;
+  transition: clip-path var(--dur-700) var(--easing-out);
+}
+
+.orbit-toc.is-entering .orbit-toc-rail {
+  clip-path: inset(0 0 100% 0);
+}
+
+.orbit-toc-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-full);
+  background: var(--folio-ribbon);
+  box-shadow: 0 0 10px var(--signal);
+  transform-origin: top center;
+  transform: scaleY(var(--toc-p, 0));
+  transition: transform var(--dur-150) ease;
+}
+
+.orbit-toc-tip {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--toc-p, 0) * 100%);
+  width: 9px;
+  height: 14px;
+  transform: translate(-50%, -2px);
+  background: var(--folio-ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  box-shadow: 0 0 14px var(--signal);
+  transition: top var(--dur-150) ease;
+}
+
+.orbit-toc-beads {
+  position: relative;
+  height: clamp(220px, 44vh, 360px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.orbit-toc-beads li {
+  position: absolute;
+  right: 0;
+  left: calc(-1 * var(--space-5));
+  top: calc(6% + var(--bead-p, 0) * 88%);
+  transform: translateY(-50%);
+}
+
+.orbit-toc-beads button {
+  display: flex;
+  gap: var(--space-2-5);
+  align-items: center;
+  width: 100%;
+  padding: var(--space-1) 0;
+  color: var(--ink-subtle);
+  transition:
+    color var(--dur-200) ease,
+    transform var(--dur-200) var(--easing-out);
+}
+
+.orbit-toc-bead-mark {
+  flex: none;
+  width: 14px;
+  height: 2px;
+  margin-left: var(--space-1);
+  border-radius: var(--r-full);
+  background: var(--folio-bead-idle);
+  transition:
+    width var(--dur-250) var(--easing-out),
+    background var(--dur-200) ease,
+    box-shadow var(--dur-200) ease;
+}
+
+.orbit-toc-bead-num {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-8);
+}
+
+.orbit-toc-bead-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-12);
+  opacity: 0.7;
+  transition: opacity var(--dur-200) ease;
+}
+
+.orbit-toc-beads button:hover .orbit-toc-bead-mark,
+.orbit-toc-beads button.is-on .orbit-toc-bead-mark {
+  width: var(--space-5);
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+}
+
+.orbit-toc-beads button.is-past .orbit-toc-bead-mark {
+  background: var(--signal);
+}
+
+.orbit-toc-beads button:hover,
+.orbit-toc-beads button.is-on {
+  color: var(--ink);
+  background: var(--outline-hover);
+  color: var(--outline-accent);
+}
+
+.orbit-toc-beads button:hover .orbit-toc-bead-label,
+.orbit-toc-beads button.is-on .orbit-toc-bead-label {
+  opacity: 1;
+}
+
+.orbit-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.orbit-toc-list li {
+  position: relative;
+  transition: opacity var(--dur-400) ease;
+}
+
+.orbit-toc.is-scrolling:not(:hover) .orbit-toc-list li:not(.is-on) {
+  opacity: 0.8;
+}
+
+.orbit-toc-list li::before {
+  content: "";
+  position: absolute;
+  top: 1em;
+  left: calc(-1 * var(--space-4));
+  width: 0;
+  height: 1px;
+  background: var(--signal);
+  opacity: 0;
+  transition:
+    width var(--dur-250) var(--easing-out),
+    opacity var(--dur-250) ease;
+}
+
+.orbit-toc-list li.is-on::before,
+.orbit-toc-list li.is-ping::before {
+  width: var(--space-2);
+  opacity: 1;
+}
+
+:where(.orbit-toc) :where(button) {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.orbit-toc button:focus-visible {
+  outline: 1px solid var(--ink-muted);
+  outline-offset: 3px;
+}
+
+.orbit-toc-list button {
+  display: flex;
+  gap: var(--space-1);
+  align-items: baseline;
+  text-align: left;
+  min-height: 38px;
+  width: 100%;
+  padding: var(--space-2);
+  border-radius: var(--r-10);
+  font: var(--fs-13)/1.63 var(--sans);
+  color: var(--outline-muted);
+  transition:
+    color var(--dur-250),
+    background var(--dur-300),
+    transform var(--dur-400) var(--easing-out);
+}
+
+.orbit-toc-list .is-deep button {
+  padding-left: var(--space-3);
+  font-size: var(--fs-12);
+}
+
+.orbit-toc-t {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.orbit-toc-min {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  color: var(--ink-subtle);
+  opacity: 0;
+  transition: opacity var(--dur-200) ease;
+}
+
+.orbit-toc-list .is-past button {
+  color: var(--ink-muted);
+}
+
+.orbit-toc-list .is-on button,
+.orbit-toc-list .is-ping button,
+.orbit-toc-list button:hover {
+  color: var(--ink);
+}
+
+.orbit-toc-list .is-on button {
+  transform: translateX(var(--space-1));
+}
+
+.orbit-toc-list button:hover .orbit-toc-min,
+.orbit-toc-list .is-on .orbit-toc-min {
+  opacity: 0.7;
+}
+
+.orbit-toc-list button:is(:hover, :focus-visible) {
+  background: var(--outline-hover);
+  color: var(--outline-color);
+}
+.orbit-toc-ft {
+  border-top: 1px solid var(--outline-edge);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  padding-top: var(--space-2);
+  justify-content: space-between;
+}
+.orbit-toc-ft > button,
+.orbit-toc-ft .ac-font-btn {
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--fs-12)/1.62 var(--sans);
+  min-height: 33px;
+  color: var(--outline-muted);
+  letter-spacing: 0;
+  transition: color var(--dur-200) ease;
+}
+.orbit-toc-ft :is(button:hover, button:focus-visible, button.is-active) {
+  color: var(--outline-accent);
+}
+.orbit-toc-ft .ac-font-list {
+  z-index: 1;
+  right: 0;
+  left: auto;
+  border: 1px solid var(--outline-edge);
+  border-radius: var(--r-12);
+  background: rgb(var(--page-toc) / 98%);
+  box-shadow: var(--sheet-shadow);
+  padding: var(--space-2);
+}
+.orbit-toc-ft .ac-font-list button {
+  min-height: 38px;
+  width: 100%;
+  padding-inline: var(--space-3);
+}
+.orbit-toc-ft .ac-font-list button:hover {
+  background: var(--outline-hover);
+  border-radius: var(--r-10);
+}
+@media (min-width: 1024px) {
+  .ar-page:not([data-paper]) .orbit-toc-ft > button[aria-pressed]:not(.ac-tone) {
+    display: none;
+  }
+  .orbit-toc-nav {
+    cursor: ns-resize;
+  }
+  .orbit-toc-hd {
+    padding-block: var(--space-1);
+  }
+  .orbit-toc-ft > button:first-child {
+    width: 100%;
+  }
+  .orbit-toc-list button {
+    cursor: pointer;
+  }
+  .orbit-toc-panel {
+    padding-inline: clamp(12px, 1.095vw, 25px);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1639px) {
+  .orbit-toc {
+    grid-column: 2;
+  }
+}
+
+/* ── 窄屏：右下角丝带书签开关，点击平滑展开书签目录抽屉 ── */
+@media (max-width: 1023px) {
+  .orbit-toc {
+    position: fixed;
+    inset: 0;
+    left: 0;
+    width: auto;
+    max-height: none;
+    text-shadow: none;
+    pointer-events: none;
+  }
+
+  .orbit-toc-nav {
+    min-height: var(--space-20);
+  }
+
+  .orbit-toc-beads {
+    height: var(--space-20);
+  }
+
+  .orbit-toc-grip {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    position: fixed;
+    right: var(--space-4);
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    padding: 0 var(--space-4);
+    min-height: 46px;
+    pointer-events: auto;
+    border-radius: var(--r-full);
+    border: 1px solid var(--outline-edge);
+    color: var(--outline-color);
+    background: rgb(var(--page-toc) / 91%);
+    backdrop-filter: blur(var(--blur-20));
+    box-shadow: var(--sheet-shadow);
+    font: var(--fs-13) var(--sans);
+  }
+  .orbit-toc-grip b {
+    font: var(--fs-12) var(--mono-font);
+    color: var(--outline-accent);
+  }
+  .orbit-toc.is-sheet .orbit-toc-grip {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .toc-shade {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    pointer-events: auto;
+    backdrop-filter: blur(var(--blur-4));
+  }
+  .orbit-toc-panel {
+    position: fixed;
+    inset: auto 0 0;
+    margin-inline: auto;
+    width: min(640px, 100%);
+    gap: var(--space-3);
+    max-height: min(76dvh, 740px);
+    padding: var(--space-4) var(--space-5) max(var(--space-5), env(safe-area-inset-bottom));
+    border-radius: var(--r-24) var(--r-24) 0 0;
+    background: rgb(var(--page-toc) / 96%);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(var(--space-4));
+    transition:
+      opacity var(--dur-300) ease,
+      transform var(--dur-300) var(--easing-out),
+      visibility 0s linear var(--dur-300);
+  }
+
+  .orbit-toc.is-sheet .orbit-toc-panel {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-300) ease,
+      transform var(--dur-300) var(--easing-out);
+  }
+
+  .orbit-toc-hd {
+    align-items: center;
+  }
+  .orbit-toc-hd .toc-end {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--r-full);
+    background: var(--outline-hover);
+  }
+  .orbit-toc-list button {
+    font-size: var(--fs-14);
+    min-height: 44px;
+  }
+  .orbit-toc-ft :is(button, .ac-font-btn) {
+    min-height: 42px;
+  }
+  .orbit-toc-nav {
+    touch-action: pan-y;
+  }
+  .orbit-toc-ft {
+    gap: var(--space-1) var(--space-3);
+  }
+  .orbit-toc-ft .ac-font-list {
+    right: 0;
+  }
+  .orbit-toc.is-sheet .orbit-toc-panel {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .orbit-toc.is-sheet .orbit-toc-nav {
+    min-height: 54px;
+  }
+  .orbit-toc.is-sheet .orbit-toc-nav.is-beats {
+    min-height: 160px;
+  }
+
+  .orbit-toc-min {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-toc,
+  .orbit-toc-rail::after,
+  .orbit-toc-tip,
+  .orbit-toc-list li::before,
+  .orbit-toc-list button,
+  .orbit-toc-panel {
+    transition: none;
+  }
+}

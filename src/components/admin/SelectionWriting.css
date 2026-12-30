@@ -1,0 +1,103 @@
+.writing-selection-bubble {
+	z-index: var(--z-popover);
+	max-width: calc(100vw - var(--space-4));
+	padding: var(--space-1);
+	border: 1px solid var(--admin-glass-border);
+	border-radius: var(--r-16);
+	background: var(--admin-glass-surface);
+	backdrop-filter: blur(var(--blur-16)) saturate(1.5);
+	color: var(--ink);
+	box-shadow:
+		inset 0 1px 0 var(--admin-glass-specular),
+		var(--admin-glass-elev);
+}
+/* BubbleMenu owns inline width:max-content. Bound the editable prompt to the viewport. */
+.writing-selection-bubble[data-editing] {
+	min-width: min(360px, calc(100vw - var(--space-4)));
+	max-width: min(440px, calc(100vw - var(--space-4)));
+}
+.writing-selection-quick {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+.writing-selection-editor {
+	min-width: 0;
+	max-height: calc(100dvh - var(--space-8));
+	overflow: auto;
+	padding: var(--space-3);
+	display: grid;
+	gap: var(--space-3);
+}
+.writing-selection-editor p {
+	margin: 0;
+}
+.writing-selection-actions,
+.writing-selection-complete {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--space-2);
+}
+.writing-selection-complete > output {
+	padding-inline: var(--space-2);
+}
+.writing-selection-bubble[data-review] {
+	min-width: min(480px, calc(100vw - var(--space-4)));
+	max-width: min(680px, calc(100vw - var(--space-4)));
+}
+.writing-selection-scope {
+	color: var(--ink-muted);
+	font-size: var(--fs-13);
+}
+.writing-text-review {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+	gap: var(--space-3);
+	padding: var(--space-3);
+	max-height: min(540px, calc(100dvh - var(--space-8)));
+	overflow: auto;
+}
+.writing-text-comparison {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-4);
+	overflow: auto;
+	overscroll-behavior: contain;
+	min-height: 0;
+}
+.writing-text-comparison > section {
+	min-width: 0;
+}
+.writing-text-column {
+	display: grid;
+	gap: var(--space-3);
+	margin-block-start: var(--space-2);
+}
+.writing-text-column p {
+	margin: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.writing-text-column [data-block-type="heading"] {
+	font-weight: 600;
+}
+.writing-text-column [data-changed] {
+	background: var(--wash);
+	border-radius: var(--r-2);
+}
+.writing-review-status {
+	margin-inline-end: auto;
+	color: var(--ink-muted);
+	font-size: var(--fs-13);
+}
+@media (max-width: 580px) {
+	.writing-text-comparison {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

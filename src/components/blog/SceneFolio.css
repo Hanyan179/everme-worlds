@@ -1,0 +1,571 @@
+/* One text measure, different light at its edge. The scene itself
+   stays in the persistent 3D view behind the paper. */
+.App[data-scene] {
+  --shore: #0a1224;
+  --gleam: #b0d4ff;
+  --secondary-light: #baa4e5;
+  --folio-header: clamp(191px, 33.1svh, 341px);
+  --scene-nav: linear-gradient(180deg, rgb(4 10 21 / 91%), rgb(5 11 23 / 67%) 57%, transparent);
+}
+.App[data-folio="hearth-ridge"] {
+  --shore: #112333;
+  --gleam: #ffdaa4;
+  --secondary-light: #88b2c7;
+}
+.App[data-scene="cascade-falls"] {
+  --shore: #0e2525;
+  --gleam: #f6c7c3;
+  --secondary-light: #96ccb9;
+}
+.App[data-scene="prairie-aurora"] {
+  --shore: #122727;
+  --gleam: #f1dc9f;
+  --secondary-light: #a1c897;
+}
+.App[data-scene="mirror-bay"] {
+  --shore: #251925;
+  --gleam: #ffc49b;
+  --secondary-light: #d38e93;
+}
+.App[data-scene="alpine-peaks"] {
+  --shore: #0c1b32;
+  --gleam: #a2f1e8;
+  --secondary-light: #94b5fa;
+}
+.App[data-scene="look-night-drift"] {
+  --shore: #031927;
+  --gleam: #92e3f9;
+  --secondary-light: #6693e8;
+}
+.App[data-scene="look-daybreak"] {
+  --shore: #1c2239;
+  --gleam: #ffdfab;
+  --secondary-light: #e4a18c;
+}
+.App[data-scene="look-forest"] {
+  --shore: #0e241f;
+  --gleam: #d2e6a5;
+  --secondary-light: #debc79;
+}
+.App[data-scene="look-sea-rail"] {
+  --shore: #0f2030;
+  --gleam: #ffc891;
+  --secondary-light: #96b8c9;
+}
+.App[data-scene="look-stars"] {
+  --shore: #12142b;
+  --gleam: #dbd6ff;
+  --secondary-light: #9ba9ff;
+}
+.App[data-scene="look-side-b"] {
+  --shore: #271821;
+  --gleam: #f9cdae;
+  --secondary-light: #f69d98;
+}
+.App[data-scene="saturn-orbit"] {
+  --shore: #1c1820;
+  --gleam: #f4cf9d;
+  --secondary-light: #e4a473;
+}
+.App:is([data-scene="archive-orbit"], [data-scene="blackhole-orbit"]) {
+  --shore: #0b1022;
+  --gleam: #c3caff;
+  --secondary-light: #967edf;
+}
+.App:is([data-scene="comet-orbit"], [data-scene="workshop-orbit"]) {
+  --shore: #101625;
+  --gleam: #a6e4ff;
+  --secondary-light: #87a4ea;
+}
+.App[data-scene="earth-orbit"] {
+  --shore: #071827;
+  --gleam: #94d7ff;
+  --secondary-light: #669feb;
+}
+.App[data-scene="look-ink-flight"] {
+  --shore: #f5f2e6;
+  --gleam: #9c4032;
+  --secondary-light: #7f9577;
+}
+/* The owner's source stays in its own reader. Only its paper,
+   origin mark and progress line take on the local light. */
+.App[data-scene] .earth-landscape .personal-letter {
+  --letter-ground: color-mix(in srgb, #fcfbf7, var(--gleam) 11%);
+  --letter-accent: color-mix(in srgb, var(--shore) 68%, var(--gleam));
+}
+.App[data-scene="look-ink-flight"] .earth-landscape .personal-letter {
+  --letter-accent: var(--gleam);
+}
+.App[data-scene] .earth-landscape .personal-letter::backdrop {
+  backdrop-filter: blur(var(--blur-8)) saturate(0.91);
+}
+.App[data-scene] .personal-letter > header::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--letter-accent) 35%, var(--letter-ground)),
+    var(--letter-accent)
+  );
+}
+.App[data-scene] .personal-letter .letter-context {
+  color: var(--letter-accent);
+}
+.App[data-folio][data-surface="study"]:not(:has(.ar-page[data-paper])) {
+  --world-nav-scrim: var(--scene-nav);
+  --world-nav-slim-scrim: var(--scene-nav);
+}
+.App[data-folio][data-surface="study"]:not(:has(.ar-page[data-paper])) .snav-bar {
+  --ink-muted: #d3ddec;
+  --ink-subtle: #bac7d8;
+  text-shadow: 0 1px 6px #0008;
+}
+.App[data-folio="look-ink-flight"]:not(:has(.ar-page[data-reading-tone="warm"], .ar-page[data-paper])) {
+  --scene-nav: linear-gradient(180deg, #f5f1e6, #f5f1e6e0 55%, transparent);
+}
+.App[data-folio="look-ink-flight"][data-surface="study"]:not(
+    :has(.ar-page[data-reading-tone="warm"], .ar-page[data-paper])
+  )
+  .snav-bar {
+  --ink: #21322e;
+  --ink-muted: #374e44;
+  --ink-subtle: #42594f;
+  --signal: #983f32;
+  text-shadow: none;
+}
+.App[data-folio="look-ink-flight"]:not(:has(.ar-page[data-reading-tone="warm"])) .snav-bar .snav-logo {
+  filter: brightness(0.28);
+}
+.App[data-folio][data-surface="study"]:not(:has(.ar-page[data-paper])) .snav.is-slim {
+  --world-nav-slim-scrim: linear-gradient(
+    180deg,
+    var(--shore) 0%,
+    color-mix(in srgb, var(--shore) 91%, transparent) 56%,
+    transparent
+  );
+}
+.App[data-folio] .ar-page[data-scenery][data-reading-tone="warm"] {
+  --shore: #261c1b;
+  --gleam: #ffd298;
+  --secondary-light: #bc8567;
+}
+.App[data-folio] :is(.ar-page[data-scenery]:not([data-paper]), .nt, .mo--detail[data-scenery]) {
+  --signal: var(--gleam);
+  --folio-filament: linear-gradient(90deg, var(--secondary-light), var(--gleam));
+  --folio-filament-glow: 0 0 13px color-mix(in srgb, var(--gleam) 54%, transparent);
+  --folio-edge: color-mix(in srgb, var(--shore), var(--secondary-light) 9%);
+  --folio-veil:
+    radial-gradient(
+      ellipse 68% 97% at 4% 3%,
+      color-mix(in srgb, var(--secondary-light) 9%, transparent),
+      transparent 83%
+    ),
+    linear-gradient(
+      90deg,
+      var(--shore) 0%,
+      color-mix(in srgb, var(--shore) 98%, transparent) 42%,
+      color-mix(in srgb, var(--shore) 94%, transparent) 54%,
+      color-mix(in srgb, var(--shore) 64%, transparent) 64%,
+      transparent 80%
+    );
+}
+.App[data-folio] .ar-page[data-scenery]:not([data-paper])::before,
+.App[data-folio][data-surface="study"] :is(.nt,.mo--detail[data-scenery])::before {
+  background: var(--folio-veil);
+}
+.App[data-folio] .ar-page[data-scenery]:not([data-paper])::after {
+  background: radial-gradient(
+    ellipse 32% 46% at 66% calc(12% + var(--read-p, 0) * 76%),
+    color-mix(in srgb, var(--gleam) 7%, transparent),
+    transparent
+  );
+  transition: opacity var(--dur-500) var(--easing-out);
+  pointer-events: none;
+}
+.App[data-folio] .ar-page[data-scenery]:not([data-paper]) .ar-stage {
+  --signal: var(--gleam);
+  --outline-accent: var(--gleam);
+  --folio-ribbon: var(--gleam);
+  --folio-bead-idle: color-mix(in srgb, var(--gleam) 35%, transparent);
+  --folio-rail: color-mix(in srgb, var(--gleam) 16%, transparent);
+  --line: color-mix(in srgb, var(--gleam) 19%, transparent);
+  --signal-wash: color-mix(in srgb, var(--gleam) 13%, transparent);
+  --wash: color-mix(in srgb, var(--gleam) 7%, transparent);
+  --amber: var(--gleam);
+  --ground: var(--shore);
+}
+.App[data-folio] .ar-page[data-scenery]:not([data-paper]) .orbit-toc-panel {
+  background:
+    linear-gradient(158deg, color-mix(in srgb, var(--gleam) 5%, transparent), transparent 60%),
+    color-mix(in srgb, var(--folio-edge) 89%, transparent);
+  border-color: color-mix(in srgb, var(--gleam) 17%, transparent);
+  box-shadow: 0 12px 48px #070d1617;
+}
+.App[data-folio] .ar-page[data-scenery]:not([data-paper]) .ar-head::after {
+  background: linear-gradient(
+    90deg,
+    var(--gleam) 0,
+    var(--gleam) calc(2rem + var(--read-p, 0) * 2rem),
+    var(--line) calc(2rem + var(--read-p, 0) * 2rem),
+    transparent 98%
+  );
+}
+.App[data-folio] .nt-head .world-breadcrumb,
+.App[data-folio] .ar-page[data-scenery]:not([data-paper]) .world-breadcrumb {
+  color: var(--gleam);
+}
+.App[data-folio="look-ink-flight"]
+  :is(.nt, .ar-page[data-scenery][data-reading-tone="ink"]:not([data-paper]) .ar-stage) {
+  --ink: #1d342f;
+  --ink-body: #2e3f3b;
+  --ink-muted: #465952;
+  --ink-subtle: #53615b;
+  --page-toc: 249 247 236;
+  --outline-edge: rgb(90 64 35 / 19%);
+  --outline-color: #2a413b;
+  --outline-muted: #53615b;
+  --outline-hover: #71302510;
+  --paper: #20312c;
+  --wash-strong: #293d321a;
+  --line-strong: #3851466b;
+  --veil-3: #f8f5ec;
+  --folio-code-ink: #e0ebe7;
+  --folio-code-bg: #172825;
+  --folio-code-muted: #bccec9;
+  --folio-code-subtle: #91a69d;
+  color-scheme: light;
+}
+.App[data-folio] .nt .nt-meta {
+  color: var(--ink-muted);
+}
+.App[data-folio] .nt-list a:hover b,
+.App[data-folio] .nt .nt-cats .is-on {
+  color: var(--gleam);
+}
+.App[data-folio] .nt .nt-list li:hover time {
+  color: var(--gleam);
+}
+.App[data-folio] .nt-shadow {
+  text-shadow: none;
+}
+.ar-page .folio-view {
+  --letter-ground: transparent;
+  position: fixed;
+  z-index: var(--z-chrome);
+  right: max(3vw, env(safe-area-inset-right));
+  bottom: max(4svh, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+  min-height: 46px;
+  background: linear-gradient(110deg, var(--veil-2), var(--world-surface-strong));
+  backdrop-filter: blur(var(--blur-16)) saturate(1.15);
+  color: #f8fbff;
+  border-radius: var(--r-full);
+  border: 1px solid rgb(255 255 255 / 18%);
+  font: var(--fs-13) var(--sans);
+  letter-spacing: var(--ls-4);
+  box-shadow: 0 8px 33px rgb(4 9 19 / 13%);
+  cursor: pointer;
+}
+.App[data-folio="look-ink-flight"] .ar-page[data-reading-tone="ink"] .folio-view {
+  --emblem-color: var(--gleam);
+  color: #223a31;
+  background: color-mix(in srgb, var(--shore) 86%, transparent);
+  border-color: rgb(63 41 19 / 16%);
+  box-shadow: 0 4px 20px rgb(65 38 19 / 8%);
+}
+
+.ar-page .folio-view:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.folio-emblem {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  position: relative;
+  color: var(--emblem-color, color-mix(in srgb, var(--gleam), white 28%));
+}
+.folio-emblem .scene-mark {
+  width: 26px;
+  height: 26px;
+}
+.folio-dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35px;
+  transform: rotate(-90deg);
+}
+.folio-dial circle:first-child {
+  opacity: 0.2;
+}
+.folio-dial circle + circle {
+  stroke-dasharray: var(--read-p, 0) 1;
+  stroke-linecap: round;
+}
+.ar-page[data-scenery] .ar-peek-exit {
+  gap: var(--space-2);
+  color: #f7faff;
+  background: var(--veil-2);
+  border-color: rgb(255 255 255 / 26%);
+}
+.ar-page[data-sky-peek] .ar-progress-filament {
+  opacity: 0;
+}
+.App[data-still-ride] .everme-world-stage {
+  visibility: hidden;
+}
+.App[data-still-ride] .world-still {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat var(--screen);
+}
+@media (max-aspect-ratio: 47 / 50) {
+  .App[data-still-ride] .world-still {
+    background-image: var(--portrait);
+  }
+}
+:is(html.no-gpu .App[data-folio], .App[data-still-ride]):not(:has([data-sky-peek])) .css-starfield {
+  inset: 0 -13vw 0 54vw;
+}
+@media (max-width: 1023px) {
+  .App[data-folio] :is(.ar-page[data-scenery]:not([data-paper]), .nt, .mo--detail[data-scenery]) {
+    position: relative;
+    isolation: isolate;
+    --folio-veil: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--folio-header) * 0.49),
+      color-mix(in srgb, var(--shore) 46%, transparent) calc(var(--folio-header) * 0.78),
+      var(--shore) calc(var(--folio-header) + 45px)
+    );
+  }
+  .App[data-folio] .ar-page[data-scenery]:not([data-paper])::before,
+  .App[data-folio][data-surface="study"] :is(.nt,.mo--detail[data-scenery])::before {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    width: auto;
+    z-index: -1;
+  }
+  .App[data-folio] .ar-page[data-scenery]:not([data-paper]) .ar-stage,
+  .App[data-folio][data-surface="study"] .nt-in,
+  .App[data-folio] .mo--detail[data-scenery] .mo-in {
+    padding-top: var(--folio-header);
+  }
+  .App[data-folio] .ar-page[data-scenery]:not([data-paper]) .ar-col {
+    margin-top: 0;
+  }
+  .ar-page:has(.orbit-toc.is-sheet) .folio-view {
+    visibility: hidden;
+  }
+  .ar-page .folio-view {
+    position: absolute;
+    top: calc(var(--folio-header) - 55px);
+    bottom: auto;
+    right: max(20px, 5.6vw);
+    min-height: 44px;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+    font-size: var(--fs-12);
+  }
+  .folio-emblem {
+    width: 32px;
+    height: 32px;
+  }
+  .folio-view .scene-mark {
+    width: 22px;
+    height: 22px;
+  }
+  :is(html.no-gpu .App[data-folio], .App[data-still-ride]):not(:has([data-sky-peek])) .css-starfield {
+    inset: 0 0 auto;
+    height: calc(var(--folio-header) + 64px);
+  }
+  :is(html.no-gpu .App[data-folio], .App[data-still-ride]):not(:has([data-sky-peek])) .world-still {
+    background-image: var(--screen);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ar-page .folio-view,
+  .folio-emblem {
+    transition:
+      color var(--dur-250),
+      scale var(--dur-400) var(--easing-out),
+      border-color var(--dur-250);
+  }
+  .ar-page .folio-view:is(:hover, :focus-visible) {
+    border-color: currentColor;
+  }
+  .folio-view:is(:hover, :focus-visible) .folio-emblem {
+    scale: 1.09;
+  }
+  .App[data-folio] .ar-journey .world-breadcrumb svg {
+    transition: translate var(--dur-250);
+  }
+  .App[data-folio] .ar-journey .world-breadcrumb:hover svg {
+    translate: -3px;
+  }
+}
+
+/* Keep the outline within the mobile navigation strip, outside the
+   reading column. Its existing button still owns the keyboard and dialog. */
+@media (max-width: 1023px) {
+  .App[data-surface="study"]:has(.ar-page:not(.is-preview, [data-sky-peek])) .snav:not(.is-menu) .snav-bar {
+    background: none;
+  }
+  .App[data-surface="study"] .ar-page:not(.is-preview) .orbit-toc::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--space-16);
+    background: var(--world-nav-scrim);
+    pointer-events: none;
+  }
+  .App[data-surface="study"]:has(.snav.is-slim) .ar-page:not(.is-preview) .orbit-toc::before {
+    background: linear-gradient(
+      180deg,
+      var(--reader-cap) 0%,
+      color-mix(in srgb, var(--reader-cap) 92%, transparent) 68%,
+      transparent
+    );
+  }
+  .App[data-surface="study"] .ar-page:not(.is-preview) {
+    --reader-cap: var(--shore);
+  }
+  .App[data-surface="study"] .ar-page[data-reading-tone="warm"]:not(.is-preview) {
+    --reader-cap: #261c1b;
+  }
+  .App[data-surface="study"] .ar-page[data-paper]:not(.is-preview) {
+    --reader-cap: #fbfaf6;
+  }
+  .App[data-surface="study"] .ar-page:not(.is-preview) .orbit-toc-grip {
+    top: var(--space-1);
+    right: var(--space-16);
+    bottom: auto;
+    min-height: var(--space-12);
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+    background: none;
+    border: 0;
+    border-radius: var(--r-10);
+    backdrop-filter: none;
+    box-shadow: none;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .App[data-surface="study"] .ar-page:not(.is-preview) .orbit-toc-grip b {
+    min-width: 4ch;
+    padding-left: var(--space-2);
+    border-left: 1px solid var(--line);
+    text-align: left;
+    color: var(--signal);
+    font-variant-numeric: tabular-nums;
+  }
+  .App[data-surface="study"]:has(.snav.is-menu) .ar-page .orbit-toc-grip {
+    visibility: hidden;
+  }
+  .App[data-surface="study"] .ar-page:not(.is-preview) .orbit-toc-grip svg {
+    display: none;
+  }
+}
+
+/* The outline becomes a sheet before the desktop links collapse.
+   Reserve its own spot in that row, clear of both the text and menu. */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .App[data-surface="study"]:has(.ar-page:not(.is-preview) .orbit-toc-grip) .snav-bar {
+    padding-inline: var(--space-6) calc(var(--space-24) + var(--space-6));
+  }
+  .App[data-surface="study"]:has(.ar-page:not(.is-preview) .orbit-toc-grip) .snav-row {
+    gap: var(--space-3);
+  }
+  .App[data-surface="study"]:has(.ar-page:not(.is-preview) .orbit-toc-grip) .snav-pin {
+    right: calc(var(--space-24) + var(--space-6));
+  }
+  .App[data-surface="study"] .ar-page:not(.is-preview) .orbit-toc-grip {
+    right: var(--space-5);
+    top: var(--space-2);
+  }
+  .App[data-surface="study"] .ar-page:not(.is-preview) .orbit-toc-grip svg {
+    display: block;
+  }
+  .App[data-surface="study"] .ar-page:not(.is-preview) .orbit-toc-grip span {
+    display: none;
+  }
+}
+/* One moment, seen at its point of origin. A long thread still scrolls
+   naturally on the paper side of the same scene. */
+.App[data-folio] .mo--detail[data-scenery] {
+  --ground: var(--shore);
+  --ink: #fffbf6;
+  --ink-body: #e5eaf1;
+  --ink-muted: #cbd4de;
+  --ink-subtle: #bac6d4;
+  --line: color-mix(in srgb, var(--gleam) 17%, transparent);
+  --line-strong: color-mix(in srgb, var(--gleam) 29%, transparent);
+  --wash: color-mix(in srgb, var(--gleam) 8%, transparent);
+}
+.App[data-folio="look-ink-flight"] .mo--detail[data-scenery] {
+  --ink: #20312d;
+  --ink-body: #293e39;
+  --ink-muted: #36504a;
+  --ink-subtle: #445854;
+}
+.App[data-folio] .mo--detail[data-scenery] .world-breadcrumb { color: var(--gleam); }
+.App[data-folio] .mo--detail[data-scenery] .mo-head {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+}
+.App[data-folio] .mo--detail[data-scenery] .mo-back {
+  align-self: center;
+  padding-block: var(--space-2);
+}
+.App[data-folio] .mo--detail[data-scenery] .mo-text {
+  line-height: var(--lh-185);
+  text-shadow: none;
+}
+.App[data-folio] .mo--detail[data-scenery] .mo-post.is-core .mo-text {
+  font-size: clamp(1.25rem,1.74vw,1.6rem);
+  text-wrap: pretty;
+}
+@media (min-width: 1024px) {
+  .App[data-folio] .mo--detail[data-scenery] .mo-in {
+    max-width: min(50vw, 43rem);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+    margin-left: max(3vw, calc(50% - 46rem));
+    margin-right: auto;
+    gap: var(--space-9);
+    padding-top: max(16svh, var(--page-top));
+  }
+}
+.App[data-folio] .mo--detail[data-scenery] .mo-end[hidden] { display: none; }
+.App[data-folio] .mo--detail[data-scenery] .mo-act button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.App[data-folio] .mo--detail[data-scenery] .mo-act button[aria-expanded="true"] {
+  color: var(--signal);
+}
+.App[data-folio] .mo--detail[data-brief] .mo-post.is-core .mo-text {
+  font: 400 clamp(1.58rem,2.54vw,2.72rem)/1.59 var(--serif);
+  text-wrap: balance;
+  margin-block: var(--space-5) var(--space-7);
+  letter-spacing: var(--ls-2);
+}
+@media (min-width: 1024px) and (min-height: 660px) {
+  .App[data-folio] .mo--detail[data-brief] .mo-in {
+    padding-top: max(var(--page-top), 23svh);
+  }
+}

@@ -1,0 +1,918 @@
+/* Shared Liquid Glass adapter styles for admin controls and floating cards. */
+
+.adm-scrubber {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.adm-scrubber[aria-disabled='true'] {
+  opacity: 0.5;
+}
+.adm-scrubber > :first-child > :first-child {
+  position: absolute;
+  clip-path: inset(50%);
+  width: var(--space-px);
+  height: var(--space-px);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.adm-glass-btn {
+  text-decoration: none;
+  font-family: var(--admin-ui-font);
+  transition:
+    scale var(--dur-150) var(--easing-out),
+    background-color var(--dur-150) ease,
+    border-color var(--dur-150) ease,
+    color var(--dur-150) ease;
+}
+
+.adm-glass-btn-compact {
+  min-height: 32px;
+  height: 32px;
+  padding-inline: var(--space-3);
+  font-size: var(--fs-12);
+}
+
+.adm-glass-btn-primary,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-primary {
+  background-color: var(--signal);
+  color: var(--on-signal);
+  border: 1px solid var(--signal);
+}
+
+.adm-glass-btn-primary:hover,
+.adm-glass-btn-primary:focus-visible,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-primary:hover,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-primary:focus-visible {
+  background-color: var(--admin-primary-hover);
+  border-color: var(--admin-primary-hover);
+  color: var(--on-signal);
+}
+
+.adm-glass-btn-secondary,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-secondary {
+  background-color: var(--admin-glass-panel);
+  color: var(--ink);
+  border-color: var(--admin-glass-border);
+  box-shadow: inset 0 1px 0 var(--admin-glass-specular);
+}
+
+.adm-glass-btn-secondary[data-glass-tone="light"],
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-secondary[data-glass-tone="light"] {
+  color: var(--admin-ink-light);
+}
+
+.adm-glass-btn-secondary[data-glass-tone="dark"],
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-secondary[data-glass-tone="dark"] {
+  color: var(--admin-ink-dark);
+}
+
+.adm-glass-btn-secondary:hover,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-secondary:hover {
+  background-color: var(--admin-glass-panel-hover);
+}
+
+:is(.adm-glass-btn-primary, .adm-glass-btn-destructive) kbd {
+  color: currentColor;
+  opacity: 0.8;
+  font-size: var(--fs-11);
+}
+
+.adm-glass-btn-destructive,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-destructive {
+  background-color: var(--admin-glass-danger-soft-bg);
+  color: var(--admin-glass-danger-soft-ink);
+  border: 1px solid var(--admin-glass-border-subtle);
+}
+
+.adm-glass-btn-destructive:hover,
+.adm-glass-btn-destructive:focus-visible,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-destructive:hover,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-destructive:focus-visible {
+  background-color: var(--admin-glass-danger-bg);
+  color: var(--admin-glass-danger-ink);
+}
+
+.adm-glass-btn-ghost,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink-muted);
+}
+
+.adm-glass-btn-ghost:hover,
+.adm-glass-btn-ghost:focus-visible,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-ghost:hover,
+:is(.admin-layout, .admin-mode) :is(a, button).adm-glass-btn-ghost:focus-visible {
+  background-color: var(--admin-glass-ghost-hover);
+  color: var(--ink);
+}
+
+.adm-glass-btn-icon {
+  min-width: 32px;
+  padding-inline: var(--space-2);
+}
+
+.adm-glass-spin {
+  animation: adm-glass-spin 0.8s linear infinite;
+}
+
+@keyframes adm-glass-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.adm-glass-btn-group {
+  border: var(--space-px) solid var(--admin-glass-border);
+  box-shadow: var(--admin-glass-card-shadow);
+}
+
+.adm-glass-btn-group-surface {
+  background-color: var(--admin-glass-panel);
+  color: var(--ink);
+}
+
+.adm-glass-tabs {
+  background: var(--adm-shade);
+  border: var(--space-px) solid var(--adm-stroke);
+  box-shadow: inset 0 1px 0 var(--admin-glass-specular);
+  max-width: 100%;
+  overflow: visible;
+}
+
+@media (max-width: 640px) {
+  .adm-glass-tabs {
+    flex-wrap: wrap;
+    border-radius: var(--r-20);
+  }
+}
+
+.adm-glass-tabs-highlight {
+  background-color: var(--admin-tabs-highlight);
+  box-shadow: var(--admin-glass-field-shadow);
+}
+
+.adm-glass-card {
+  border-radius: var(--r-20);
+}
+
+.adm-glass-card-inset {
+  box-shadow: var(--admin-glass-card-shadow);
+}
+
+.adm-glass-card-inset > span[aria-hidden] {
+  display: none;
+}
+
+.adm-tab-count {
+  margin-inline-start: var(--space-1);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.adm-glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 24px;
+  padding: 0 var(--space-2-5);
+  border: var(--space-px) solid var(--admin-glass-border-subtle);
+  border-radius: var(--r-full);
+  background: var(--admin-glass-panel);
+  box-shadow: inset 0 1px 0 var(--admin-glass-specular);
+  color: var(--ink-body);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: var(--lh-120);
+  white-space: nowrap;
+}
+
+.adm-glass-badge-sm {
+  min-height: 20px;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-11);
+}
+
+.adm-glass-badge-signal {
+  background: var(--signal-wash);
+  border-color: var(--admin-glass-active-border);
+  color: var(--ink);
+}
+
+.adm-glass-badge-success {
+  background: var(--admin-glass-success-soft-bg);
+  border-color: transparent;
+  color: var(--admin-glass-success-soft-ink);
+}
+
+.adm-glass-badge-warning {
+  background: var(--admin-glass-warning-soft-bg);
+  border-color: transparent;
+  color: var(--admin-glass-warning-soft-ink);
+}
+
+.adm-glass-badge-danger {
+  background: var(--admin-glass-danger-soft-bg);
+  border-color: transparent;
+  color: var(--admin-glass-danger-soft-ink);
+}
+
+.adm-glass-badge-muted {
+  background: var(--wash);
+  color: var(--ink-muted);
+}
+
+.adm-glass-spotlight-badge {
+  background-color: var(--signal);
+  color: var(--on-signal);
+}
+
+.adm-glass-accordion-item {
+  padding-inline: var(--space-4);
+}
+
+.adm-glass-accordion-item > span[aria-hidden] {
+  box-shadow: var(--admin-glass-card-shadow);
+}
+
+.adm-glass-accordion-trigger {
+  padding-block: var(--space-3);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.adm-glass-accordion-trigger:hover {
+  text-decoration: none;
+}
+
+.adm-glass-accordion-content {
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-4);
+  color: var(--ink-body);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+}
+
+/* The upstream droplet canvas reserves transparent pixels outside its host.
+   Keep the focus halo, but exclude that paint area from mobile scroll width. */
+.adm-glass-input-host {
+  overflow: clip;
+  overflow-clip-margin: var(--space-2);
+  font-family: var(--admin-ui-font);
+  color: var(--ink);
+}
+
+.adm-glass-input-inner {
+  color: var(--ink);
+  font-family: var(--admin-ui-font);
+  font-weight: 400;
+}
+
+.adm-glass-input-host .adm-glass-input-inner {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.adm-glass-input-inner::-webkit-search-cancel-button,
+.adm-glass-input-inner::-webkit-search-decoration,
+.adm-glass-input-inner::-webkit-search-results-button,
+.adm-glass-input-inner::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.adm-glass-input-inner::placeholder {
+  color: var(--ink-subtle);
+}
+
+.adm-glass-search-compact {
+  width: min(100%, 17.5rem);
+}
+
+.adm-glass-slide-fill {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.adm-save-dock,
+.pg-save {
+  position: sticky;
+  bottom: var(--space-3);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  border: var(--space-px) solid var(--admin-glass-border);
+  border-radius: var(--r-20);
+  background: color-mix(in srgb, var(--admin-surface-solid) 92%, transparent);
+  backdrop-filter: blur(var(--blur-16)) saturate(1.6);
+  box-shadow: var(--admin-glass-dock-shadow);
+}
+
+.adm-save-dock .adm-meta,
+.pg-save .adm-meta {
+  margin-right: auto;
+}
+
+:is(.admin-layout, .admin-mode) textarea::-webkit-resizer {
+  background: transparent;
+}
+
+.admin-layout .doc-photos-grid img {
+  border: var(--space-px) solid var(--admin-glass-border);
+  border-radius: var(--r-16);
+  background: var(--admin-glass-panel);
+  box-shadow: var(--admin-glass-card-shadow);
+}
+
+.admin-layout .doc-photos-grid button {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: var(--space-px) solid var(--admin-glass-border-subtle);
+  border-radius: var(--r-16);
+  background: var(--admin-glass-panel);
+  color: var(--ink);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-12);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-150) ease,
+    background-color var(--dur-150) ease;
+}
+
+.admin-layout .doc-photos-grid button:hover,
+.admin-layout .doc-photos-grid button:focus-visible {
+  background: var(--admin-glass-panel-hover);
+  border-color: var(--line-strong);
+}
+
+/* Same hit target for both appearances. The cap stays compact inside a larger button. */
+:is(.admin-layout, .admin-mode) .adm-toggle {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  flex: none;
+  position: relative;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  min-width: var(--space-8);
+  min-height: var(--space-8);
+  touch-action: manipulation;
+}
+:is(.admin-layout, .admin-mode) button.adm-switch {
+  touch-action: pan-y;
+  min-width: var(--space-12);
+}
+.adm-toggle:focus-visible {
+  outline: none;
+}
+:is(.admin-layout, .admin-mode) .adm-toggle:is(:disabled, [aria-disabled="true"], [data-disabled]) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.adm-toggle :is(.adm-check-face, .adm-toggle-track) {
+  display: grid;
+  position: relative;
+  pointer-events: none;
+  place-items: center;
+  box-sizing: border-box;
+  isolation: isolate;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ink-muted) 62%, transparent),
+    var(--admin-glass-field-shadow);
+  background: var(--admin-glass-input);
+  color: var(--on-signal);
+}
+.adm-check-face {
+  border-radius: var(--r-6);
+}
+.adm-check[data-shape="circle"] .adm-check-face {
+  border-radius: var(--r-full);
+}
+.adm-check > input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.adm-cap-optics {
+  position: absolute;
+  inset: 0;
+}
+.adm-cap-optics > span {
+  display: none;
+}
+.adm-cap-optics > canvas,
+.adm-switch-lens {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  display: block;
+}
+.adm-cap-optics > canvas {
+  opacity: 0.25;
+}
+.adm-toggle:is(:active, :focus-visible) .adm-cap-optics > canvas {
+  opacity: 0.6;
+}
+.adm-check-face::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--space-px) var(--admin-glass-checkbox-border);
+}
+.adm-switch-lens[hidden] {
+  display: none;
+}
+.adm-check-face svg {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.adm-check-face path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.adm-check:is([aria-checked="true"], [data-state="true"]) path:first-child,
+.adm-check[data-state="mixed"] path:last-child {
+  stroke-dashoffset: 0;
+}
+.adm-toggle:is([aria-checked="true"], [data-state="true"], [data-state="mixed"]) .adm-check-face {
+  background: var(--admin-glass-checked-bg);
+  box-shadow: var(--admin-glass-checked-shadow);
+}
+.adm-switch .adm-toggle-track {
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--ink-subtle) 30%, var(--admin-glass-panel));
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.adm-switch-knob {
+  position: absolute;
+  top: var(--adm-pad);
+  bottom: var(--adm-pad);
+  left: var(--adm-pad);
+  width: var(--adm-knob);
+  border-radius: var(--r-full);
+  background: var(--admin-brand-surface);
+  box-shadow:
+    0 var(--space-px) var(--space-1) var(--line-strong),
+    inset 0 0 0 1px var(--admin-glass-border);
+  transform: translateX(var(--adm-drag, 0px));
+  transform-origin: center;
+}
+.adm-switch[aria-checked="true"] .adm-toggle-track {
+  background: var(--admin-switch-on);
+}
+.adm-switch[aria-checked="true"] .adm-switch-knob {
+  transform: translateX(var(--adm-drag, var(--adm-travel)));
+}
+.adm-toggle:is(:focus-visible, :has(input:focus-visible)) :is(.adm-check-face, .adm-toggle-track) {
+  outline: var(--space-0-5) solid var(--signal);
+  outline-offset: var(--space-1);
+}
+@media (hover: hover) {
+  .adm-toggle:not(:disabled, [data-disabled]):hover :is(.adm-check-face, .adm-toggle-track),
+  label:hover .adm-toggle:not(:disabled, [data-disabled]) :is(.adm-check-face, .adm-toggle-track) {
+    box-shadow:
+      0 0 0 var(--space-1) var(--signal-wash),
+      inset 0 0 0 1px color-mix(in srgb, var(--signal) 52%, transparent);
+  }
+}
+@media (pointer: coarse) {
+  :is(.admin-layout, .admin-mode) .adm-toggle {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .adm-toggle :is(.adm-check-face, .adm-toggle-track) {
+    transition:
+      background-color var(--dur-250) var(--easing-standard),
+      transform var(--dur-250) var(--easing-back),
+      box-shadow var(--dur-200);
+  }
+  .adm-toggle:not(:disabled, [data-disabled]):active .adm-check-face {
+    transform: scale(0.93);
+  }
+  .adm-cap-optics > canvas {
+    transition: opacity var(--dur-200);
+  }
+  .adm-check-face path {
+    transition: stroke-dashoffset var(--dur-200) var(--easing-out);
+  }
+  .adm-switch-knob {
+    transition:
+      transform var(--dur-300) var(--easing-back),
+      scale var(--dur-200) var(--easing-out),
+      opacity var(--dur-150);
+  }
+  .adm-switch:active .adm-switch-knob {
+    scale: 1.18 1.1;
+    opacity: 0.9;
+  }
+  .adm-toggle-track[style*="--adm-drag"] .adm-switch-knob {
+    transition: none;
+  }
+  .adm-check:is([aria-checked="true"], [data-state="true"]) .adm-check-face svg {
+    animation: adm-check-in var(--dur-300) var(--easing-back);
+  }
+}
+@keyframes adm-check-in {
+  from {
+    scale: 0.64;
+  }
+  to {
+    scale: 1;
+  }
+}
+.adm-toggle:has(.adm-switch-lens[width]:not([hidden])) .adm-switch-knob {
+  opacity: 0;
+}
+@media (forced-colors: active) {
+  .adm-toggle :is(.adm-check-face, .adm-toggle-track) {
+    outline: 1px solid ButtonText;
+  }
+  .adm-switch-knob {
+    border: 1px solid ButtonText;
+  }
+  .adm-toggle canvas {
+    display: none;
+  }
+  .adm-toggle:has(.adm-switch-lens[width]:not([hidden])) .adm-switch-knob {
+    opacity: 1;
+  }
+}
+.adm-checkbox-row,
+:is(.admin-layout, .admin-mode) .adm-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  min-height: 28px;
+  cursor: pointer;
+  color: var(--ink-body);
+  font-size: var(--fs-13);
+  font-weight: 500;
+}
+
+.adm-checkbox-row[data-disabled],
+:is(.admin-layout, .admin-mode) .adm-checkbox-row[data-disabled] {
+  cursor: not-allowed;
+  color: var(--ink-subtle);
+}
+
+.adm-glass-input,
+.adm-glass-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--admin-glass-border-subtle);
+  background: var(--admin-glass-input);
+  backdrop-filter: blur(var(--blur-8)) saturate(1.4);
+  box-shadow: var(--admin-glass-field-shadow);
+  color: var(--ink);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+  line-height: var(--lh-150);
+  outline: none;
+  transition:
+    border-color var(--dur-150) ease,
+    background-color var(--dur-150) ease,
+    box-shadow var(--dur-150) ease;
+}
+
+.adm-glass-input {
+  border-radius: var(--r-full);
+  padding: 0 var(--space-3-5);
+}
+
+.adm-glass-input-sm {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  font-size: var(--fs-12);
+}
+
+.adm-glass-input-md {
+  min-height: 40px;
+  height: 40px;
+}
+
+.adm-glass-input-lg {
+  min-height: 44px;
+  height: 44px;
+}
+
+.adm-glass-textarea {
+  min-height: 96px;
+  padding: var(--space-2-5) var(--space-3-5);
+  border-radius: var(--r-16);
+  resize: vertical;
+}
+
+.adm-glass-input:hover:not(:disabled),
+.adm-glass-textarea:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--admin-glass-panel-hover);
+}
+
+.adm-glass-input:focus-visible,
+.adm-glass-textarea:focus-visible {
+  border-color: var(--admin-glass-focus-border);
+  background: var(--admin-glass-panel-hover);
+  box-shadow: var(--admin-glass-focus-ring);
+}
+
+.adm-glass-input-invalid {
+  border-color: var(--danger);
+}
+
+.adm-glass-surface {
+  background: var(--admin-glass-panel);
+  border: var(--space-px) solid var(--admin-glass-border);
+  border-radius: var(--r-20);
+  backdrop-filter: blur(var(--blur-16)) saturate(1.6);
+  box-shadow: var(--admin-glass-card-shadow);
+}
+
+.adm-glass-dialog {
+  max-height: calc(100dvh - var(--space-8));
+}
+
+.adm-glass-dialog-md {
+  width: min(36rem, calc(100vw - var(--space-8)));
+}
+
+.adm-glass-dialog-lg {
+  width: min(44rem, calc(100vw - var(--space-8)));
+}
+
+.adm-glass-dialog-xl {
+  width: min(58rem, calc(100vw - var(--space-8)));
+}
+
+.adm-glass-dialog-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.adm-glass-dialog-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  overflow-y: auto;
+  padding-inline: var(--space-2);
+  margin-inline: calc(-1 * var(--space-2));
+  padding-block: var(--space-1);
+}
+
+.adm-glass-dialog-footer-end {
+  justify-content: flex-end;
+}
+
+.adm-glass-popover {
+  z-index: var(--z-popover);
+}
+
+.adm-glass-menu {
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 11rem;
+  padding: var(--space-1-5);
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-20);
+  background: var(--veil-3);
+  backdrop-filter: blur(var(--blur-24)) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 var(--admin-glass-specular),
+    var(--admin-glass-elev);
+  color: var(--ink);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+  outline: none;
+  animation: adm-menu-in var(--dur-150) var(--easing-out);
+}
+
+.adm-glass-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  min-height: 36px;
+  padding: var(--space-1-5) var(--space-3);
+  border-radius: var(--r-12);
+  color: var(--ink);
+  font-size: var(--fs-13);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  transition: background-color var(--dur-150) ease;
+}
+
+.adm-glass-menu-item svg {
+  flex: none;
+  color: var(--ink-muted);
+}
+
+.adm-glass-menu-item[data-highlighted] {
+  background: var(--wash-strong);
+}
+
+.adm-glass-menu-item[data-destructive] {
+  color: var(--danger);
+}
+
+.adm-glass-menu-item[data-destructive] svg {
+  color: var(--danger);
+}
+
+.adm-glass-menu-item[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.adm-glass-menu-sep {
+  height: 1px;
+  margin: var(--space-1) var(--space-2-5);
+  background: var(--line);
+}
+
+@keyframes adm-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-glass-menu {
+    animation: none;
+  }
+}
+
+:is(.admin-layout, .admin-mode) .adm-glass-btn:focus-visible,
+.adm-glass-input-host:has(.adm-glass-input-inner:focus-visible) {
+  outline: var(--space-0-5) solid var(--signal);
+  outline-offset: var(--space-0-5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .adm-glass-btn:not([aria-disabled="true"]):enabled:active,
+  a.adm-glass-btn:not([aria-disabled="true"]):active {
+    scale: 0.975;
+  }
+}
+@media (pointer: coarse) {
+  .adm-glass-menu-item {
+    min-height: 44px;
+  }
+  :is(.admin-layout, .admin-mode) .adm-glass-btn-icon {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.adm-preference-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  min-width: 0;
+  min-height: 54px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--admin-glass-border-subtle);
+  border-radius: var(--r-16);
+  color: var(--ink-muted);
+  background: var(--admin-glass-input);
+  backdrop-filter: blur(var(--blur-12)) saturate(1.5);
+  box-shadow: var(--admin-glass-field-shadow);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-150) ease,
+    border-color var(--dur-150) ease,
+    box-shadow var(--dur-150) ease,
+    color var(--dur-150) ease;
+}
+.adm-preference-choice:hover {
+  background: var(--admin-glass-panel-hover);
+  border-color: var(--admin-glass-border);
+  color: var(--ink);
+}
+.adm-preference-choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.adm-preference-choice svg {
+  width: var(--space-5);
+  height: var(--space-5);
+  flex: none;
+  stroke-width: 1.7;
+}
+.adm-choice-check {
+  margin-left: auto;
+  opacity: 0;
+}
+.adm-preference-choice:has(input:checked) {
+  border-color: var(--admin-glass-active-border);
+  color: var(--ink);
+  background: var(--admin-glass-panel-hover);
+  box-shadow: var(--admin-glass-card-shadow);
+  font-weight: 600;
+}
+.adm-preference-choice:has(input:checked) .adm-choice-check {
+  opacity: 1;
+  color: var(--signal);
+}
+.adm-preference-choice:has(input:focus-visible) {
+  outline: none;
+  box-shadow: var(--admin-glass-focus-ring);
+}
+
+.adm-row-button:disabled,
+.adm-preference-choice:has(:disabled) {
+  cursor: not-allowed;
+}
+.adm-row-button:focus-visible {
+  outline: var(--space-0-5) solid var(--signal);
+  outline-offset: calc(-1 * var(--space-0-5));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .adm-row-button {
+    transition:
+      background-color var(--dur-150) ease,
+      box-shadow var(--dur-150) ease;
+  }
+  .adm-row-button:enabled:active {
+    box-shadow: inset 0 0 0 var(--space-px) var(--admin-glass-active-border);
+  }
+  .adm-choice-check {
+    transform: scale(0.75);
+    transition:
+      opacity var(--dur-150) ease,
+      transform var(--dur-250) var(--easing-back);
+  }
+  .adm-preference-choice:has(input:checked) .adm-choice-check {
+    transform: scale(1);
+  }
+}
+
+@container admin-content (max-width: 600px) {
+  .adm-form-actions.pg-save {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2-5) var(--space-3);
+  }
+  .pg-save .adm-meta {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: var(--lh-140);
+  }
+}
+@container admin-content (max-width: 360px) {
+  .adm-form-actions.pg-save .adm-meta {
+    grid-column: 1 / -1;
+  }
+  .adm-form-actions.pg-save button:first-of-type {
+    grid-column: 2;
+  }
+}

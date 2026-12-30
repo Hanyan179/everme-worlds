@@ -1,0 +1,92 @@
+.cine-map {
+  --map-line: color-mix(in srgb, var(--signal) 32%, var(--line));
+  width: 100%;
+  min-width: 0;
+  grid-column: 1 / -1;
+  margin-block: 0 var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--r-16);
+  background: var(--adm-plot);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  container: cine-placement / inline-size;
+}
+.cine-map a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r-10);
+}
+.cine-map :is(a:hover,a:focus-visible) strong { color: var(--signal) }
+.cine-map a:focus-visible { outline: 2px solid var(--signal); outline-offset: var(--space-1) }
+.cine-map .cine-map-source { max-width: 50ch; margin: 0 auto; text-align: center }
+.cine-map strong {
+  display: block;
+  font-size: var(--fs-14);
+  font-weight: 600;
+  line-height: var(--lh-150);
+}
+.cine-map span, .cine-map-join {
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: var(--lh-150);
+  color: var(--ink-muted);
+}
+.cine-map .cine-map-source span, .cine-map-join, .cine-map-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+}
+.cine-map .cine-map-source strong { margin-top: var(--space-2); font-size: var(--fs-16); text-wrap: balance }
+.cine-map-join {
+  position: relative;
+  padding-top: var(--space-6);
+  margin-block: var(--space-2) var(--space-3);
+  color: var(--signal);
+}
+.cine-map-join::before {
+  content: "";
+  position: absolute;
+  height: var(--space-4);
+  width: var(--space-px);
+  background: var(--map-line);
+  top: 0;
+}
+.cine-map-join svg { transform: rotate(180deg) }
+.cine-map-items {
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+.cine-map-items > div {
+  flex: 1 1 166px;
+  max-width: 272px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+.cine-map-items a { width: 100%; text-align: center; flex: 1 }
+.cine-map-items img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-radius: var(--r-12);
+  margin-bottom: var(--space-2);
+}
+.cine-map-items strong svg { display: inline; margin-inline-start: var(--space-1); vertical-align: middle }
+.cine-map-actions { margin-top: var(--space-4) }
+@container cine-placement (width < 370px) {
+  .cine-map-items { gap: var(--space-2) }
+  .cine-map-items > div { flex-basis: 118px }
+  .cine-map-items strong { font-size: var(--fs-13) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cine-map { animation: cine-reveal var(--dur-200) ease-out }
+  .cine-map strong { transition: color var(--dur-200) ease-out }
+}

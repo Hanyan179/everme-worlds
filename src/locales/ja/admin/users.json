@@ -1,0 +1,46 @@
+{
+  "role": {
+    "owner": "オーナー",
+    "admin": "管理者",
+    "reader": "読者"
+  },
+  "roleChanged": "{{name}} を{{role}}に変更しました",
+  "roleChangeFailed": "ロールの変更に失敗しました",
+  "meta": "オーナー {{owner}} · 管理者 {{admin}} · 読者 {{reader}}",
+  "refresh": "再読み込み",
+  "listLabel": "アカウント一覧",
+  "hint": "外部ログインのみを表示。役割の変更はオーナーが確認します。",
+  "searchLabel": "アカウントを検索",
+  "searchPlaceholder": "名前、メール、ログイン方法",
+  "noMatch": "一致するアカウントはありません。",
+  "empty": "外部ログインの記録はありません。ローカルアカウントは別に管理されます。",
+  "col": {
+    "name": "アカウント",
+    "email": "メール",
+    "provider": "ログイン方法",
+    "role": "ロール",
+    "joined": "初回ログイン",
+    "changeRole": "役割の管理"
+  },
+  "you": "あなた",
+  "roleSelectLabel": "{{name}}のロール",
+  "someone": "この人",
+  "confirmTitle": "ロールを変更しますか？",
+  "confirmDesc": "{{name}} を{{from}}から{{to}}に変更します。",
+  "confirmDescAdmin": "{{name}}を{{from}}から{{to}}に変更します。管理画面で文書の編集とコメントの承認が可能になります。",
+  "cancel": "キャンセル",
+  "confirm": "変更する",
+  "session": "ログイン中",
+  "local": "ローカルアカウント",
+  "directory": "外部ログインアカウント",
+  "summary": "ログイン方法と権限を確認",
+  "allRoles": "すべての役割",
+  "filterRole": "役割で絞り込む",
+  "permission": "役割と権限",
+  "scope": {
+    "OWNER": "サイト全体、非公開データ、権限を管理",
+    "ADMIN": "コンテンツ、コメント、購読を管理",
+    "USER": "公開コンテンツのみ閲覧可能"
+  },
+  "readOnly": "変更不可"
+}

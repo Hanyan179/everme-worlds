@@ -1,0 +1,46 @@
+{
+  "title": "ダッシュボード",
+  "writeThought": "投稿を作成",
+  "writePost": "記事を書く",
+  "go": {
+    "review": "確認する →",
+    "look": "見る →",
+    "continue": "続きを書く →",
+    "list": "一覧を見る →"
+  },
+  "todo": {
+    "heading": "対応事項",
+    "headingCount": "対応待ち · {{count}} 件",
+    "loading": "対応が必要なことを確認中",
+    "empty": "対応待ちはありません",
+    "comments": "未承認のコメント",
+    "newestCommentOnPost": "最新は {{author}} さん、「{{title}}」へのコメント",
+    "newestCommentElsewhere": "最新は {{author}} さん、つぶやきかメッセージボードへのコメント",
+    "friends": "リンク申請",
+    "newestFriend": "最新は「{{name}}」、{{date}} に届きました",
+    "drafts": "下書き",
+    "stalestDraft": "最も古い更新 · {{date}} · {{title}}",
+    "gaps": "未翻訳の文書",
+    "gapsDetail": "不足：EN {{en}} · 日 {{ja}} · 韓 {{ko}}（簡体字は繁体字から変換するので数えません）"
+  },
+  "tiles": {
+    "label": "サイトの数字",
+    "posts": "記事",
+    "postsSub": "公開済み · 下書き {{drafts}}",
+    "postsSubScheduled": "公開済み · 下書き {{drafts}} · 次の予約 {{when}}",
+    "recent": "直近 30 日",
+    "recentSub": "件の新しい記事",
+    "comments": "コメント",
+    "commentsSub": "直近 7 日 · 承認待ち {{pending}}",
+    "views": "閲覧数",
+    "viewsSub": "全記事の合計"
+  },
+  "recent": {
+    "heading": "最近の編集",
+    "all": "すべての文書",
+    "allLabel": "文書一覧を開く",
+    "empty": "文書はまだありません",
+    "meta": "記事 · {{category}} · {{when}}",
+    "uncategorized": "未分類"
+  }
+}

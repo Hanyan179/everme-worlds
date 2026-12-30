@@ -1,0 +1,4 @@
+interface:
+  display_name: "Everme 私人资料维护"
+  short_description: "查找资料、编辑草稿、整理标签和安排私人场景"
+  default_prompt: "用 $everme-maintain 检查我的 Everme 连接，先说明能做什么，不要写入任何资料。"

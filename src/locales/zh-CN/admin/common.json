@@ -1,0 +1,41 @@
+{
+  "loading": "加载中",
+  "save": "保存",
+  "saving": "保存中",
+  "revert": "还原",
+  "delete": "删除",
+  "status": {
+    "published": "已发布",
+    "draft": "草稿",
+    "scheduled": "定时",
+    "trashed": "回收站"
+  },
+  "localeShort": {
+    "zh-TW": "繁",
+    "en": "EN",
+    "zh-CN": "简",
+    "ja": "日",
+    "ko": "韩"
+  },
+  "localesHave": "语言：{{list}}",
+  "localesNone": "未配置语言",
+  "listSep": "、",
+  "openCalendar": "{{label}}：打开日历",
+  "saveFailed": "保存失败（{{status}}）",
+  "offline": "无法连接服务器",
+  "unsaved": {
+    "title": "有未保存的修改",
+    "desc": "离开页面后，未保存的修改将丢失。",
+    "stay": "留下",
+    "leave": "放弃修改并离开"
+  },
+  "autoSaved": "已自动保存",
+  "autoFailed": "未保存",
+  "retryAuto": "重试",
+  "draftSaved": "已存为草稿",
+  "sessionSaved": "暂存于本次会话",
+  "incomplete": "请补全必填项",
+  "done": "完成",
+  "undoAuto": "撤销",
+  "applyDraft": "已暂存于本标签页，保存后生效"
+}

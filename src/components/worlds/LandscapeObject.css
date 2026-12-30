@@ -1,0 +1,949 @@
+.scene-locked {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+  background: rgb(4 14 27 / 60%);
+  color: var(--world-ink);
+}
+.scene-locked h1 {
+  font: 400 var(--fs-32) var(--serif);
+  margin: 0;
+}
+.scene-locked nav,
+.landscape-edition {
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+}
+.scene-locked a,
+.landscape-edition a,
+.edition-toggle {
+  color: inherit;
+  text-decoration: none;
+  font: var(--fs-13) / 1.5 var(--sans);
+}
+.scene-locked p {
+  margin: 0;
+  color: var(--world-ink-body);
+}
+.scene-locked a:hover,
+.landscape-edition a:hover,
+.edition-toggle:hover {
+  text-decoration: underline;
+}
+.earth-landscape[data-quiet="true"] .collection {
+  display: none;
+}
+.earth-landscape[data-place="valley"]:has(.landscape-edition):not([data-quiet="true"]):after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse max(400px, 30vw) 150px at 87% 9%, rgb(8 25 28 / 55%), transparent);
+}
+.landscape-edition {
+  position: absolute;
+  top: calc(64px + 3vh);
+  right: calc(var(--edge) + 50px);
+  height: var(--space-10);
+  text-shadow: 0 1px 6px #031424;
+}
+.edition-toggle span {
+  opacity: 0.8;
+}
+.earth-brand-header .edition-toggle {
+  margin-top: var(--space-2);
+  color: var(--earth-text-primary);
+}
+.collection {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font: var(--fs-14) / 1.5 var(--sans);
+  color: var(--world-ink);
+}
+.collection :is(a, button, input, .scene-reading, dialog) {
+  pointer-events: auto;
+}
+.collection button:not(:where(.personal-page *)),
+.scene-retry {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.collection-target {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  width: var(--touch-size, 52px);
+  height: var(--touch-size, 52px);
+  touch-action: manipulation;
+  will-change: transform;
+}
+.cue-light {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  display: block;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  background: #fff7d8;
+  box-shadow:
+    0 0 7px #fffab8,
+    0 0 17px #ffcd66,
+    0 0 3px #261713;
+  border-radius: var(--r-round);
+  transition:
+    opacity var(--dur-250),
+    transform var(--dur-250);
+}
+.cue-light:after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--world-line-strong);
+  border-radius: inherit;
+  animation: scene-echo 3.8s infinite ease-out;
+}
+.collection-target:nth-child(2n) .cue-light:after {
+  animation-delay: -1.4s;
+}
+.collection-target:nth-child(3n) .cue-light:after {
+  animation-delay: -2.6s;
+}
+@keyframes scene-echo {
+  0%,
+  24% {
+    opacity: 0;
+    transform: scale(0.66);
+  }
+  35% {
+    opacity: 0.8;
+  }
+  74%,
+  100% {
+    opacity: 0;
+    transform: scale(1.68);
+  }
+}
+.collection-target[aria-pressed="true"] .cue-light {
+  opacity: 0;
+}
+.collection-target:is([data-inspecting], :focus-visible) .cue-light {
+  transform: translate(-50%, -50%) scale(1.28);
+}
+.cue-caption {
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + 15px);
+  width: max-content;
+  max-width: min(16rem, 38vw);
+  text-align: center;
+  font-size: var(--fs-13);
+  letter-spacing: var(--ls-2);
+  line-height: var(--lh-150);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  background: rgb(10 22 32 / 65%);
+  color: #fffdf5;
+  border-radius: var(--r-full);
+  padding: var(--space-1-5) var(--space-4);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    transform var(--dur-250),
+    opacity var(--dur-250);
+}
+.collection-target:is(:focus-visible, [data-inspecting]) .cue-caption {
+  transform: none;
+  opacity: 1;
+}
+.collection-target[data-edge="left"] .cue-caption {
+  left: 0;
+}
+.collection-target[data-edge="right"] .cue-caption {
+  right: 0;
+}
+.collection-index,
+.scene-retry {
+  position: absolute;
+  bottom: var(--bottom);
+  right: calc(var(--edge) + clamp(244px, 18vw, 308px));
+  display: flex;
+  align-items: center;
+  text-shadow: 0 1px 6px #04101b;
+  pointer-events: auto;
+}
+.scene-retry {
+  bottom: calc(var(--bottom) + 58px);
+  right: var(--edge);
+  cursor: pointer;
+}
+.collection-open {
+  gap: var(--space-2);
+  text-shadow: inherit;
+  white-space: nowrap;
+}
+.collection-range {
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+  color: var(--world-ink-body);
+}
+.collection :is(a, button):not(:where(.personal-page *)):hover {
+  color: #fff5c5;
+}
+.collection :is(a, button):not(:where(.personal-page *)):focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: var(--space-1);
+}
+.collection .scene-reading :is(a, button):focus-visible {
+  outline-offset: calc(-1 * var(--space-0-5));
+}
+.collection .collection-meta button:focus-visible {
+  border-radius: var(--r-round);
+}
+.collection :is(a, button):not(:where(.personal-page *)) {
+  transition: color var(--dur-200);
+}
+.earth-landscape:has(.collection[data-active="true"]) .landscape-caption h1 {
+  visibility: hidden;
+  pointer-events: none;
+}
+.earth-landscape:has(.collection[data-active="true"]) .walk-control {
+  display: none;
+}
+.collection[data-active]:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(2 13 24 / 80%), rgb(3 16 28 / 51%) 29%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-500) ease;
+}
+/* Keep the shade alive while the lens returns to the moving landscape. */
+.collection[data-active="true"]:before {
+  opacity: 1;
+}
+.scene-reading {
+  position: absolute;
+  user-select: text;
+}
+.collection-meta,
+.scene-reading footer,
+.collection-sheet header,
+.collection-source,
+.collection-find {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.collection-meta,
+.collection-sheet small {
+  font: var(--fs-12) / 1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--ls-8);
+  color: var(--world-ink-body);
+}
+.collection-source {
+  text-decoration: none;
+  color: inherit;
+  width: fit-content;
+  gap: var(--space-2);
+  min-height: 40px;
+  border-bottom: 1px solid var(--world-line-strong);
+}
+.collection-find input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+.collection-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.collection-row[aria-current] {
+  color: #ffdc97;
+}
+html.no-gpu .collection-targets {
+  display: none;
+}
+@media (max-width: 900px) {
+  .landscape-edition {
+    gap: var(--space-3);
+  }
+  .landscape-edition a {
+    font-size: var(--fs-12);
+  }
+}
+@media (max-width: 767px) {
+  .collection-index {
+    font-size: var(--fs-12);
+  }
+  .landscape-edition .edition-toggle span {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 47 / 50) {
+  .collection[data-active]:before {
+    background: linear-gradient(0deg, rgb(3 14 27 / 97%), rgb(4 17 32 / 72%) 32%, transparent 62%);
+  }
+  .collection-index {
+    font-size: var(--fs-12);
+  }
+  .collection button:not(:where(.personal-page *)) {
+    min-width: 36px;
+    min-height: 40px;
+  }
+  .collection-target:is(:focus-visible, [data-inspecting]) .cue-caption {
+    visibility: hidden;
+  }
+}
+@media (max-height: 750px) and (max-width: 767px) {
+  .collection-index .collection-open {
+    gap: var(--space-1);
+  }
+  .earth-landscape:has(.collection) .walk-control input {
+    width: clamp(51px, 18vw, 80px);
+  }
+  .earth-landscape:has(.collection) .walk-control {
+    bottom: calc(var(--bottom) + 54px);
+  }
+  .earth-landscape:has(.collection) .walk-control label > span:not(.sr-only) {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    white-space: nowrap;
+  }
+  .earth-landscape[data-place="coast"]:has(.collection) .landscape-caption h1:lang(en),
+  .earth-landscape[data-place="prairie"]:has(.collection) h1,
+  .earth-landscape[data-place="alpine"]:has(.collection) h1 {
+    bottom: calc(var(--bottom) + 110px);
+    text-shadow: 0 2px 14px #06152f8c;
+  }
+  .collection button:not(:where(.personal-page *)) {
+    min-width: 32px;
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 47 / 50) {
+  .earth-landscape .landscape-caption .world-breadcrumb,
+  .earth-landscape .landscape-edition,
+  .earth-landscape .landscape-quiet {
+    top: var(--scene-nav-height);
+  }
+  .earth-landscape[data-place="valley"] .landscape-caption h1 {
+    top: calc(var(--scene-nav-height) + 46px);
+  }
+  .earth-landscape:not([data-place="coast"]) .landscape-caption h1 {
+    font-size: var(--fs-24);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection *,
+  .collection:before,
+  .collection :after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.collection-paths {
+  max-height: min(22svh, 11rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-1);
+  margin-inline: calc(-1 * var(--space-1));
+  touch-action: pan-y;
+}
+.collection-paths :is(button, a) {
+  display: grid;
+  justify-content: start;
+  min-width: 0;
+  min-height: 40px;
+  gap: var(--space-1);
+  padding: 0 var(--space-1);
+  text-align: left;
+  text-decoration: none;
+  color: var(--world-ink);
+  overflow-wrap: anywhere;
+  transition:
+    transform var(--dur-250),
+    color var(--dur-250);
+}
+.collection-paths small {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--fs-12) / 1.6 var(--sans);
+  letter-spacing: var(--ls-4);
+  color: #ffdda4;
+}
+.collection-paths :is(button, a):is(:hover, :focus-visible) small {
+  color: #fff4cf;
+}
+.collection-paths :is(button, a):hover {
+  transform: translateX(3px);
+}
+.collection-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.collection-route .collection-paths {
+  flex: 1;
+  min-width: 0;
+  max-height: none;
+  overflow: visible;
+}
+.collection button.collection-branches {
+  flex: none;
+  gap: var(--space-1);
+  color: #f9ddab;
+  font-size: var(--fs-12);
+}
+.collection-sheet .collection-paths {
+  max-height: calc(76svh - 113px);
+  gap: var(--space-4);
+}
+.collection-sheet .collection-paths :is(button, a) {
+  padding: var(--space-2) var(--space-1);
+}
+.collection-paths span {
+  font: var(--fs-14) / 1.65 var(--serif);
+}
+.collection button.collection-source {
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--world-line-strong);
+}
+.personal-letter {
+  --letter-ground: #f9f7f2;
+  margin: auto;
+  width: min(51rem, 95vw);
+  height: min(83svh, 65rem);
+  max-width: none;
+  max-height: none;
+  padding: 0 clamp(20px, 5vw, 75px) var(--space-10);
+  background: var(--letter-ground);
+  color: #20262b;
+  border: none;
+  border-radius: var(--r-16);
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+  user-select: text;
+  overflow: auto;
+  scrollbar-width: thin;
+  box-shadow: 0 30px 120px #0214233d;
+  color-scheme: light;
+}
+.personal-letter[open] {
+  animation: page-unfold 0.48s both var(--easing-out);
+}
+.personal-letter::backdrop {
+  background: rgb(3 15 28 / 55%);
+  backdrop-filter: blur(var(--blur-8));
+}
+@keyframes page-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.personal-letter > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  position: sticky;
+  top: 0;
+  background: var(--letter-ground);
+
+  z-index: 2;
+  font: var(--fs-13) / 1.5 var(--sans);
+}
+.personal-letter > header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, #cbb89e, #965f34);
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left;
+}
+.personal-letter > header button {
+  gap: var(--space-2);
+}
+.personal-letter .personal-page .post-content {
+  color: var(--ink-body);
+}
+.collection .personal-letter > header :is(button, a):hover {
+  color: #794412;
+}
+.personal-page {
+  font: var(--fs-16) / 2 var(--serif);
+  letter-spacing: var(--ls-2);
+  overflow-wrap: anywhere;
+  padding-bottom: var(--space-10);
+  --ground: #fff;
+  --ground-rgb: 255, 255, 255;
+  --wash: #eff2f4;
+  --wash-strong: #e8edef;
+  --paper-rgb: 32, 38, 43;
+  --ink-body: #26303a;
+  --ink-subtle: #5b646c;
+  --line-strong: #bdb8af;
+  --ink: #20262b;
+  --ink-muted: #576168;
+  --line: #dedad1;
+  --fg: #20262b;
+  color: #20262b;
+}
+.personal-page > h2 {
+  font: 400 clamp(26px, 2.6vw, 40px) / 1.45 var(--serif);
+  margin: var(--space-6) 0 var(--space-8);
+}
+.personal-page > section > h3 {
+  font: 500 var(--fs-18) / 1.6 var(--serif);
+  margin: var(--space-7) 0 var(--space-1);
+}
+.personal-page > :is(section, p),
+.personal-page > section p {
+  white-space: pre-wrap;
+}
+.personal-page > small,
+.personal-steps :is(small, time) {
+  font: var(--fs-13) / 1.75 var(--sans);
+  color: #675d52;
+  display: block;
+}
+.personal-page :is(a, p, li, h1, h2, h3, h4, h5, strong, td, th, blockquote) {
+  text-shadow: none;
+}
+.personal-page .post-content p {
+  white-space: normal;
+}
+.personal-page .personal-quote {
+  font-size: clamp(18px, 2vw, 25px);
+  margin-block: var(--space-7);
+}
+.personal-steps {
+  list-style: none;
+  padding: 0;
+}
+.personal-steps li {
+  padding: var(--space-4) 0;
+  border-top: 1px solid #d6d4cd;
+}
+.personal-steps p {
+  margin-block: var(--space-2);
+}
+@media (max-aspect-ratio: 47 / 50) {
+  .collection-paths {
+    max-height: 11svh;
+    gap: var(--space-2);
+  }
+  .collection-paths span {
+    font-size: var(--fs-14);
+  }
+  .personal-page {
+    font-size: var(--fs-16);
+  }
+}
+.earth-landscape[data-place="blackhole"] {
+  background: linear-gradient(180deg, rgb(2 10 23 / 48%), transparent 23%, transparent 78%, rgb(3 12 29 / 77%));
+}
+.earth-landscape[data-place="blackhole"] .landscape-caption h1 {
+  bottom: auto;
+  top: calc(64px + 3vh + 54px);
+  font-size: clamp(32px, 3.8vw, 62px);
+  letter-spacing: var(--ls-12);
+}
+.earth-landscape[data-place="comet"] {
+  background:
+    radial-gradient(ellipse 42% 29% at 6% 98%, rgb(3 14 42 / 58%), transparent),
+    linear-gradient(180deg, rgb(8 12 37 / 29%), transparent 25%, transparent 74%, rgb(12 14 41 / 68%));
+}
+.earth-landscape[data-place="saturn"] .landscape-caption h1 {
+  font-size: clamp(32px, 4vw, 63px);
+  letter-spacing: var(--ls-12);
+}
+.earth-landscape:is([data-place="blackhole"], [data-place="comet"], [data-place="saturn"]) .cue-light {
+  height: 4px;
+  width: 4px;
+  top: 14%;
+  transition: opacity var(--dur-250);
+}
+.earth-landscape:is([data-place="blackhole"], [data-place="comet"], [data-place="saturn"])
+  .collection-target:not([data-inspecting], :focus-visible)
+  .cue-light {
+  opacity: 0.25;
+}
+.earth-landscape[data-place="comet"] .cue-light {
+  background: #cff7ff;
+  box-shadow:
+    0 0 10px #78d4ff,
+    0 0 18px #70b7ff;
+}
+@media (max-width: 767px) {
+  .earth-landscape[data-place="blackhole"] .landscape-caption h1,
+  .earth-landscape[data-place="saturn"] .landscape-caption h1 {
+    font-size: clamp(23px, 6.4vw, 32px);
+    letter-spacing: var(--ls-4);
+    max-width: 76%;
+  }
+}
+@media (max-width: 767px) and (max-height: 750px) {
+  .earth-landscape:is([data-place="comet"], [data-place="saturn"]):has(.collection) .landscape-caption h1 {
+    bottom: calc(var(--bottom) + 110px);
+    max-width: 75%;
+    font-size: var(--fs-24);
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 47 / 50) {
+  .earth-landscape[data-place="blackhole"] .landscape-caption h1 {
+    top: calc(var(--scene-nav-height) + 46px);
+    font-size: var(--fs-24);
+  }
+}
+.earth-landscape .landscape-caption {
+  z-index: 1;
+}
+.earth-landscape .landscape-quiet {
+  z-index: 2;
+}
+.earth-landscape .harbor-light {
+  position: absolute;
+  z-index: 1;
+  right: calc(var(--edge) + 166px);
+  bottom: var(--bottom);
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: var(--fs-13) / 1.5 var(--sans);
+  color: var(--world-ink);
+  text-shadow: 0 1px 8px #160f23;
+  cursor: pointer;
+}
+.earth-landscape:has(.scene-reading) .harbor-light {
+  display: flex;
+}
+html.no-gpu .earth-landscape .harbor-light {
+  display: none;
+}
+.earth-landscape .harbor-light:hover {
+  color: #ffdeac;
+}
+@media (max-width: 1000px) {
+  .earth-landscape .harbor-light {
+    right: var(--edge);
+    bottom: calc(var(--bottom) + 120px);
+  }
+}
+@media (max-aspect-ratio: 47 / 50) {
+  .earth-landscape .harbor-light {
+    right: var(--edge);
+    bottom: var(--bottom);
+  }
+  .collection .scene-reading :is(a, button):focus-visible {
+    outline-offset: calc(-1 * var(--space-1));
+  }
+}
+.earth-landscape[data-place="alpine"] .collection-target .cue-light,
+.earth-landscape[data-place="coast"] .collection-target:not(:focus-visible, [data-inspecting]) .cue-light {
+  opacity: 0;
+}
+.earth-landscape[data-place="alpine"] .collection-target:is([data-inspecting], :focus-visible) .cue-light {
+  opacity: 1;
+}
+.earth-landscape .collection-target[aria-pressed="true"] .cue-light {
+  display: none;
+}
+.earth-landscape[data-place="prairie"]:not([data-look])[data-quiet="false"] {
+  background:
+    linear-gradient(180deg, rgb(6 39 66 / 38%), transparent 25%, transparent 64%, rgb(0 33 38 / 54%)),
+    radial-gradient(ellipse 45% 30% at 2% 96%, rgb(4 28 36 / 33%), transparent),
+    radial-gradient(ellipse 360px 185px at 2% 114px, rgb(7 32 64 / 50%), transparent);
+}
+.earth-landscape[data-place="prairie"] .cue-light:not(:hover) {
+  height: 5px;
+  width: 5px;
+}
+.landscape-depth {
+  position: absolute;
+  top: calc(64px + 3vh + 48px);
+  left: var(--edge);
+  max-width: min(300px, 45vw);
+  max-height: 19svh;
+  overflow: auto;
+  pointer-events: auto;
+  scrollbar-width: thin;
+}
+.landscape-depth a {
+  color: var(--world-ink);
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-shadow: 0 1px 6px #061b2a;
+  text-decoration: none;
+  font: var(--fs-14) / 1.5 var(--serif);
+  min-height: 40px;
+}
+.landscape-depth a:hover {
+  color: #ffe1aa;
+}
+.earth-landscape[data-look="look-side-b"] {
+  background: linear-gradient(180deg, rgb(16 7 3 / 46%), transparent 20%, transparent 71%, rgb(12 7 16 / 67%));
+}
+@media (max-aspect-ratio: 47 / 50) {
+  .earth-landscape:has(.landscape-depth) .landscape-caption .world-breadcrumb,
+  .earth-landscape:has(.landscape-depth) .landscape-edition,
+  .earth-landscape:has(.landscape-depth) .landscape-quiet {
+    top: var(--scene-nav-height);
+  }
+  .earth-landscape .landscape-depth {
+    top: calc(var(--scene-nav-height) + 43px);
+  }
+  .earth-landscape[data-place="coast"] .landscape-caption h1:is(:lang(zh), :lang(ja), :lang(ko)) {
+    right: var(--edge);
+    font-size: clamp(25px, 7.48vw, 44px);
+  }
+  .earth-landscape[data-look="look-side-b"] .landscape-caption h1 {
+    font-size: clamp(19px, 6vw, 27px);
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 47 / 50) {
+  .earth-landscape .landscape-depth {
+    top: var(--scene-nav-height);
+    left: calc(var(--edge) + 128px);
+    max-height: 44px;
+    max-width: min(31vw, 180px);
+  }
+  .earth-landscape .landscape-depth:is(:lang(zh), :lang(en)) {
+    left: calc(var(--edge) + 96px);
+  }
+  .earth-landscape[data-place="prairie"]:not([data-look]):not(:has(.scene-reading)) .landscape-depth {
+    left: var(--edge);
+    top: calc(var(--scene-nav-height) + 40px);
+  }
+  .earth-landscape:is([data-place="coast"], [data-look="look-daybreak"]) .landscape-caption h1:is(:lang(zh), :lang(ja), :lang(ko)) {
+    writing-mode: vertical-rl;
+    left: var(--edge);
+    top: calc(var(--scene-nav-height) + 48px);
+    bottom: auto;
+    right: auto;
+    font-size: clamp(18px, 5.81svh, 26px);
+    letter-spacing: var(--ls-12);
+  }
+  .earth-landscape[data-look="look-side-b"] .landscape-caption h1 {
+    font-size: var(--fs-18);
+    max-width: 15vw;
+    letter-spacing: var(--ls-4);
+    bottom: calc(var(--bottom) + 58px);
+  }
+  .earth-landscape[data-look="look-side-b"]:has(.collection) .walk-control {
+    right: var(--edge);
+    bottom: calc(var(--bottom) + 48px);
+  }
+  .earth-landscape[data-look="look-side-b"] .landscape-caption h1:is(:lang(zh), :lang(ja)) {
+    writing-mode: vertical-rl;
+    top: calc(var(--scene-nav-height) + 46px);
+    bottom: auto;
+  }
+}
+.earth-landscape[data-look="look-night-drift"][data-quiet="false"] {
+  background:
+    linear-gradient(180deg, rgb(1 22 41 / 38%), transparent 24%, transparent 68%, rgb(2 14 39 / 66%)),
+    radial-gradient(ellipse 290px 182px at 4% 116px, rgb(3 18 46 / 44%), transparent);
+}
+.earth-landscape[data-look="look-night-drift"] .collection-target:not([data-inspecting], :focus-visible) .cue-light {
+  opacity: 0;
+}
+@media (max-width: 680px) {
+  .landscape-depth {
+    top: calc(64px + 3vh + 46px);
+  }
+  .landscape-depth a {
+    font-size: var(--fs-13);
+  }
+}
+
+/* A quiet border to the sky leaves the clouds and river undimmed. */
+.earth-landscape[data-look="look-daybreak"][data-quiet="false"] {
+  background:
+    linear-gradient(180deg, rgb(19 35 65 / 42%), transparent 22%, transparent 68%, rgb(14 30 51 / 74%)),
+    radial-gradient(ellipse 30% 32% at 4% 12%, rgb(19 32 56 / 50%), transparent),
+    radial-gradient(ellipse 43% 34% at 4% 93%, rgb(18 27 56 / 51%), transparent);
+}
+.earth-landscape[data-look="look-daybreak"] .landscape-depth a {
+  text-shadow: 0 1px 5px #152544, 0 1px 13px #142447a3;
+}
+.earth-landscape[data-look="look-daybreak"] .collection-target {
+  width: calc(var(--touch-size, 52px) * 1.32);
+  height: max(44px, calc(var(--touch-size, 52px) * 0.78));
+  border-radius: var(--r-round);
+}
+.earth-landscape[data-look="look-daybreak"] .collection-target:not([data-inspecting], :focus-visible) .cue-light {
+  opacity: 0;
+}
+.earth-landscape[data-look="look-daybreak"] .cue-caption {
+  background-color: rgb(31 35 66 / 80%);
+}
+.earth-landscape[data-look="look-daybreak"] .collection[data-active]::before {
+  background: linear-gradient(90deg, rgb(11 23 43 / 87%), rgb(21 30 64 / 63%) 29%, transparent 59%);
+}
+@media (max-aspect-ratio: 47 / 50) {
+  .earth-landscape[data-look="look-daybreak"] .collection[data-active]::before {
+    background: linear-gradient(0deg, rgb(14 19 39 / 94%), rgb(16 25 45 / 71%) 35%, transparent 59%);
+  }
+  .earth-landscape[data-look="look-daybreak"][data-quiet="false"] {
+    background: linear-gradient(180deg, rgb(19 35 65 / 64%), transparent 25%, transparent 62%, rgb(13 22 46 / 88%)),
+      radial-gradient(ellipse 49% 29% at 94% 86%, rgb(14 25 47 / 52%), transparent);
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 47 / 50) {
+  .earth-landscape[data-look="look-daybreak"][data-quiet="false"] {
+    background: linear-gradient(180deg, rgb(9 24 51 / 59%), transparent 32%, transparent 58%, rgb(19 30 54 / 74%)),
+      radial-gradient(ellipse 31% 58% at 96% 72%, rgb(15 28 52 / 68%), transparent),
+      radial-gradient(ellipse 26% 73% at -2% 44%, rgb(14 29 61 / 65%), transparent);
+  }
+  .earth-landscape[data-look="look-daybreak"] :is(.walk-control,.collection-index) {
+    text-shadow: 0 1px 5px #12223f;
+  }
+}
+
+@media (max-width: 767px) and (min-height: 551px) {
+  .earth-landscape[data-place] .landscape-caption h1:is(:lang(en), :lang(ko)) {
+    font-size: clamp(17px, 5.26vw, 27px);
+    max-width: 46%;
+    left: var(--edge);
+    right: auto;
+    letter-spacing: var(--ls-2);
+    text-wrap: balance;
+  }
+  .earth-landscape[data-place="coast"] .landscape-caption h1:lang(ko) {
+    left: auto;
+    right: var(--edge);
+    font-size: clamp(22px, 6.9vw, 31px);
+    max-width: none;
+  }
+}
+@media (max-aspect-ratio: 47 / 50) {
+  .earth-landscape[data-place="coast"] .landscape-caption h1:lang(en) {
+    top: calc(var(--scene-nav-height) + 93px);
+    bottom: auto;
+    max-width: 53%;
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 47 / 50) {
+  .earth-landscape[data-place] .landscape-caption h1:lang(en) {
+    left: var(--edge);
+    font-size: clamp(15px, 2.68vw, 20px);
+    line-height: var(--lh-120);
+    max-width: 21vw;
+    text-wrap: balance;
+    letter-spacing: var(--ls-2);
+  }
+  .earth-landscape[data-look="look-side-b"] .landscape-caption h1:lang(en) {
+    max-width: 18vw;
+    bottom: calc(var(--bottom) + 49px);
+  }
+  .earth-landscape[data-look="look-daybreak"] .landscape-caption h1:lang(en),
+  .earth-landscape[data-place="comet"] .landscape-caption h1:lang(ja),
+  .earth-landscape[data-look="look-ink-flight"] .landscape-caption h1:lang(ko),
+  .earth-landscape[data-look="look-side-b"] .landscape-caption h1:lang(ko) {
+    max-width: 22vw;
+    bottom: calc(var(--bottom) + 52px);
+    font-size: clamp(15px, 2.6vw, 19px);
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+}
+
+/* Snow, clouds and the sunlit limb of Earth can all slide under the controls. */
+.earth-landscape:not([data-look]):is([data-place="alpine"], [data-place="prairie"], [data-place="valley"], [data-place="comet"])
+  :is(.collection-index, .walk-control) {
+  text-shadow: 0 1px 4px #08182e, 0 0 10px #071732a6;
+}
+.earth-landscape:not([data-look]):is([data-place="alpine"], [data-place="prairie"], [data-place="valley"], [data-place="comet"])
+  :is(.collection-index, .walk-control)::before {
+  content: "";
+  position: absolute;
+  inset: -39px -54px;
+  z-index: -1;
+  background: radial-gradient(ellipse, rgb(5 16 34 / 45%), transparent 71%);
+  pointer-events: none;
+}
+
+.earth-landscape[data-place="prairie"]:not([data-look]) .collection-target:not([data-inspecting],:focus-visible) .cue-light,
+.earth-landscape:is([data-place="blackhole"],[data-place="comet"],[data-place="saturn"]) .collection-target:not([data-inspecting],:focus-visible) .cue-light {
+ opacity:0;
+}
+html[data-passage="travel"] .earth-landscape :is(a,button,input,nav) {
+ pointer-events:none;
+}
+
+.earth-landscape[data-studio] .landscape-caption h1 {
+  max-width:min(82vw,18em);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.studio-empty-note {
+  position:absolute;
+  top:52%;
+  inset-inline:0;
+  width:fit-content;
+  max-width:86%;
+  margin:auto;
+  padding:var(--space-3) var(--space-4);
+  border-radius:var(--r-16);
+  color:var(--world-ink);
+  background:rgb(5 19 32 / 75%);
+  pointer-events:auto;
+  z-index:4;
+  font-size:var(--fs-14);
+}
+.personal-page audio {
+  width:min(100%,34rem);
+  margin-block:var(--space-4);
+}
+.personal-page .studio-audio {
+  padding:var(--space-3) var(--space-4);
+  color:var(--ink);
+  background:transparent;
+  border:var(--space-px) solid var(--line);
+  border-radius:var(--r-12);
+  cursor:pointer;
+}

@@ -1,0 +1,46 @@
+{
+  "role": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "reader": "Reader"
+  },
+  "roleChanged": "Changed {{name}} to {{role}}",
+  "roleChangeFailed": "Couldn't change role",
+  "meta": "Owner {{owner}} · Admin {{admin}} · Reader {{reader}}",
+  "refresh": "Refresh",
+  "listLabel": "Account list",
+  "hint": "Only external sign-ins are listed. Role changes require owner confirmation.",
+  "searchLabel": "Search accounts",
+  "searchPlaceholder": "Name, email, sign-in method",
+  "noMatch": "No matching accounts.",
+  "empty": "No external sign-ins. Local accounts are managed separately.",
+  "col": {
+    "name": "Account",
+    "email": "Email",
+    "provider": "Sign-in method",
+    "role": "Role",
+    "joined": "First login",
+    "changeRole": "Manage role"
+  },
+  "you": "You",
+  "roleSelectLabel": "Role for {{name}}",
+  "someone": "this person",
+  "confirmTitle": "Change role?",
+  "confirmDesc": "Change {{name}} from {{from}} to {{to}}.",
+  "confirmDescAdmin": "Change {{name}} from {{from}} to {{to}}. Admins can access the workspace, edit documents and moderate comments.",
+  "cancel": "Cancel",
+  "confirm": "Change role",
+  "session": "Signed in as",
+  "local": "Local account",
+  "directory": "External sign-ins",
+  "summary": "Review sign-in methods and role permissions",
+  "allRoles": "All roles",
+  "filterRole": "Filter by role",
+  "permission": "Role permissions",
+  "scope": {
+    "OWNER": "Manage the site, private data and roles",
+    "ADMIN": "Manage content, comments and subscriptions",
+    "USER": "Read public content without admin access"
+  },
+  "readOnly": "Read only"
+}

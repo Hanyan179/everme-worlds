@@ -1,0 +1,325 @@
+{
+  "look-night-drift": {
+    "place": "coast",
+    "title": "深海微光",
+    "carrier": "水下听见的",
+    "action": "潜入海下",
+    "walk": "向深处去",
+    "back": "上浮到回声湾",
+    "wide": 5,
+    "portrait": 3,
+    "motion": "dive",
+    "languages": {
+      "zh-TW": {
+        "title": "深海微光",
+        "carrier": "水下聽見的",
+        "action": "潛入海下",
+        "walk": "向深處去",
+        "back": "上浮到回聲灣"
+      },
+      "en": {
+        "title": "A light in the deep",
+        "carrier": "Listening",
+        "action": "Dive below",
+        "walk": "Go deeper",
+        "back": "Surface at Echo Cove"
+      },
+      "ja": {
+        "title": "深海の灯り",
+        "carrier": "水の中の音",
+        "action": "海に潜る",
+        "walk": "深く潜る",
+        "back": "入り江の水面へ"
+      },
+      "ko": {
+        "title": "심해의 불빛",
+        "carrier": "물속의 소리",
+        "action": "바닷속으로",
+        "walk": "더 깊이",
+        "back": "메아리 만 수면으로"
+      }
+    }
+  },
+  "look-side-b": {
+    "place": "saturn",
+    "title": "日落的另一面",
+    "carrier": "唱片匣",
+    "action": "走近唱机",
+    "walk": "从暮色到蓝调",
+    "back": "回到星环",
+    "wide": 4,
+    "portrait": 3,
+    "languages": {
+      "zh-TW": {
+        "title": "日落的另一面",
+        "carrier": "唱片匣",
+        "action": "走近唱機",
+        "walk": "從暮色到藍調",
+        "back": "回到星環"
+      },
+      "en": {
+        "title": "The other side of sunset",
+        "carrier": "Sleeves",
+        "action": "Visit the turntable",
+        "walk": "Dusk to blue hour",
+        "back": "Back to the ring"
+      },
+      "ja": {
+        "title": "夕暮れのB面",
+        "carrier": "レコード",
+        "action": "レコードへ",
+        "walk": "夕暮れから夜へ",
+        "back": "星の環へ"
+      },
+      "ko": {
+        "title": "노을의 뒷면",
+        "carrier": "레코드",
+        "action": "턴테이블로",
+        "walk": "해 질 녘부터 밤까지",
+        "back": "별의 고리로"
+      }
+    }
+  },
+  "look-ink-flight": {
+    "place": "alpine",
+    "motion": "ink",
+    "title": "雪落成笺",
+    "carrier": "画里的一封信",
+    "action": "走进水墨",
+    "walk": "沿江而行",
+    "back": "回到画前",
+    "wide": 5,
+    "portrait": 3,
+    "languages": {
+      "zh-TW": {
+        "title": "雪落成箋",
+        "carrier": "畫裡的一封信",
+        "action": "走進水墨",
+        "walk": "沿江而行",
+        "back": "回到畫前"
+      },
+      "en": {
+        "title": "Snow on paper",
+        "carrier": "Letters in ink",
+        "action": "Enter the ink wash",
+        "walk": "Follow the river",
+        "back": "Back to the frame"
+      },
+      "ja": {
+        "title": "雪の便り",
+        "carrier": "絵の中の手紙",
+        "action": "水墨の世界へ",
+        "walk": "川に沿って",
+        "back": "絵の前に戻る"
+      },
+      "ko": {
+        "title": "눈이 내린 편지",
+        "carrier": "그림 속 편지",
+        "action": "수묵화 속으로",
+        "walk": "강을 따라",
+        "back": "그림 앞으로 돌아가기"
+      }
+    }
+  },
+  "look-daybreak": {
+    "place": "prairie",
+    "motion": "rise",
+    "title": "云海听潮",
+    "carrier": "写给未来",
+    "action": "随海鸥升空",
+    "walk": "向海而飞",
+    "back": "飞回草坡",
+    "wide": 5,
+    "portrait": 3,
+    "languages": {
+      "zh-TW": {
+        "title": "雲海聽潮",
+        "carrier": "寫給未來",
+        "action": "隨海鷗升空",
+        "walk": "向海而飛",
+        "back": "飛回草坡"
+      },
+      "en": {
+        "title": "Tides above the clouds",
+        "carrier": "For the future",
+        "action": "Follow the gull",
+        "walk": "Fly to the sea",
+        "back": "Return to the meadow"
+      },
+      "ja": {
+        "title": "雲海に聴く潮騒",
+        "carrier": "未来へ",
+        "action": "カモメと空へ",
+        "walk": "海へ飛ぶ",
+        "back": "草原に戻る"
+      },
+      "ko": {
+        "title": "구름 위의 파도 소리",
+        "carrier": "미래에게",
+        "action": "갈매기를 따라 하늘로",
+        "walk": "바다로 날기",
+        "back": "초원으로 돌아가기"
+      }
+    }
+  },
+  "look-crosswind": {
+    "place": "coast",
+    "title": "海风分镜",
+    "carrier": "画格里的故事",
+    "action": "翻开画册",
+    "walk": "追着海风翻页",
+    "back": "合上画册",
+    "wide": 3,
+    "portrait": 2,
+    "languages": {
+      "zh-TW": {
+        "title": "海風分鏡",
+        "carrier": "畫格裡的故事",
+        "action": "翻開畫冊",
+        "walk": "追著海風翻頁",
+        "back": "合上畫冊"
+      },
+      "en": {
+        "title": "In the crosswind",
+        "carrier": "Stories in the margins",
+        "action": "Open sketchbook",
+        "walk": "Turn the page",
+        "back": "Close sketchbook"
+      },
+      "ja": {
+        "title": "潮風のコマ",
+        "carrier": "コマの中の物語",
+        "action": "画集を開く",
+        "walk": "風を追ってめくる",
+        "back": "画集を閉じる"
+      },
+      "ko": {
+        "title": "바닷바람 한 컷",
+        "carrier": "한 컷 속 이야기",
+        "action": "그림책 펼치기",
+        "walk": "바람을 따라 넘기기",
+        "back": "그림책 닫기"
+      }
+    }
+  },
+  "look-sea-rail": {
+    "place": "coast",
+    "title": "逐海慢车",
+    "carrier": "同行的故事",
+    "action": "登上列车",
+    "walk": "车窗外的风景",
+    "back": "到海边",
+    "wide": 3,
+    "portrait": 2,
+    "languages": {
+      "zh-TW": {
+        "title": "逐海慢車",
+        "carrier": "同行的故事",
+        "action": "登上列車",
+        "walk": "車窗外的風景",
+        "back": "到海邊"
+      },
+      "en": {
+        "title": "The coast line",
+        "carrier": "Fellow travelers",
+        "action": "Board the train",
+        "walk": "Through the window",
+        "back": "To the sea"
+      },
+      "ja": {
+        "title": "海辺の列車",
+        "carrier": "旅の仲間",
+        "action": "列車に乗る",
+        "walk": "車窓の景色",
+        "back": "海辺へ"
+      },
+      "ko": {
+        "title": "바닷가 열차",
+        "carrier": "동행의 이야기",
+        "action": "열차 타기",
+        "walk": "차창 밖 풍경",
+        "back": "바다로"
+      }
+    }
+  },
+  "look-forest": {
+    "place": "valley",
+    "title": "林间书页",
+    "carrier": "阅读与研究",
+    "action": "走进树林",
+    "walk": "沿林径走",
+    "back": "回到春溪",
+    "wide": 5,
+    "portrait": 3,
+    "languages": {
+      "zh-TW": {
+        "title": "林間書頁",
+        "carrier": "閱讀與研究",
+        "action": "走進樹林",
+        "walk": "沿林徑走",
+        "back": "回到春溪"
+      },
+      "en": {
+        "title": "Leaves in the woods",
+        "carrier": "Reading and research",
+        "action": "Enter the woods",
+        "walk": "Follow the path",
+        "back": "Back to the stream"
+      },
+      "ja": {
+        "title": "森のページ",
+        "carrier": "読書と研究",
+        "action": "森へ入る",
+        "walk": "小径を歩く",
+        "back": "小川へ戻る"
+      },
+      "ko": {
+        "title": "숲속 책장",
+        "carrier": "독서와 연구",
+        "action": "숲으로",
+        "walk": "오솔길 따라",
+        "back": "개울로 돌아가기"
+      }
+    }
+  },
+  "look-stars": {
+    "place": "saturn",
+    "title": "仰望群星",
+    "carrier": "我关注的人与事",
+    "action": "群星与影响",
+    "walk": "抬头看",
+    "back": "回到时间星环",
+    "wide": 5,
+    "portrait": 3,
+    "languages": {
+      "zh-TW": {
+        "title": "仰望群星",
+        "carrier": "我關注的人與事",
+        "action": "群星與影響",
+        "walk": "抬頭看",
+        "back": "回到時間星環"
+      },
+      "en": {
+        "title": "Looking up",
+        "carrier": "People and interests",
+        "action": "See the stars",
+        "walk": "Look up",
+        "back": "Ring of time"
+      },
+      "ja": {
+        "title": "星を見上げて",
+        "carrier": "気になる人とこと",
+        "action": "星々と影響",
+        "walk": "見上げる",
+        "back": "時の環へ"
+      },
+      "ko": {
+        "title": "별을 올려다보며",
+        "carrier": "관심을 둔 사람과 일",
+        "action": "별과 영향",
+        "walk": "올려다보기",
+        "back": "시간의 고리로"
+      }
+    }
+  }
+}

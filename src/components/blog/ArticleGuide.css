@@ -1,0 +1,96 @@
+/* The controls are part of the reading column, not a second site header. */
+.ar-page .ar-col:has(.ar-guide) .ar-head {
+  margin-bottom: var(--space-2);
+}
+.ar-guide, .ar-find {
+  display: flex;
+  align-items: center;
+  font: var(--fs-13)/var(--lh-150) var(--sans);
+  color: var(--ink-muted);
+  margin-bottom: var(--space-5);
+}
+.ar-guide {
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+.ar-guide button, .ar-find button {
+  appearance: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1-5);
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  min-height: 42px;
+  color: inherit;
+  cursor: pointer;
+  transition: color var(--dur-200) ease;
+}
+.ar-guide button:is(:hover, :focus-visible, [aria-expanded="true"]),
+.ar-guide button[data-activity] svg, .ar-find button:not(:disabled):hover {
+  color: var(--signal);
+}
+.ar-guide button:focus-visible, .ar-find button:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+.ar-find {
+  position: sticky;
+  top: calc(max(64px, env(safe-area-inset-top)) + var(--space-2));
+  z-index: 3;
+  gap: var(--space-1);
+  color: var(--ink);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+  border: 1px solid var(--outline-edge);
+  border-radius: var(--r-16);
+  background: rgb(var(--page-toc) / 96%);
+  backdrop-filter: blur(var(--blur-16));
+  box-shadow: var(--sheet-shadow);
+}
+.ar-find input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: var(--fs-16)/var(--lh-150) var(--sans);
+  padding: var(--space-1);
+}
+.ar-find input:focus-visible {
+  outline: 0;
+}
+.ar-find:focus-within {
+  border-color: var(--signal);
+}
+.ar-find output {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.ar-find button {
+  width: 42px;
+}
+.ar-find button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+::highlight(ev-find) {
+  background-color: rgb(222 161 66 / 34%);
+}
+::highlight(ev-current) {
+  background-color: #ffdb95;
+  color: #182233;
+}
+.ar-page [data-find-current] {
+  background: var(--signal-wash);
+  box-shadow: inset 2px 0 var(--signal);
+}
+@media (max-width: 540px) {
+  .ar-guide { gap: 0 var(--space-3); }
+  .ar-guide button { min-height: 44px; font-size: var(--fs-12); }
+  .ar-find { padding-inline: var(--space-2); gap: 0; }
+  .ar-find > svg { display:none; }
+  .ar-find button { width: 40px; }
+}

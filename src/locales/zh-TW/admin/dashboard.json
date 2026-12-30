@@ -1,0 +1,46 @@
+{
+  "title": "儀表板",
+  "writeThought": "新增動態",
+  "writePost": "新寫一篇文件",
+  "go": {
+    "review": "去審 →",
+    "look": "去看 →",
+    "continue": "繼續寫 →",
+    "list": "看清單 →"
+  },
+  "todo": {
+    "heading": "待處理事項",
+    "headingCount": "等你處理 · {{count}} 件",
+    "loading": "看看有什麼事",
+    "empty": "目前沒有待處理事項",
+    "comments": "待審核留言",
+    "newestCommentOnPost": "最新一則是 {{author}}，留在〈{{title}}〉",
+    "newestCommentElsewhere": "最新一則是 {{author}}，留在動態紀錄或留言板",
+    "friends": "友站連結申請",
+    "newestFriend": "最新一份是〈{{name}}〉，{{date}} 送來的",
+    "drafts": "文件草稿",
+    "stalestDraft": "最早更新 · {{date}} · {{title}}",
+    "gaps": "待翻譯文件",
+    "gapsDetail": "缺 EN {{en}} · 日 {{ja}} · 韓 {{ko}}（简中由繁中轉換，不算在內）"
+  },
+  "tiles": {
+    "label": "站上的數字",
+    "posts": "文件",
+    "postsSub": "已發佈 · 草稿 {{drafts}}",
+    "postsSubScheduled": "已發佈 · 草稿 {{drafts}} · 下一篇排程 {{when}}",
+    "recent": "近 30 天",
+    "recentSub": "篇新寫的",
+    "comments": "留言",
+    "commentsSub": "近 7 天 · 待審 {{pending}}",
+    "views": "瀏覽",
+    "viewsSub": "所有文件加起來"
+  },
+  "recent": {
+    "heading": "最近編輯",
+    "all": "全部文件",
+    "allLabel": "檢視全部文件",
+    "empty": "尚無文件",
+    "meta": "文件 · {{category}} · {{when}}",
+    "uncategorized": "未分類"
+  }
+}

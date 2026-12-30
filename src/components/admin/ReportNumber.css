@@ -1,0 +1,51 @@
+.report-number {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  vertical-align: top;
+}
+.report-slot,
+.report-slot > span {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+}
+.report-slot {
+  overflow: clip;
+  overflow-clip-margin: 0.035em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .report-slot > [data-before] {
+    animation: adm-number-in var(--dur-400) var(--easing-out);
+  }
+  .report-slot > [data-before]::before {
+    position: absolute;
+    content: attr(data-before);
+    left: 0;
+    bottom: 100%;
+  }
+  .report-number[data-down] [data-before] {
+    animation-name: adm-number-down;
+  }
+  .report-number[data-down] [data-before]::before {
+    top: 100%;
+    bottom: auto;
+  }
+}
+@keyframes adm-number-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes adm-number-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

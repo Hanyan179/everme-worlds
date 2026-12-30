@@ -1,0 +1,453 @@
+import { interactiveViewSchema } from '@everme/mdx-core/interactive';
+/**
+ * MDX 編譯與「可渲染性」檢查的**唯一一份實作**。
+ *
+ * 抽成套件的理由是這裡本來就已經抄了兩份：`src/lib/mdx/mdx-compile-core.ts` 的檔頭自己寫著
+ * 「如果那支腳本自己抄一份選項，日後有人在這裡加 plugin，檢查器會用舊的那組編——
+ * 過了也不代表線上過，那種檢查比沒有還糟」，而 `packages/mcp-server/src/validate.ts`
+ * 正是又抄了一份。三個使用者：
+ *
+ *   · `src/lib/mdx/mdx-compile.ts`（createServerFn）→ 前台渲染
+ *   · `scripts/check-mdx.ts`（CI 每日）→ 已發布文章
+ *   · `packages/mcp-server/src/validate.ts` → agent 送出前的自檢
+ *
+ * ## 為什麼產出的是 hast 而不是 JS
+ *
+ * 以前是 `outputFormat: 'function-body'` → 前端 `runSync`（底層 `new Function`）。
+ * 那需要 CSP 的 `'unsafe-eval'`，也就是把整個站的 `script-src` 打開。
+ *
+ * 改成輸出**序列化的 hast 樹**，前端用 `hast-util-to-jsx-runtime` 渲染，沒有任何
+ * 字串轉程式碼。實測 15 篇 × 5 語系兩條路徑產出的 HTML **逐字相同**；
+ * 傳輸量 gzip 後只差 2%（未壓縮 +53%，但 JSON 壓得比 minify 過的 JS 好）。
+ *
+ * ## 代價：MDX 只能「叫元件、餵資料」
+ *
+ * 屬性值必須是字面值（字串／數字／布林／陣列／物件），不能有運算式、import/export
+ * 或展開屬性。這不是暫時的限制而是設計：文章內容由 agent 產出、人工 review，
+ * 而「在文章裡寫一小段 JS」這個逃生口一旦開著，MDX 就變成沒人 review 得動的程式碼。
+ *
+ * 元件那一側完全不受限——想要計算機、圖表、股票元件，寫成 React 元件註冊進去即可。
+ */
+/**
+ * 這裡刻意用**最小的結構型別**而不是 `@types/hast`。
+ *
+ * 理由：這個模組對樹的處理只有兩件事——走訪 children、認幾種 mdx 節點型別。
+ * 拉進完整的 hast 型別會讓三個使用者（前端／scripts／MCP）都得裝 @types/hast，
+ * 而它們對這棵樹的其餘部分本來就當成不透明的 JSON。
+ */
+export interface HastNode {
+  type: string;
+  children?: HastNode[];
+  [k: string]: unknown;
+}
+
+/** 前端渲染不了的構造。訊息會直接被 agent 與 CI 看到，所以要講「怎麼改」而不只是「錯了」。 */
+export class MdxUnsupportedError extends Error {
+  readonly line: number | undefined;
+  constructor(message: string, line?: number) {
+    super(message);
+    this.name = 'MdxUnsupportedError';
+    this.line = line;
+  }
+}
+
+/**
+ * 抽掉只有編譯期才需要的欄位。**必做**：不抽的話 payload 是 3.8 倍。
+ *
+ * ⚠ `data.estree` **不能抽掉**。屬性值（`options={[…]}`）是靠它傳到前端的——
+ *   `hast-util-to-jsx-runtime` 對 mdxJsx 節點就是讀 `attribute.value.data.estree`
+ *   再交給 evaluater。第一版把它一起抽了，結果編譯正常、樹裡也有 `<Poll>`，
+ *   但前端渲染出來是空的（屬性全不見）。抽掉的是 estree 裡的**位置資訊**，
+ *   那些欄位佔大部分體積而 evaluater 一個都用不到。
+ */
+const POSITIONAL = new Set(['position', 'loc', 'range', 'start', 'end']);
+
+function slim(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(slim);
+  if (!node || typeof node !== 'object') return node;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
+    if (POSITIONAL.has(k)) continue;
+    out[k] = slim(v);
+  }
+  return out;
+}
+
+interface EstreeNode {
+  type: string;
+  [k: string]: unknown;
+}
+
+/**
+ * estree 字面值 → JS 值。碰到任何「要算才知道」的東西就丟錯。
+ *
+ * 這個函式就是那條界線。它決定了前端不需要 `'unsafe-eval'`——不是靠約定，
+ * 是靠這裡把所有非字面值擋掉。
+ */
+export function literalValue(node: EstreeNode, where: string, line?: number): unknown {
+  switch (node.type) {
+    case 'Literal':
+      return (node as unknown as { value: unknown }).value;
+    case 'ArrayExpression':
+      return (node.elements as EstreeNode[]).map((e) => literalValue(e, where, line));
+    case 'ObjectExpression':
+      return Object.fromEntries(
+        (node.properties as EstreeNode[]).map((p) => {
+          if (p.type !== 'Property') {
+            throw new MdxUnsupportedError(`${where}：物件裡不支援 ${p.type}（例如展開 ...x）`, line);
+          }
+          const key = p.key as { type: string; name?: string; value?: unknown };
+          const k = key.type === 'Identifier' ? (key.name ?? '') : String(key.value);
+          return [k, literalValue(p.value as EstreeNode, where, line)];
+        }),
+      );
+    case 'UnaryExpression': {
+      const u = node as unknown as { operator: string; argument: EstreeNode };
+      if (u.operator === '-') return -(literalValue(u.argument, where, line) as number);
+      throw new MdxUnsupportedError(`${where}：不支援一元運算子 ${u.operator}`, line);
+    }
+    case 'TemplateLiteral': {
+      const t = node as unknown as { expressions: unknown[]; quasis: { value: { cooked: string } }[] };
+      if (t.expressions.length === 0) return t.quasis[0].value.cooked;
+      throw new MdxUnsupportedError(`${where}：樣板字串裡有運算式。屬性值必須是寫得死的內容，把結果直接寫出來。`, line);
+    }
+    default:
+      throw new MdxUnsupportedError(
+        `${where}：屬性值是運算式（${node.type}），前端不會執行它。` +
+          `屬性只能放字面值——字串、數字、布林、陣列、物件。要算的東西請放進元件裡。`,
+        line,
+      );
+  }
+}
+
+// Author-supplied articles may contain semantic HTML. Executable content belongs in isolated works.
+const activeElements = new Set([
+  'script',
+  'style',
+  'iframe',
+  'object',
+  'embed',
+  'base',
+  'link',
+  'meta',
+  'form',
+  'foreignobject',
+  'animate',
+  'animatetransform',
+  'set',
+]);
+function activeAttribute(name: string, value: unknown): boolean {
+  const key = name.toLowerCase();
+  if (key.startsWith('on') || ['srcdoc', 'dangerouslysetinnerhtml', 'formaction', 'action', 'style'].includes(key))
+    return true;
+  if (!['href', 'src', 'xlinkhref', 'xlink:href', 'data'].includes(key) || typeof value !== 'string') return false;
+  // Remove ASCII whitespace/control characters before checking an HTML URL's scheme.
+  // oxlint-disable-next-line no-control-regex
+  const url = value.replace(/[\u0000-\u0020]+/g, '').toLowerCase();
+  return (
+    /^(javascript|vbscript|data):/.test(url) && !(key === 'src' && /^data:image\/(png|jpeg|gif|webp);base64,/.test(url))
+  );
+}
+
+function checkReportData(tag: string, props: Record<string, unknown>, line?: number) {
+  const object = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+  const text = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
+  const fail = (message: string): never => {
+    throw new MdxUnsupportedError(`<${tag}> ${message}`, line);
+  };
+  if (tag === 'Prompt') {
+    if (!text(props.text)) fail('text 必须是可复制的提示词原文。');
+    return;
+  }
+  if (tag !== 'DataTable' && tag !== 'Chart') return;
+  for (const key of ['title', 'source', 'unit', 'categoryKey'])
+    if (props[key] != null && typeof props[key] !== 'string') fail(`${key} 必须是文字。`);
+  if (tag === 'DataTable') {
+    const cols = props.columns;
+    if (
+      !Array.isArray(cols) ||
+      !cols.length ||
+      !cols.every(
+        (c) => object(c) && text(c.key) && text(c.label) && (!c.align || c.align === 'right' || c.align === 'left'),
+      ) ||
+      new Set(cols.map((c) => c.key)).size !== cols.length
+    )
+      fail('columns 需要互不重复的 key、label 和可选的对齐方向。');
+    if (
+      !Array.isArray(props.rows) ||
+      !props.rows.every(
+        (r) => object(r) && Object.values(r).every((v) => v == null || typeof v === 'string' || typeof v === 'number'),
+      )
+    )
+      fail('rows 需要由文字、数值或 null 构成的记录。');
+  }
+  if (tag === 'Chart') {
+    if (!Array.isArray(props.data) || !props.data.every(object)) fail('data 必须是由记录构成的数组。');
+    if (
+      props.series !== undefined &&
+      (!Array.isArray(props.series) || !props.series.every((s) => text(s) || (object(s) && text(s.key))))
+    )
+      fail('series 需要序列名或带 key 的对象。');
+  }
+}
+
+/**
+ * 走一遍樹，把渲染不了的構造挑出來。
+ *
+ * 在**編譯時**就檢查（而不是等前端渲染失敗）是刻意的：前端的失敗模式是
+ * 「靜默退回 markdown、讀者看到裸標籤」，那種錯誤沒有人會發現。
+ */
+function inspectMdx(tree: HastNode, knownComponents?: ReadonlySet<string>) {
+  const prompts: { node: HastNode; text: string }[] = [];
+  const line = (n: HastNode): number | undefined =>
+    (n as { position?: { start?: { line?: number } } }).position?.start?.line;
+
+  const walk = (node: HastNode): void => {
+    switch (node.type) {
+      case 'mdxjsEsm':
+        throw new MdxUnsupportedError(
+          'MDX 裡不支援 import / export。要用的元件請註冊到 mdx-blocks-registry。',
+          line(node),
+        );
+      case 'mdxFlowExpression':
+      case 'mdxTextExpression': {
+        const raw = (node as { value?: unknown }).value;
+        const v = (typeof raw === 'string' ? raw : '').slice(0, 40);
+        throw new MdxUnsupportedError(
+          `內文裡有運算式 {${v}}，前端不會執行它。把結果直接寫出來，或做成元件。`,
+          line(node),
+        );
+      }
+      case 'mdxJsxFlowElement':
+      case 'mdxJsxTextElement': {
+        const el = node as unknown as {
+          name: string | null;
+          attributes: { type: string; name?: string; value?: unknown }[];
+        };
+        const tag = el.name ?? '<>';
+        if (activeElements.has(tag.toLowerCase()))
+          throw new MdxUnsupportedError(`<${tag}> 仅允许在隔离作品内运行。`, line(node));
+        if (el.name && /^[A-Z]/.test(el.name) && knownComponents && !knownComponents.has(el.name)) {
+          throw new MdxUnsupportedError(`<${el.name}> 沒有註冊。可用的元件見 mdx-blocks-registry。`, line(node));
+        }
+        // mdx-jsx 節點一定有 attributes 陣列（沒屬性就是空陣列），所以不需要 `?? []`。
+        const reportProps: Record<string, unknown> = Object.create(null);
+        for (const a of el.attributes) {
+          if (a.type === 'mdxJsxExpressionAttribute') {
+            throw new MdxUnsupportedError(`<${tag}>：不支援展開屬性 {...x}，請把屬性寫開。`, line(node));
+          }
+          const v = a.value;
+          if (a.name) reportProps[a.name] = v;
+          if (a.name && activeAttribute(a.name, v))
+            throw new MdxUnsupportedError(`<${tag}> 不支持属性 ${a.name}。`, line(node));
+          if (v && typeof v === 'object') {
+            const estree = (v as { data?: { estree?: { body?: { expression?: EstreeNode }[] } } }).data?.estree;
+            const expr = estree?.body?.[0]?.expression;
+            if (!expr) {
+              throw new MdxUnsupportedError(`<${tag}> 的 ${a.name}：解不出屬性值`, line(node));
+            }
+            // 只是要它丟錯；值本身在渲染時才會用到
+            const resolved = literalValue(expr, `<${tag}> 的 ${a.name}`, line(node));
+            if (a.name) reportProps[a.name] = resolved;
+            if (a.name && activeAttribute(a.name, resolved))
+              throw new MdxUnsupportedError(`<${tag}> 不支持属性 ${a.name}。`, line(node));
+          }
+        }
+        checkReportData(tag, reportProps, line(node));
+        if (tag === 'Interactive') {
+          const result = interactiveViewSchema.safeParse(reportProps.view);
+          if (!result.success)
+            throw new MdxUnsupportedError(
+              '<Interactive> requires a valid view. ' + result.error.issues.map((i) => i.message).join(' '),
+              line(node),
+            );
+        }
+        if (tag === 'Prompt' && typeof reportProps.text === 'string') prompts.push({ node, text: reportProps.text });
+        break;
+      }
+      default:
+        break;
+    }
+    for (const c of (node as { children?: HastNode[] }).children ?? []) walk(c);
+  };
+  walk(tree);
+  return prompts;
+}
+
+export function assertRenderable(tree: HastNode, knownComponents?: ReadonlySet<string>): void {
+  inspectMdx(tree, knownComponents);
+}
+
+/**
+ * MDX 原始碼 → hast 樹（尚未 slim，帶 position，給診斷用）。
+ *
+ * plugin 組合與 markdown 管線對齊：GFM（表格／刪除線／腳註）+ GitHub 式彩色 alert。
+ */
+export async function mdxToHast(source: string): Promise<HastNode> {
+  const { createProcessor } = await import('@mdx-js/mdx');
+  const remarkGfm = (await import('remark-gfm')).default;
+  const { remarkAlert } = await import('remark-github-blockquote-alert');
+
+  // 用物件屬性承載而不是 `let captured`：賦值發生在 plugin 的閉包裡，TS 的流程分析看不到，
+  // 會把 `let` 收窄成永遠是 null，於是底下的檢查被判成「永遠為真」。物件屬性不會被收窄
+  // （跟 SketchBlock 的 `alive.current` 同一個做法）。
+  const out: { tree: HastNode | null } = { tree: null };
+  const processor = createProcessor({
+    outputFormat: 'function-body',
+    development: false,
+    remarkPlugins: [remarkGfm, remarkAlert],
+    // ⚠ 掛在 rehype 階段的最後一支：`.run()` 會一路跑到 recma（產 estree），
+    //   在這裡才攔得到「即將被轉成 JS 之前」的 hast，也就是我們要的那棵樹。
+    rehypePlugins: [
+      () => (tree: HastNode) => {
+        out.tree = tree;
+      },
+    ],
+  });
+  // run() 的型別宣告是 Program（管線終點是 recma），但我們在 rehype 階段就攔走了樹
+  await processor.run(processor.parse(source) as never);
+  if (!out.tree) throw new Error('MDX 管線沒有產出 hast 樹');
+  return out.tree;
+}
+
+/**
+ * MDX 原始碼 → 可直接送到前端的 JSON 字串。
+ *
+ * 不可渲染的構造會在這裡丟 `MdxUnsupportedError`——呼叫端（blogList）接到之後
+ * 退回 markdown 渲染，跟以前編譯失敗的行為一致。
+ */
+export async function compileMdxToHastJson(source: string, knownComponents?: ReadonlySet<string>): Promise<string> {
+  const tree = await mdxToHast(source);
+  // Use the existing code-fence wire format so readers opened before Prompt was registered
+  // can still display and copy it. Validate the entire authored tree before rewriting.
+  for (const { node, text } of inspectMdx(tree, knownComponents)) {
+    node.type = 'element';
+    node.tagName = 'pre';
+    node.properties = {};
+    delete node.name;
+    delete node.attributes;
+    node.children = [
+      {
+        type: 'element',
+        tagName: 'code',
+        properties: { className: ['language-prompt'] },
+        children: [{ type: 'text', value: text + '\n' }],
+      },
+    ];
+  }
+  dropActiveContent(tree);
+  return JSON.stringify(slim(tree));
+}
+
+/**
+ * 頁面上一插進去就會自己跑的東西：`<script>` 元素與 `on*` 事件屬性。
+ *
+ * markdown 文章裡可以直接寫 HTML（rehype-raw 解析）。以前是在瀏覽器裡由 react-markdown 建 DOM，
+ * React 建出來的 `<script>` 不會執行；改成伺服器編譯之後，這些元素會直接寫進伺服器輸出的 HTML，
+ * 瀏覽器載入時就會跑，所以在這裡拿掉。
+ */
+function dropActiveContent(node: HastNode): void {
+  if (!node.children) return;
+  node.children = node.children.filter(
+    (c) => !(c.type === 'element' && activeElements.has(String(c.tagName).toLowerCase())),
+  );
+  for (const child of node.children) {
+    const props = child.type === 'element' ? (child.properties as Record<string, unknown> | undefined) : undefined;
+    for (const key of Object.keys(props ?? {})) {
+      if (props && activeAttribute(key, props[key])) delete props[key];
+    }
+    dropActiveContent(child);
+  }
+}
+
+/**
+ * Markdown 原始碼（format='markdown' 的文章）→ 跟 MDX 一樣的 hast JSON，前端用同一個 MdxContent 渲染，
+ * 瀏覽器就不必再帶一套 markdown 解析器（react-markdown + rehype-raw，約 300 KB）。
+ *
+ * 跟 MDX 同一組 remark plugin（GFM、彩色 alert）；文中的 HTML 照舊可以用（rehype-raw），
+ * 會自己執行的東西拿掉（見 dropActiveContent）。純 markdown 不會有元件，不必做可渲染性檢查。
+ */
+export async function markdownToHastJson(source: string): Promise<string> {
+  const { createProcessor, nodeTypes } = await import('@mdx-js/mdx');
+  const remarkGfm = (await import('remark-gfm')).default;
+  const { remarkAlert } = await import('remark-github-blockquote-alert');
+  const rehypeRaw = (await import('rehype-raw')).default;
+
+  const out: { tree: HastNode | null } = { tree: null };
+  const processor = createProcessor({
+    format: 'md',
+    outputFormat: 'function-body',
+    development: false,
+    remarkPlugins: [remarkGfm, remarkAlert],
+    rehypePlugins: [
+      // MDX 管線自己的節點（mdxjsEsm 等）讓它原樣通過，其餘的 raw HTML 解析成元素
+      [rehypeRaw, { passThrough: [...nodeTypes] }],
+      () => (tree: HastNode) => {
+        dropActiveContent(tree);
+        out.tree = tree;
+      },
+    ],
+  });
+  await processor.run(processor.parse(source) as never);
+  if (!out.tree) throw new Error('Markdown 管線沒有產出 hast 樹');
+  return JSON.stringify(slim(out.tree));
+}
+
+export interface ManuscriptBlock {
+  raw: string;
+  gap: string;
+  protected: boolean;
+}
+
+export async function partitionManuscript(
+  source: string,
+  format: string,
+): Promise<{ blocks: ManuscriptBlock[]; suffix: string }> {
+  const [{ createProcessor }, { default: gfm }] = await Promise.all([import('@mdx-js/mdx'), import('remark-gfm')]);
+  const supported = new Set([
+    'paragraph',
+    'text',
+    'strong',
+    'emphasis',
+    'delete',
+    'heading',
+    'blockquote',
+    'list',
+    'listItem',
+    'code',
+    'inlineCode',
+    'break',
+    'thematicBreak',
+    'link',
+    'image',
+    'table',
+    'tableRow',
+    'tableCell',
+  ]);
+  interface Node {
+    type: string;
+    children?: Node[];
+    checked?: boolean | null;
+    meta?: string | null;
+    position?: { start: { offset?: number }; end: { offset?: number } };
+  }
+  const editable = (node: Node): boolean =>
+    supported.has(node.type) && node.checked == null && !node.meta && (node.children ?? []).every(editable);
+  try {
+    const tree = createProcessor({ format: format === 'mdx' ? 'mdx' : 'md', remarkPlugins: [gfm] }).parse(
+      source,
+    ) as Node;
+    const blocks: ManuscriptBlock[] = [];
+    let end = 0;
+    for (const node of tree.children ?? []) {
+      const from = node.position?.start.offset,
+        to = node.position?.end.offset;
+      if (from === undefined || to === undefined) throw new Error('Missing document offsets');
+      blocks.push({ raw: source.slice(from, to), gap: source.slice(end, from), protected: !editable(node) });
+      end = to;
+    }
+    return { blocks, suffix: source.slice(end) };
+  } catch {
+    return { blocks: source ? [{ raw: source, gap: '', protected: true }] : [], suffix: '' };
+  }
+}

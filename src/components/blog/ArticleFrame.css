@@ -1,0 +1,998 @@
+/* 文章頁的外框（2026-10 翻新）：內文的排版（article-shell.css 的 .post-content）不動，換掉的是
+   包在外面的那一圈——頁首靠左、章節號放在左邊留白、摘要是附件、左邊附近文章收成細線、
+   右邊浮動圓鈕收成文末一行字。軌道目錄在 OrbitToc.css。
+   內文欄寬與位置要跟 lib/articleOrbit 的 ARTICLE_COL / articleLeft 一致（軌道照它擺）。 */
+
+.ar-page {
+  --ar-col: 660px;
+  color: var(--ink);
+}
+
+/* Seamless full-height directional left veil: integrates text with the right 3D coastal study with zero floating card edges */
+.ar-page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: 78vw;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--study-stage-solid) 0%,
+    var(--study-stage-solid) 76%,
+    var(--study-stage-mid) 88%,
+    transparent 100%
+  );
+  transition:
+    opacity var(--dur-500) var(--easing-out),
+    background var(--dur-400) ease;
+}
+
+.ar-page[data-reading-tone="warm"]::before {
+  background: linear-gradient(
+    90deg,
+    var(--study-warm-solid) 0%,
+    var(--study-warm-solid) 78%,
+    var(--study-warm-mid) 89%,
+    transparent 100%
+  );
+}
+
+.ar-page[data-sky-peek="true"]::before {
+  opacity: 0;
+}
+
+.ar-page.is-preview::before {
+  display: none;
+}
+
+.ar-progress-filament {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: var(--z-chrome);
+  height: 2px;
+  background: var(--folio-filament);
+  box-shadow: var(--folio-filament-glow);
+  transform-origin: left center;
+  transform: scaleX(var(--read-p, 0));
+  pointer-events: none;
+  transition: opacity var(--dur-300) ease;
+}
+
+.ar-page[data-reading-tone="ink"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--mx, 50vw) var(--my, 38vh),
+    var(--folio-cursor-glow),
+    transparent 68%
+  );
+}
+
+.ar-page[data-reading-tone="warm"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    62vw 76vh at 88vw 36vh,
+    var(--study-warm-lamp-spill),
+    var(--study-warm-lamp-halo) 48%,
+    transparent 74%
+  );
+  transition: opacity var(--dur-500) var(--easing-out);
+}
+
+.ar-page[data-sky-peek="true"]::after {
+  opacity: 0;
+}
+
+/* Left-Text / Right-Scene Split Stage (>= 1640px):
+   Col 1: permanent left document shelf; Col 2: breathing aisle; Col 3: reading stream; Col 4: seam silk meridian */
+.ar-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(200px, 244px) minmax(var(--space-4), 1fr) minmax(0, 780px) minmax(172px, 208px);
+  gap: var(--space-5);
+  align-items: start;
+  width: 69vw;
+  margin: 0;
+  padding: var(--page-top) var(--space-4) var(--space-24) clamp(var(--space-6), 2.5vw, var(--space-12));
+  transition:
+    opacity var(--dur-500) var(--easing-out),
+    transform var(--dur-500) var(--easing-out);
+}
+
+.ar-col {
+  position: relative;
+  z-index: 1;
+  grid-column: 3;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-8);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--ink);
+  transition:
+    color var(--dur-300) ease,
+    opacity var(--dur-500) var(--easing-out),
+    transform var(--dur-500) var(--easing-out);
+}
+
+.ar-page[data-sky-peek="true"] .ar-stage {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(-1 * var(--space-10)));
+}
+
+.ar-peek-exit {
+  position: fixed;
+  bottom: max(var(--space-6), env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: var(--z-chrome);
+  transform: translateX(-50%);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--folio-marginalia-hover);
+  backdrop-filter: blur(var(--blur-12));
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-8);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--elev);
+  transition:
+    border-color var(--dur-200) ease,
+    transform var(--dur-200) var(--easing-out);
+}
+
+.ar-peek-exit:hover {
+  border-color: var(--signal);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.ar-page.is-preview .ar-stage {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.ar-page.is-preview .ar-col {
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-10) var(--space-12);
+}
+
+.ar-page.is-preview :is(.orbit-toc, .ar-side) {
+  display: none;
+}
+
+.ar-col::before {
+  display: none;
+}
+
+@keyframes ar-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3));
+  }
+}
+
+.ar-page.is-motion .ar-head > * {
+  animation: ar-enter var(--dur-500) var(--easing-out) both;
+}
+
+.ar-page.is-motion .ar-head > :nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.ar-page.is-motion .ar-head > :nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.ar-page.is-motion .ar-head > :nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.ar-page.is-motion .ar-head > :nth-child(5) {
+  animation-delay: 200ms;
+}
+
+.ar-page.is-motion .post-content > *.ar-reveal {
+  opacity: 0.15;
+  transform: translateY(var(--space-4));
+  transition:
+    opacity var(--dur-500) var(--easing-out),
+    transform var(--dur-500) var(--easing-out);
+}
+
+.ar-page.is-motion .post-content > *.ar-reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 960px) {
+  .ar-page:not(.is-preview)
+    .post-content
+    :is(.code-block-wrapper, .terminal-block, .mdx-codetabs, .ev-interactive, .mdx-chart, .mm-sandbox) {
+    margin-inline: calc(-1 * var(--space-4));
+  }
+}
+
+/* 切語系「重新收訊」（blog/useRetune）：掃描線以上是新語系的字，以下先藏著。
+   --scan 是線在這一欄裡的位置（JS 逐幀寫） */
+/* 不是從手記換過來的：目錄的點當筆尖往下畫軌道，內文跟著筆尖往下顯現（blog/OrbitToc），同一個遮罩 */
+/* 只有 .ar-col 自己的遮罩讀它，宣告成不繼承：沒宣告的自訂屬性會繼承，逐幀改它等於全文每個元素
+   每幀重算一次樣式（三千個元素的文章，CPU 降速 4 倍時一幀 62ms；不繼承 2ms） */
+@property --scan {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.ar-col.is-retuning,
+.ar-col.is-drawing {
+  mask-image: linear-gradient(to bottom, #000 calc(var(--scan, 0px) - 2px), transparent calc(var(--scan, 0px) + 24px));
+}
+
+.ar-retune-line {
+  position: fixed;
+  top: 0;
+  z-index: var(--z-chrome);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--ink-muted) 12%, var(--ink-muted) 88%, transparent);
+  box-shadow: 0 0 10px rgba(var(--paper-rgb), 0.35);
+  pointer-events: none;
+}
+
+:where(.ar-page) :where(.ar-act button, .ar-act a, .ar-kick a, .ar-tags a, .ar-tags button, .ar-side a, .ar-same a) {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.ar-page :is(.ar-act button, .ar-act a, .ar-kick a, .ar-tags a, .ar-tags button, .ar-side a, .ar-same a):focus-visible {
+  outline: 1px solid var(--ink-muted);
+  outline-offset: 3px;
+}
+
+.ar-label {
+  margin: 0 0 var(--space-3);
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-18);
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+/* ── 頁首：靠左，跟內文同一條邊 ── */
+.ar-head {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-12);
+}
+
+.ar-kick {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--fs-13);
+  color: var(--ink-muted);
+}
+
+.ar-kick a {
+  transition: color var(--dur-200) ease;
+}
+
+.ar-kick a:hover {
+  color: var(--ink);
+}
+
+.ar-head h1 {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-36);
+  font-weight: 600;
+  line-height: var(--lh-130);
+  text-wrap: balance;
+}
+
+.ar-sub {
+  margin: 0;
+  font-size: var(--fs-18);
+  line-height: var(--lh-150);
+  color: var(--ink-muted);
+}
+
+.ar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-items: baseline;
+  margin-top: var(--space-3);
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  color: var(--ink-subtle);
+}
+
+.ar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--fs-12);
+  color: var(--ink-subtle);
+}
+
+.ar-tags button {
+  transition: color var(--dur-200) ease;
+}
+
+.ar-tags button:hover {
+  color: var(--ink);
+}
+
+/* 展開著的那個標籤 */
+.ar-tags button[aria-expanded="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 4px;
+}
+
+/* 同標籤的文章：標籤底下就地展開（跟文末「同在某專欄」同一個樣式）。
+   高度從 0 滑開（grid 的 0fr → 1fr），底下的內文是被慢慢推下去的，不是一下子跳下去；
+   上方的間距放在裡面那層，跟著一起展開 */
+.ar-tag-shelf {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--dur-400) var(--easing-out);
+}
+
+@starting-style {
+  .ar-tag-shelf {
+    grid-template-rows: 0fr;
+  }
+}
+
+.ar-tag-shelf-in {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: var(--space-4);
+  animation: ar-shelf var(--dur-400) var(--easing-out);
+}
+
+@keyframes ar-shelf {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-1)));
+  }
+}
+
+.ar-tag-none {
+  margin: 0;
+  font-size: var(--fs-13);
+  color: var(--ink-subtle);
+}
+
+/* ── 非原文語系的 AI 翻譯提示：跟摘要同一種框（四個角、等寬的標頭），前面一個琥珀點——
+   它要一眼看得出「不是內文」，原本只是一行小字，跟內文的第一段分不太出來 ── */
+.ar-notice {
+  margin: 0 0 var(--space-8);
+  padding: var(--space-4) var(--space-5);
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) left top / 12px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left top / 1px 12px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right top / 12px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right top / 1px 12px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 12px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 1px 12px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right bottom / 12px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right bottom / 1px 12px no-repeat;
+}
+
+.ar-notice-hd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-12);
+  color: var(--signal);
+}
+
+.ar-notice-hd i {
+  width: 6px;
+  height: 6px;
+  background: var(--signal);
+  border-radius: var(--r-round);
+}
+
+.ar-notice p {
+  margin: 0;
+  font-size: var(--fs-13);
+  line-height: var(--lh-170);
+  color: var(--ink-muted);
+}
+
+.ar-notice a {
+  margin-left: var(--space-2);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.ar-notice a:hover,
+.ar-notice a:focus-visible {
+  text-decoration-color: var(--signal);
+}
+
+/* ── 摘要：編號 00、四個角框起來、字小一號——它是附件，不是內文 ── */
+/* 角的長度可以過渡：捲進畫面時四個角從 0 長到 12px（blog/ArticleSummary） */
+@property --cl {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.ar-sum {
+  --cl: 0px;
+  position: relative;
+  margin: 0 0 var(--space-12);
+  padding: var(--space-5) var(--space-6);
+  /* 四個角：八段短線 */
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) left top / var(--cl) 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left top / 1px var(--cl) no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right top / var(--cl) 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right top / 1px var(--cl) no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left bottom / var(--cl) 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 1px var(--cl) no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right bottom / var(--cl) 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right bottom / 1px var(--cl) no-repeat;
+  transition: --cl var(--dur-700) ease;
+}
+
+.ar-sum.is-on {
+  --cl: 12px;
+}
+
+/* 一字一字浮現：剛出來時亮一點，再退回摘要的顏色 */
+.ar-sum .c {
+  opacity: 0;
+  color: var(--ink);
+  transition:
+    opacity var(--dur-500) ease,
+    color var(--dur-1000) ease;
+}
+
+.ar-sum .c.in,
+.ar-sum.is-plain .c {
+  opacity: 1;
+  color: inherit;
+}
+
+.ar-sum.is-plain .c {
+  transition: none;
+}
+
+/* 「AI 生成」等字都出來了才標上 */
+.ar-sum-ai {
+  opacity: 0;
+  transition: opacity var(--dur-500) ease;
+}
+
+.ar-sum.is-done .ar-sum-ai {
+  opacity: 1;
+}
+
+/* 關鍵句：連到它所在的章節。字出完才從左往右畫出底線；滑過時變亮，右邊目錄那一章跟著亮 */
+.ar-sum .ar-link {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) 0 100% / 0 1px no-repeat;
+  transition:
+    background-size var(--dur-700) var(--easing-out),
+    color var(--dur-200) ease;
+}
+
+.ar-sum.is-done .ar-link {
+  background-size: 100% 1px;
+}
+
+.ar-sum .ar-link:hover,
+.ar-sum .ar-link:focus-visible {
+  color: var(--ink);
+  background-image: linear-gradient(var(--ink), var(--ink));
+}
+
+.ar-gut {
+  position: absolute;
+  top: var(--space-5);
+  left: -30px;
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  color: var(--ink-subtle);
+}
+
+.ar-sum-hd {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-12);
+  color: var(--ink-subtle);
+}
+
+.ar-sum p {
+  margin: 0;
+  font-size: var(--fs-14);
+  line-height: var(--lh-185);
+  color: var(--ink-muted);
+}
+
+/* ── 內文：紫色收回暖白，章節號放在左邊留白 ── */
+.ar-page .post-content {
+  counter-reset: ch;
+  color: var(--ink-body);
+}
+
+.ar-page .post-content h2:not(:where(.ev-interactive h2)) {
+  position: relative;
+  counter-increment: ch;
+  padding-bottom: 0;
+  border-bottom: 0;
+  color: var(--ink);
+}
+
+.ar-page .post-content h2:not(:where(.ev-interactive h2))::before {
+  content: counter(ch, decimal-leading-zero);
+  position: absolute;
+  top: 0.55em;
+  left: -30px;
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  font-weight: 400;
+  color: var(--ink-subtle);
+}
+
+.ar-page .post-content :is(h3, h4) {
+  color: var(--ink);
+}
+
+.ar-page .post-content a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-200) ease;
+}
+
+.ar-page .post-content a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--signal);
+}
+
+/* 首字放大：紫色收回暖白 */
+.ar-page .post-content.drop-cap-first > p:first-of-type::first-letter {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink);
+  text-shadow: none;
+}
+
+/* 換頁的「收」：字退掉，只剩軌道在動（OrbitToc 的 leave 掛上） */
+.ar-col,
+.ar-side {
+  transition: opacity var(--dur-300) ease;
+}
+
+.ar-page.is-leaving :is(.ar-col, .ar-side) {
+  opacity: 0;
+}
+
+/* 文章換文章（不走全站轉場，見 BlogPost）：新的那篇還在路上時舊的先退到一半，
+   到了之後整欄重掛、淡入並往上浮一點；左欄不動，清單自己滑 */
+.ar-page.is-fetching .ar-col {
+  opacity: 0.35;
+}
+
+.ar-page.is-swapped .ar-col {
+  animation: ar-swap 600ms var(--easing-out) both;
+}
+
+@keyframes ar-swap {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-4);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* 從手記推近過來：點落在軌道頂端之後，內文從軌道那一側（右邊）往左攤開 */
+html:is([data-pt="out"], [data-pt="fly"]) .ar-page.is-unfold :is(.ar-col, .ar-side) {
+  clip-path: inset(0 0 0 100%);
+}
+
+html:not([data-pt="out"], [data-pt="fly"]) .ar-page.is-unfold .ar-col {
+  animation: ar-unfold 900ms var(--easing-out) both;
+}
+
+@keyframes ar-unfold {
+  from {
+    clip-path: inset(0 0 0 100%);
+    translate: var(--space-6) 0;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+
+/* ── 左栏：常驻文档书架（OpenAI Docs 式克制左目录，绝不遮盖正文） ── */
+.ar-side {
+  grid-column: 1;
+  position: sticky;
+  top: var(--page-top);
+  align-self: start;
+  z-index: 2;
+  width: 100%;
+  max-height: calc(100vh - var(--page-top) - var(--space-12));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: opacity var(--dur-300) ease;
+}
+
+.ar-side-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-12);
+  color: var(--ink-subtle);
+}
+
+.ar-side-all {
+  color: var(--ink-subtle);
+  transition: color var(--dur-200) ease;
+}
+
+.ar-side-all:hover,
+.ar-side-all:focus-visible {
+  color: var(--signal);
+}
+
+.ar-side ol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0 0 0 var(--space-4);
+  margin: 0;
+  list-style: none;
+  border-left: 1px solid var(--folio-rail);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.ar-side ol::-webkit-scrollbar {
+  display: none;
+}
+
+.ar-side li {
+  position: relative;
+}
+
+.ar-side li::before {
+  content: "";
+  position: absolute;
+  top: var(--space-1-5);
+  bottom: var(--space-1-5);
+  left: calc(-1 * var(--space-4) - var(--space-px));
+  width: 2px;
+  border-radius: var(--r-full);
+  background: transparent;
+  transition:
+    background var(--dur-200) ease,
+    box-shadow var(--dur-200) ease;
+}
+
+.ar-side li.is-on::before {
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+}
+
+.ar-side-a {
+  display: block;
+  padding: var(--space-1-5) 0;
+  font-family: var(--serif);
+  font-size: var(--fs-13);
+  line-height: var(--lh-140);
+  color: var(--ink-muted);
+  transition: color var(--dur-200) ease;
+}
+
+.ar-side-a span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 1;
+  max-width: none;
+  white-space: normal;
+}
+
+.ar-side::before {
+  display: none;
+}
+
+.ar-side-a:hover,
+.ar-side li.is-on .ar-side-a {
+  color: var(--ink);
+}
+
+.ar-side li.is-on .ar-side-a {
+  font-weight: 500;
+}
+
+/* ── 文末 ── */
+.ar-end {
+  display: grid;
+  gap: var(--space-12);
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.ar-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  font-size: var(--fs-14);
+  color: var(--ink-muted);
+}
+
+.ar-act > * {
+  transition: color var(--dur-200) ease;
+}
+
+.ar-act > *:hover {
+  color: var(--ink);
+}
+
+.ar-act .is-on {
+  color: var(--signal);
+}
+
+.ar-act em {
+  margin-left: var(--space-1);
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  font-style: normal;
+}
+
+.ar-same ul {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ar-same li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.ar-same time {
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  color: var(--ink-subtle);
+}
+
+.ar-same a {
+  font-size: var(--fs-14);
+  color: var(--ink-muted);
+  transition: color var(--dur-200) ease;
+}
+
+.ar-same a:hover {
+  color: var(--ink);
+}
+
+/* 上一篇／下一篇：兩欄字，不是卡片 */
+.ar-page .prev-next-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.ar-page .prev-next-card {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color var(--dur-200) ease;
+}
+
+.ar-page .prev-next-card:hover {
+  color: var(--ink);
+  background: none;
+  transform: none;
+}
+
+.ar-page .prev-next-next {
+  text-align: right;
+}
+
+.ar-page .prev-next-label {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-12);
+  color: var(--ink-subtle);
+}
+
+.ar-page .prev-next-title {
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: inherit;
+}
+
+/* 1024px–1639px 笔记本视口：收起左书架以免挤压正文，保留正文流＋分界线目录＋右侧完整 3D 书房伴读 */
+@media (min-width: 1024px) and (max-width: 1639px) {
+  .ar-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(152px, 184px);
+    gap: var(--space-5);
+    width: 68vw;
+    margin: 0;
+    padding: var(--page-top) var(--space-3) var(--space-24) clamp(var(--space-5), 2.5vw, var(--space-10));
+  }
+
+  .ar-col {
+    grid-column: 1;
+  }
+
+  .ar-side {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .ar-gut,
+  .ar-page .post-content h2:not(:where(.ev-interactive h2))::before {
+    display: none;
+  }
+}
+
+/* 窄螢幕（< 1024px）：切为单栏阅读，目录收到底部丝带抽屉 */
+@media (max-width: 1023px) {
+  .ar-page::before {
+    width: 100%;
+    background: var(--study-stage-solid);
+  }
+
+  .ar-page[data-reading-tone="warm"]::before {
+    background: var(--study-warm-solid);
+  }
+
+  .ar-stage {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ar-col {
+    width: min(var(--ar-col), calc(100% - var(--space-6)));
+    margin: var(--page-top) auto var(--space-16);
+    padding: 0 var(--space-4) var(--space-12);
+  }
+
+  .ar-side {
+    display: none;
+  }
+
+  .ar-gut,
+  .ar-page .post-content h2:not(:where(.ev-interactive h2))::before {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .ar-col {
+    width: calc(100% - var(--space-4));
+    margin: var(--page-top) auto var(--space-12);
+    padding: 0 var(--space-3) var(--space-10);
+  }
+
+  .ar-head h1 {
+    font-size: var(--fs-28);
+  }
+}
+
+/* 左頁導讀的外框：平常不存在，標題那一塊照常排在內文欄裡（摺疊機書本式才用到，見檔尾） */
+.ar-lead {
+  display: contents;
+}
+
+/* 摺疊機摺起來。書本式：左頁是導讀（麵包屑、標題、日期，軌道目錄接在底下，固定不捲），右頁是內文；
+   筆電式：內文在上半捲，底部多留一段下半的高度，最後一段才捲得到摺痕以上 */
+@media (horizontal-viewport-segments: 2) {
+  .ar-col {
+    width: calc(env(viewport-segment-width 1 0) - var(--space-12));
+    margin-left: calc(env(viewport-segment-left 1 0) + var(--space-6));
+  }
+
+  .ar-lead {
+    position: fixed;
+    top: var(--space-20);
+    left: var(--space-8);
+    z-index: 2;
+    display: block;
+    width: calc(env(viewport-segment-width 0 0) - var(--space-14));
+    max-height: 46vh;
+    overflow: hidden auto;
+  }
+
+  .ar-lead .ar-head {
+    margin-bottom: 0;
+  }
+
+  .ar-lead .ar-head h1 {
+    font-size: var(--fs-24);
+  }
+}
+
+@media (vertical-viewport-segments: 2) {
+  .ar-page {
+    padding-bottom: calc(100dvh - env(viewport-segment-bottom 0 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-page[data-reading-tone="ink"]::after {
+    display: none;
+  }
+
+  .ar-page.is-motion .ar-head > *,
+  .ar-page.is-motion .post-content > *.ar-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

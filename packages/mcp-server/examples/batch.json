@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "source": { "scope": "field-notes", "external_id": "notebook-01-page-04" },
+      "source_version": 1,
+      "kind": "thought",
+      "content": "傍晚，窗框把海面分成了三幅画。"
+    },
+    {
+      "source": { "scope": "field-notes", "external_id": "notebook-01-page-05" },
+      "source_version": 1,
+      "kind": "document",
+      "title": "沿海列车的最后一站",
+      "content": "## 到站\n\n晚霞照在空站台上。"
+    }
+  ]
+}

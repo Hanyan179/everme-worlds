@@ -1,0 +1,13 @@
+.content-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  vertical-align: middle;
+  font-size: 0.875em;
+}
+.origin-icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  object-fit: contain;
+}

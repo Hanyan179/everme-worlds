@@ -1,0 +1,1127 @@
+/* 手記編輯器的外觀（2026-10 後台提案）。存檔、自動備份、語系切換的邏輯都在 PostEditor.tsx，這裡只管長相。
+   分頁、按鈕、等寬小字沿用 AdminPage.css 與 AdminLayout.css 的 .adm-* */
+
+/* ── 語系分頁：正在編的是琥珀點、已經有內容的是墨點、還沒寫的是空心 ── */
+.pe-locales {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.pe-locale {
+  min-height: 44px;
+  margin-bottom: -1px;
+  border-bottom: 1px solid transparent;
+}
+
+.pe-locale[aria-pressed="true"] {
+  border-bottom-color: var(--ink);
+}
+
+.pe-locale[data-has]:not([aria-pressed="true"]) .adm-tab-dot {
+  background: var(--ink-muted);
+  border-color: var(--ink-muted);
+}
+
+.pe-locale-action {
+  margin-left: auto;
+  gap: var(--space-1-5);
+  border-style: dotted;
+}
+
+.pe-hint {
+  margin: 0 0 var(--space-5);
+}
+
+/* ── 發佈設定：現在的狀態、排程時間 ── */
+.pe-state {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px dotted var(--line);
+}
+
+/* 日期一整行（右邊一顆月曆鈕），時間與「清空」在下一行 */
+.pe-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pe-schedule > .adm-datefield:first-child {
+  flex: 1 1 100%;
+}
+
+.pe-schedule > .adm-timefield {
+  flex: 1 1 0;
+}
+
+.pe-schedule :is(.adm-btn, .adm-glass-btn) {
+  flex: none;
+  white-space: nowrap;
+}
+
+.pe-side-hint {
+  margin: var(--space-1-5) 0 0;
+  font-size: var(--fs-11);
+  line-height: var(--lh-150);
+  color: var(--ink-subtle);
+}
+
+/* ── 標題：大字宋體，只留底下一條點線 ── */
+.admin-layout input.pe-title {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: var(--space-6);
+  padding: var(--space-1) 0 var(--space-3);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--fs-24);
+  font-weight: 600;
+  line-height: var(--lh-130);
+}
+/* 滑過（墨 40%）與聚焦（墨 70%）的底線顏色由 AdminTheme 的 input:hover／:focus 給，跟這裡要的一樣 */
+
+/* ── 原稿與預覽的框 ── */
+.pe-frame {
+  border: 1px solid var(--line);
+}
+
+.pe-frame-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px dotted var(--line);
+}
+
+.pe-view {
+  min-height: 32px;
+  font-size: var(--fs-13);
+}
+
+.pe-frame-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* 預覽：跟文章頁同一套渲染，底色就是夜色 */
+.pe-preview {
+  overflow-y: auto;
+  padding: var(--space-6) var(--space-7);
+  border-top: 1px dotted var(--line);
+  background: var(--ground);
+}
+
+/* ── 右欄：這篇的設定 ── */
+.pe-side {
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+}
+
+/* 分段標題：等寬小字，後面一條點線拉到底（同 .adm-section-head） */
+.pe-side-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  margin: 0 0 var(--space-3);
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  font-weight: 400;
+  letter-spacing: var(--ls-18);
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.pe-side-head::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dotted var(--line);
+}
+
+.pe-side-head svg {
+  width: 12px;
+  height: 12px;
+}
+
+.pe-wide {
+  width: 100%;
+  margin-top: var(--space-1);
+}
+
+/* ── 摘要對應（ExcerptLinksEditor）：側欄只放精簡的，編輯在寬的視窗裡 ── */
+/* minmax(0, 1fr)：不寫的話 grid 的欄寬是內容的最小寬度，而 nowrap 的長句最小寬度就是整句，
+   會把整個側欄撐寬、要往右捲才看得到「編輯對應」 */
+.pe-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.pe-links-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pe-links-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pe-links-list li {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--fs-11);
+  line-height: var(--lh-150);
+}
+
+.pe-links-to {
+  flex: none;
+  font-family: var(--mono-font);
+  color: var(--signal);
+}
+
+.pe-links-text {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-subtle);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pe-board {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-6);
+  max-height: 70vh;
+}
+
+.pe-board-text {
+  overflow-y: auto;
+  font-family: var(--serif);
+  font-size: var(--fs-16);
+  line-height: var(--lh-185);
+  color: var(--ink-muted);
+  user-select: text;
+}
+
+/* 連過的那段：琥珀點線底線，後面上標章節編號（用偽元素寫，反白時不會被選進去） */
+.pe-board-link {
+  all: unset;
+  color: var(--ink);
+  text-decoration: underline dotted var(--signal);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.pe-board-link::after {
+  content: attr(data-to);
+  margin-left: var(--space-0-5);
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  vertical-align: super;
+  color: var(--signal);
+}
+
+.pe-board-link[aria-pressed="true"],
+.pe-board-link:focus-visible {
+  background: var(--signal-wash);
+  outline: none;
+}
+
+.pe-board-side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  overflow-y: auto;
+}
+
+.pe-board-status {
+  margin: 0;
+  font-size: var(--fs-13);
+  line-height: var(--lh-160);
+  color: var(--ink);
+}
+
+.pe-board-status[data-problem] {
+  color: var(--danger);
+}
+
+.pe-board-chapters {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px dotted var(--line);
+}
+
+.pe-board-chapters li {
+  border-bottom: 1px dotted var(--line);
+}
+
+.pe-board-chapters button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1-5) var(--space-1);
+  font-size: var(--fs-13);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.pe-board-chapters li[data-level="3"] button {
+  padding-left: var(--space-5);
+}
+
+.pe-board-chapters button:hover:not(:disabled),
+.pe-board-chapters button:focus-visible {
+  background: var(--wash);
+}
+
+/* 還沒選一段字的時候章節只是看的，淡一點 */
+.pe-board-chapters button:disabled {
+  color: var(--ink-subtle);
+  cursor: default;
+}
+
+.pe-board-chapters button[aria-current="true"] {
+  color: var(--signal);
+}
+
+.pe-board-num {
+  flex: none;
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  color: var(--ink-subtle);
+}
+
+.pe-board-title {
+  flex: 1;
+}
+
+.pe-board-count {
+  flex: none;
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  color: var(--signal);
+}
+
+.pe-links-orphans ul {
+  display: grid;
+  gap: var(--space-1-5);
+  margin: var(--space-1-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pe-links-orphans li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-11);
+  color: var(--ink-subtle);
+}
+.pe-side .adm-select {
+  width: 100%;
+}
+
+/* Desktop keeps navigation, conversation and manuscript in independent scroll areas. */
+.pe-workspace {
+  height: 100dvh;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--ink);
+}
+/* Writing and reader previews share markup. Within the editor, text follows the admin palette. */
+.pe-workspace .post-content :is(h1, h2, h3, h4, h5, h6, strong, th) {
+  color: var(--ink);
+}
+.pe-workspace .post-content :is(h1, h2, h3, h4) {
+  line-height: var(--lh-140);
+}
+.pe-workspace .post-content > :first-child {
+  margin-top: 0;
+}
+
+.pe-workspace-grid {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.pe-workspace[data-owner] .pe-workspace-grid {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+.pe-document,
+.article-chat {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+}
+.pe-document {
+  border-left: 1px solid var(--line);
+}
+.pe-pane-head {
+  flex: none;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-5);
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.pe-heading,
+.pe-properties-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.pe-heading svg {
+  color: var(--ink-muted);
+}
+.pe-heading h2 {
+  margin: 0;
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+  line-height: var(--lh-150);
+  font-weight: 600;
+  color: var(--ink);
+}
+.pe-properties-toggle,
+.pe-mobile-tabs button,
+.article-chat-starters button {
+  color: var(--ink-muted);
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-full);
+  background: var(--admin-glass-panel);
+  box-shadow: var(--admin-glass-field-shadow);
+  cursor: pointer;
+  padding: var(--space-1-5) var(--space-3);
+  font-size: var(--fs-12);
+}
+.pe-properties-toggle[aria-pressed="true"],
+.pe-mobile-tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--admin-glass-active-border);
+  background: var(--signal-wash);
+}
+.pe-document-scroll,
+.pe-properties-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(16px, 2.2vw, 38px);
+}
+.pe-workspace [hidden] {
+  display: none;
+}
+.pe-document .pe-title {
+  font-family: var(--admin-ui-font);
+  font-size: clamp(20px, 1.8vw, 29px);
+  border: 0;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  line-height: var(--lh-150);
+}
+.pe-document .pe-frame {
+  border: 0;
+}
+.pe-document .pe-frame-bar {
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 var(--space-2);
+  gap: var(--space-1);
+}
+.pe-document .pe-preview {
+  border: 0;
+  padding: var(--space-4) 0;
+  overflow-x: auto;
+}
+.pe-document .pe-properties-scroll {
+  border: 0;
+}
+.pe-document .pe-preview .post-content {
+  margin: 0;
+  max-width: none;
+}
+.pe-document-footer {
+  flex: none;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--admin-glass-border-subtle);
+  background: var(--admin-glass-surface);
+  backdrop-filter: blur(var(--blur-16)) saturate(1.5);
+  z-index: 2;
+}
+.pe-footer-controls,
+.pe-save-actions,
+.pe-version,
+.article-chat-actions,
+.article-chat-starters,
+.article-chat-controls,
+.article-chat-context {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.pe-footer-controls {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.pe-save-actions {
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.pe-version {
+  font-size: var(--fs-12);
+  color: var(--ink-muted);
+}
+.pe-version .adm-select {
+  width: auto;
+  min-width: 156px;
+}
+.pe-version svg {
+  flex: none;
+}
+.pe-translation-box {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--admin-control-radius);
+}
+.pe-translation-box article {
+  max-height: 45vh;
+  overflow: auto;
+}
+.pe-translation-notice,
+.article-chat-compose [role="alert"] {
+  font-size: var(--fs-13);
+  color: var(--ink);
+  margin: 0 0 var(--space-2);
+}
+.article-chat-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5) clamp(16px, 2vw, 32px);
+  scrollbar-gutter: stable;
+}
+.article-chat-starters {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-1);
+}
+.article-chat-turn {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.article-chat-turn.user p,
+.article-chat-pending,
+.article-chat-turn > pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: var(--lh-170);
+}
+.article-chat-turn.assistant > strong,
+.article-chat-status,
+.article-chat-turn small,
+.article-chat-context {
+  font-size: var(--fs-12);
+  color: var(--ink-muted);
+}
+.article-chat-turn.assistant > strong {
+  display: block;
+  margin: 0 0 var(--space-2);
+}
+.article-chat-turn .post-content {
+  font-size: var(--fs-14);
+  line-height: var(--lh-170);
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+}
+.article-chat-actions {
+  flex-wrap: wrap;
+}
+.article-chat-applied {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink-muted);
+  font-size: var(--fs-12);
+}
+.pe-workspace .post-content h1 {
+  font-size: var(--fs-24);
+  font-weight: 650;
+}
+.article-chat-compose {
+  flex: none;
+  padding: var(--space-3) clamp(14px, 1.8vw, 28px) var(--space-4);
+}
+.admin-layout .writing-composer-input {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  max-height: 10rem;
+  resize: vertical;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  outline: none;
+  padding: 0;
+  color: var(--ink);
+  font: inherit;
+}
+.article-chat-controls {
+  justify-content: space-between;
+  margin-top: var(--space-2);
+}
+.article-chat-context {
+  cursor: pointer;
+}
+.article-chat-context input {
+  accent-color: var(--signal);
+}
+.article-chat-controls .article-send {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: var(--r-round);
+}
+.pe-mobile-tabs {
+  display: none;
+}
+@container admin-content (max-width: 760px) {
+  .pe-workspace[data-owner] .pe-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pe-mobile-tabs {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .pe-workspace[data-mobile-pane="chat"] .pe-document,
+  .pe-workspace[data-mobile-pane="document"] .article-chat {
+    display: none;
+  }
+  .pe-document {
+    border-left: 0;
+  }
+}
+@media (max-width: 768px) {
+  .pe-workspace {
+    height: calc(100dvh - 57px);
+  }
+  .pe-pane-head {
+    min-height: 48px;
+    padding-inline: var(--space-4);
+  }
+  .pe-document-footer {
+    padding: var(--space-2) var(--space-3) max(var(--space-2), env(safe-area-inset-bottom));
+  }
+  .pe-footer-controls {
+    gap: var(--space-2);
+  }
+  .pe-save-actions {
+    gap: var(--space-2);
+  }
+  .pe-save-actions :is(.adm-btn, .adm-glass-btn) {
+    min-height: 40px;
+    padding-inline: var(--space-3);
+    font-size: var(--fs-12);
+  }
+  .pe-version > svg {
+    display: none;
+  }
+}
+
+/* Manual writing is always available. The optional conversation shares a resizable divider. */
+.pe-workspace[data-owner][data-chat-open="true"] .pe-workspace-grid {
+  grid-template-columns: minmax(0, clamp(24%, var(--writing-chat-width), 68%)) auto minmax(0, 1fr);
+}
+.pe-workspace[data-chat-open="false"] .pe-workspace-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pe-chat-column {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+.pe-chat-column .article-chat {
+  width: 100%;
+}
+.pe-workspace .pe-document {
+  border-left: 0;
+}
+.writing-sheet,
+.pe-ai-proposal {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+.writing-head-actions,
+.writing-composer-options,
+.writing-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.writing-ai-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1-5) var(--space-2);
+  font-size: var(--fs-13);
+  border-radius: var(--admin-control-radius);
+  color: var(--ink-muted);
+}
+.writing-ai-toggle:is(:hover, [aria-expanded="true"]) {
+  background: var(--wash);
+  color: var(--ink);
+}
+.writing-composer-options .adm-select {
+  min-height: 32px;
+}
+.writing-composer-options button[aria-pressed="false"] {
+  opacity: 0.55;
+}
+.writing-visual {
+  text-align: start;
+}
+.writing-tools {
+  min-height: 40px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+.writing-tools output,
+.writing-artifact small {
+  font-size: var(--fs-12);
+  color: var(--ink-muted);
+}
+.writing-tools input:not([type="file"]) {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-13);
+}
+.writing-prose {
+  min-height: 48vh;
+  outline: none;
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-16);
+  line-height: var(--lh-185);
+  color: var(--ink-body);
+  overflow-wrap: anywhere;
+}
+.writing-prose p {
+  margin: 0 0 var(--space-3);
+}
+.writing-prose :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--ink);
+  font-weight: 650;
+  line-height: var(--lh-140);
+  margin: var(--space-5) 0 var(--space-2);
+}
+.writing-prose h1 {
+  font-size: var(--fs-24);
+}
+.writing-prose h2 {
+  font-size: var(--fs-20);
+}
+.writing-prose h3 {
+  font-size: var(--fs-18);
+}
+.writing-prose > :first-child {
+  margin-top: 0;
+}
+.writing-prose ul,
+.writing-prose ol {
+  padding-inline-start: var(--space-6);
+  margin-block: var(--space-3);
+}
+.writing-prose ul {
+  list-style: disc;
+}
+.writing-prose ol {
+  list-style: decimal;
+}
+.writing-prose li p,
+.writing-prose td p,
+.writing-prose th p {
+  margin: 0;
+}
+.writing-prose blockquote {
+  border-inline-start: 3px solid var(--line-strong);
+  padding-inline-start: var(--space-3);
+  margin-block: var(--space-3);
+}
+.writing-prose pre {
+  background: var(--admin-sidebar);
+  padding: var(--space-3);
+  white-space: pre-wrap;
+}
+.writing-prose a {
+  text-decoration: underline;
+}
+.writing-prose table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-block: var(--space-3);
+}
+.writing-prose :is(td, th) {
+  min-width: 2rem;
+  border: 1px solid var(--line);
+  padding: var(--space-2);
+  vertical-align: top;
+}
+.writing-prose th {
+  background: var(--admin-sidebar);
+}
+.writing-prose .selectedCell {
+  background: var(--wash);
+}
+.writing-original {
+  position: relative;
+  margin-block: var(--space-3);
+}
+.writing-original-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-block-end: var(--space-1);
+  opacity: 0;
+}
+.writing-original:is(:hover, :focus-within, [data-selected], [data-versioned]) .writing-original-actions {
+  opacity: 1;
+}
+.writing-component-version {
+  width: 116px;
+}
+@media (hover: none) {
+  .writing-original-actions {
+    opacity: 1;
+  }
+}
+.writing-image {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.writing-image img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+.writing-prose .ProseMirror-selectednode {
+  outline: 2px solid var(--ink-muted);
+}
+/* ProseMirror's built-in .ProseMirror-hideselection only clears selection background,
+   leaving global ::selection { color: var(--ink) } active and making inverted dark/light
+   controls (like InteractiveView active segments) invisible when an atom block is selected. */
+.ProseMirror-hideselection *::selection,
+.ProseMirror-hideselection *::-moz-selection {
+  color: inherit;
+  background: transparent;
+}
+.writing-menu {
+  min-width: 9rem;
+}
+.writing-artifact {
+  margin-block: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--admin-control-radius);
+}
+body.zen-mode-active .pe-workspace[data-owner] .pe-workspace-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+body.zen-mode-active .pe-chat-column,
+body.zen-mode-active .writing-divider {
+  display: none;
+}
+@container admin-content (min-width: 761px) {
+  .pe-workspace[data-chat-open="false"] .pe-document-scroll {
+    padding-inline: clamp(22px, 5vw, 80px);
+  }
+}
+@container admin-content (max-width: 760px) {
+  .pe-workspace[data-owner][data-chat-open] .pe-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .writing-divider,
+  .pe-workspace[data-mobile-pane="document"] .pe-chat-column {
+    display: none;
+  }
+  .pe-workspace[data-mobile-pane="chat"][data-chat-open="true"] .pe-document {
+    display: none;
+  }
+  .pe-workspace[data-chat-open="false"] .pe-document {
+    display: flex;
+  }
+}
+@media (max-width: 600px) {
+  .writing-saved {
+    display: none;
+  }
+}
+
+.skill-composer {
+  position: relative;
+}
+.writing-skill-chip,
+.skill-manage-link,
+.chat-skill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.writing-skill-chip {
+  font-size: var(--fs-12);
+  color: var(--ink);
+  background: var(--admin-sidebar);
+  border-radius: var(--admin-control-radius);
+  padding: var(--space-1) var(--space-2);
+  margin-bottom: var(--space-1);
+}
+.writing-skill-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.skill-mention-popup {
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 0;
+  bottom: calc(100% + var(--space-2));
+  width: min(600px, calc(100cqi - var(--space-12)));
+  max-height: min(360px, 50dvh);
+  overflow: auto;
+  border: 1px solid var(--admin-glass-border);
+  background: var(--veil-3);
+  backdrop-filter: blur(var(--blur-20)) saturate(1.8);
+  border-radius: var(--r-20);
+  padding: var(--space-1-5);
+  box-shadow:
+    inset 0 1px 0 var(--admin-glass-specular),
+    var(--admin-glass-elev);
+}
+.skill-mention-popup[data-has-preview] {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.85fr) minmax(0, 1.15fr);
+}
+.skill-mention-choices {
+  min-width: 0;
+}
+.skill-mention-description {
+  min-width: 0;
+  max-height: min(340px, 46dvh);
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+.skill-mention-description h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+.skill-mention-description p {
+  margin: 0 0 var(--space-3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink-body);
+  font-size: var(--fs-13);
+  line-height: var(--lh-160);
+}
+.skill-mention-description small {
+  color: var(--ink-muted);
+  font-size: var(--fs-12);
+}
+@container admin-content (max-width: 580px) {
+  .skill-mention-popup {
+    width: 100%;
+  }
+  .skill-mention-popup[data-has-preview] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .skill-mention-description {
+    max-height: 180px;
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+.skill-mention-popup [role="listbox"] {
+  max-height: 220px;
+  overflow-y: auto;
+}
+.skill-mention-popup [role="option"],
+.skill-manage-link {
+  width: 100%;
+  padding: var(--space-2);
+  text-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--admin-control-radius);
+}
+.skill-mention-popup [role="option"]:is(:hover, [aria-selected="true"]) {
+  background: var(--admin-sidebar);
+}
+.skill-manage-link {
+  justify-content: flex-start;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-12);
+}
+.skill-mention-empty {
+  display: block;
+  padding: var(--space-2);
+  color: var(--ink-muted);
+}
+.writing-composer-options {
+  min-width: 0;
+  flex: 1;
+}
+.writing-composer-options .adm-select {
+  width: auto;
+  max-width: min(240px, 100%);
+  min-width: 0;
+}
+.writing-composer-options .adm-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.article-chat-controls .article-send {
+  flex-shrink: 0;
+}
+.article-chat-recovery {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+}
+.article-chat-issue,
+.writing-lock-note {
+  color: var(--ink-muted);
+  font-size: var(--fs-12);
+}
+.writing-locked-fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.chat-turn-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-11);
+  color: var(--ink-muted);
+}
+
+.skill-composer > .writing-skill-chip {
+  margin-bottom: var(--space-2);
+  width: fit-content;
+}
+.skill-composer > .article-chat-input {
+  position: relative;
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-20);
+  background: var(--admin-glass-panel);
+  backdrop-filter: blur(var(--blur-16)) saturate(1.6);
+  box-shadow: var(--admin-glass-card-shadow);
+}
+.writing-composer-options .adm-model-select {
+  max-width: min(280px, 100%);
+}
+
+.pe-reader-preview {
+  flex: 1;
+  min-height: 0;
+}
+.writing-locked-fields[data-preview="true"] {
+  flex: 0 0 auto;
+}
+.pe-preview-title {
+  margin: 0 0 var(--space-6);
+  font-size: var(--fs-24);
+  font-weight: 600;
+  line-height: var(--lh-150);
+}
+
+.writing-document-result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-16);
+  text-align: start;
+  background: var(--admin-glass-panel);
+  box-shadow: var(--admin-glass-card-shadow);
+}
+.writing-document-result:hover {
+  background: var(--wash);
+}
+.writing-document-result > svg {
+  flex: none;
+  color: var(--ink-muted);
+}
+.writing-document-result > span {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.writing-document-result strong {
+  font-size: var(--fs-14);
+  color: var(--ink);
+}
+.writing-document-result small {
+  font-size: var(--fs-12);
+  color: var(--ink-muted);
+}

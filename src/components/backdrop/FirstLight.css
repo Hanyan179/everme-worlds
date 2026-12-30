@@ -1,0 +1,49 @@
+/* The prologue has its own opening light. Keep the normal loader elsewhere. */
+html[data-boot]:has(.App[data-scene="orbital-cosmos"] .opening) #boot {
+  display: none;
+}
+.css-starfield[data-scene="orbital-cosmos"] {
+  background:
+    radial-gradient(ellipse at 66% 36%, #101c33, transparent 48%),
+    linear-gradient(154deg, #040813 12%, #0e182f 49%, #060a14 76%);
+}
+.first-light {
+  position: absolute;
+  width: min(100vh, 102.4vw);
+  height: min(100vh, 102.4vw);
+  top: calc(50% - min(5.54vh, 5.67vw));
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -16.44deg;
+  --twin-blue: #65adff;
+  --twin-gold: #ff9561;
+  --twin-light: #fff6da;
+  --twin-cool-dust: #80bcff;
+  --twin-warm-dust: #ffca98;
+  --twin-warm-edge: #ffd8b5;
+  --twin-cool-edge: #c4e0ff;
+  overflow: visible;
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .first-light {
+    rotate: -29deg;
+  }
+}
+@media (max-aspect-ratio: 2 / 3) {
+  .first-light {
+    rotate: -44deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .everme-world-stage[data-first-light] {
+    animation: opening-overlap var(--dur-300) var(--easing-out) both;
+  }
+}
+@keyframes opening-overlap {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

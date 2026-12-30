@@ -1,0 +1,403 @@
+/* The landscape HUD leaves the tab order as the two cameras overlap.
+   A long flight or dive can be held before the next location opens. */
+.migration-pause {
+  position: fixed;
+  z-index: var(--z-chrome);
+  bottom: max(var(--space-6), env(safe-area-inset-bottom));
+  right: max(var(--space-6), env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 46px;
+  min-width: 46px;
+  padding: var(--space-1);
+  color: #fffef4;
+  background: rgb(8 22 37 / 54%);
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: var(--r-full);
+  box-shadow: 0 3px 20px #06192924;
+  font: var(--fs-13) var(--sans);
+  cursor: pointer;
+}
+.migration-pause[data-stopped] {
+  padding-right: var(--space-4);
+}
+.migration-pause span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+}
+.migration-pause svg {
+  grid-area: 1 / 1;
+}
+.migration-pause svg:first-child {
+  width: 100%;
+  height: 100%;
+  stroke: #ffedc6;
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  fill: none;
+  transform: rotate(-90deg);
+}
+.migration-pause:is(:hover, :focus-visible) {
+  background: rgb(12 28 46 / 84%);
+}
+.migration-pause:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+body:has(.migration-pause:not([data-ocean][data-stopped])) .earth-landscape .walk-control,
+body:has(.scene-reading, dialog[open], .snav.is-menu, .snav.is-more) .migration-pause {
+  visibility: hidden;
+}
+
+/* Close positions for readers without a hardware graphics context. */
+.season-still {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.season-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.season-still::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--world-surface-strong), transparent 29%, transparent 84%, rgb(5 15 24 / 35%));
+}
+
+/* The pause control lives outside the fading landscape. An in-between
+   stop can finish just this passage and leave the next collection open. */
+@media (prefers-reduced-motion: no-preference) {
+  html .main-content-container > main .earth-landscape:has(.landscape-controls[data-playing]) {
+    opacity: 0;
+    transition-duration: var(--dur-300);
+  }
+}
+.season-landing {
+  display: none;
+  box-sizing: border-box;
+  position: fixed;
+  left: max(22px, env(safe-area-inset-left));
+  bottom: max(var(--space-6), env(safe-area-inset-bottom));
+  z-index: var(--z-chrome);
+  min-height: 46px;
+  max-width: calc(100vw - 190px);
+  padding: 8px 14px 8px 18px;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font: 500 14px/1.45 var(--sans);
+  border-radius: 23px;
+  color: #fffef4;
+  background: rgb(8 22 37 / 60%);
+  border: 1px solid rgb(255 255 255 / 28%);
+  backdrop-filter: blur(14px);
+}
+html[data-passage='travel'] body:not(:has(.scene-reading, dialog[open], .snav.is-menu, .snav.is-more)) .season-landing {
+  display: inline-flex;
+}
+.season-landing svg {
+  flex: none;
+}
+.season-landing:is(:focus-visible, :hover) {
+  background: rgb(8 22 37 / 82%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .season-landing {
+    animation: landscape-arrive 0.36s 0.72s both;
+  }
+  .season-landing[data-paused] {
+    animation-delay: 0s;
+  }
+}
+@media (max-aspect-ratio: 47/50), (max-width: 735px) {
+  html:not([data-passage='travel']) body:has(.reading-bar) .migration-pause[data-season][data-stopped] {
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 82px);
+    right: var(--edge, 18px);
+  }
+}
+
+/* The route and the reading bar do different jobs. Leave the middle
+   clear for a note, and the two hands free to steer or pause. */
+.earth-landscape .sea-voyage,
+.migration-pause[data-ocean] {
+  box-sizing: border-box;
+  gap: 8px;
+  padding: 5px 17px 5px 6px;
+  background: linear-gradient(105deg, rgb(11 40 50 / 72%), rgb(5 19 33 / 59%));
+  border: 1px solid rgb(221 241 253 / 24%);
+  backdrop-filter: blur(17px) saturate(1.15);
+  color: #fffcf1;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 7%),
+    0 5px 20px rgb(0 7 22 / 14%);
+  border-radius: 32px;
+  font: 500 14px/1.36 var(--sans);
+  letter-spacing: 0.025em;
+}
+.earth-landscape .sea-voyage {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--bottom);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding-left: 17px;
+  cursor: pointer;
+}
+.earth-landscape .sea-voyage svg,
+.harbor-ride .moor-land svg {
+  color: #ffe2ad;
+  fill: currentColor;
+  flex: none;
+}
+.migration-pause[data-ocean] small {
+  font: inherit;
+}
+.migration-pause[data-ocean] circle {
+  stroke: #a2e9e9;
+}
+.earth-landscape .sea-voyage:is(:hover, :focus-visible),
+.migration-pause[data-ocean]:is(:hover, :focus-visible) {
+  background: rgb(9 27 42 / 87%);
+  border-color: rgb(253 253 250 / 47%);
+}
+.earth-landscape .sea-voyage:focus-visible {
+  outline: 2px solid var(--earth-text-primary);
+  outline-offset: 4px;
+}
+.earth-landscape:has(.scene-reading, dialog[open]) .sea-voyage,
+.earth-landscape[data-quiet='true'] .sea-voyage,
+.harbor-ride[data-cruise] .oar-row,
+.harbor-ride[data-cruise='playing'] .moor-back {
+  visibility: hidden;
+  pointer-events: none;
+}
+.migration-pause[data-ocean] {
+  left: clamp(22px, 5.5vw, 104px);
+  bottom: max(4.7svh, var(--space-7));
+  right: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .migration-pause[data-ocean] small {
+    animation: landscape-arrive 0.36s both;
+  }
+}
+@media (max-width: 767px), (max-aspect-ratio: 47/50), (max-height: 565px) {
+  .earth-landscape .sea-voyage,
+  .migration-pause[data-ocean] {
+    left: 14px;
+    bottom: max(17px, env(safe-area-inset-bottom));
+    padding: 4px 12px;
+    max-width: 44vw;
+    font-size: 13px;
+  }
+  body:has(.reading-bar) .earth-landscape .sea-voyage,
+  html:not([data-passage='travel']) body:has(.reading-bar) .migration-pause[data-ocean] {
+    bottom: calc(max(17px, env(safe-area-inset-bottom)) + 76px);
+  }
+}
+
+.season-landing[data-ocean] {
+  right: max(14px, env(safe-area-inset-right));
+  left: auto;
+  bottom: max(4.7svh, var(--space-7));
+  max-width: min(54vw, calc(100vw - 163px));
+  font-size: 13px;
+}
+@media (max-width: 735px), (max-aspect-ratio: 47/50) {
+  .migration-pause[data-ocean] {
+    padding: 4px 12px 4px 5px;
+  }
+  .earth-landscape .sea-voyage,
+  .migration-pause[data-ocean] {
+    max-width: min(41vw, calc(100vw - 203px));
+    letter-spacing: normal;
+  }
+  .migration-pause[data-ocean] span {
+    flex: none;
+    width: 32px;
+    height: 32px;
+  }
+  .season-landing[data-ocean] {
+    bottom: max(17px, env(safe-area-inset-bottom));
+    padding: 5px 10px;
+  }
+}
+
+/* Longer flight labels need their own line above the range input. */
+@media (max-width: 520px) and (min-height: 490px) {
+  .earth-landscape[data-place='prairie']:is(:lang(en), :lang(ko)) .landscape-controls #landscape-title {
+    bottom: calc(var(--bottom) + 149px);
+    max-width: 79vw;
+    text-shadow: 0 1px 5px #08172e;
+  }
+  .earth-landscape[data-place='prairie']:is(:lang(en), :lang(ko))
+    .landscape-controls:has(.reading-bar)
+    #landscape-title {
+    bottom: calc(var(--bottom) + 176px);
+  }
+  .earth-landscape[data-place='prairie']:is(:lang(en), :lang(ko)) .landscape-controls .open-journey {
+    width: 44px;
+    justify-content: center;
+  }
+  .earth-landscape[data-place='prairie']:is(:lang(en), :lang(ko)) .open-journey svg {
+    display: block;
+  }
+  .earth-landscape[data-place='prairie']:is(:lang(en), :lang(ko)) .open-journey span {
+    display: none;
+  }
+}
+@media (max-height: 490px) and (min-width: 736px) {
+  .earth-landscape[data-look='look-daybreak'] .landscape-caption #landscape-title:lang(ko) {
+    writing-mode: horizontal-tb;
+    max-width: 23vw;
+    top: auto;
+    bottom: calc(var(--bottom) + 52px);
+    font-size: 16px;
+    letter-spacing: 0;
+    word-break: keep-all;
+  }
+}
+@media (max-height: 490px) and (max-width: 735px) {
+  .earth-landscape[data-place='prairie']:has(.reading-bar) .landscape-caption #landscape-title {
+    inset: 0 auto auto 0;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 736px) and (max-width: 960px) {
+  .earth-landscape[data-place='prairie'] .walk-control .well-trip,
+  .earth-landscape[data-place='prairie'] .walk-control input {
+    max-width: clamp(84px, calc(28vw - 122px), 120px);
+    letter-spacing: normal;
+    gap: 4px;
+  }
+}
+.earth-landscape[data-look='look-daybreak'] .walk-control {
+  text-shadow:
+    0 1px 3px #0d2539,
+    0 1px 9px #05172a;
+}
+
+/* A single optional encounter appears only while the subject is close.
+   It stops the route at the current pose. It never opens a content card. */
+.sea-detour {
+  position: fixed;
+  z-index: var(--z-chrome);
+  bottom: max(4.7svh, var(--space-7));
+  right: clamp(22px, 5.5vw, 104px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border: 1px solid rgb(231 246 255 / 22%);
+  border-radius: 24px;
+  min-height: 46px;
+  color: #fffef1;
+  background: rgb(7 27 41 / 52%);
+  backdrop-filter: blur(13px);
+  font: 500 14px/1.45 var(--sans);
+  cursor: pointer;
+}
+.sea-detour svg {
+  flex: none;
+}
+.sea-detour:is(:hover, :focus-visible) {
+  background: rgb(7 27 41 / 79%);
+  border-color: rgb(242 250 255 / 59%);
+}
+body:has(.scene-reading, dialog[open], .snav.is-menu, .snav.is-more) .sea-detour,
+html[data-passage='travel'] .sea-detour {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sea-detour {
+    animation: landscape-arrive 0.28s 0.14s both;
+  }
+}
+@media (max-aspect-ratio: 47/50), (max-width: 767px), (max-height: 565px) {
+  .sea-detour {
+    right: 14px;
+    max-width: min(48vw, calc(100vw - 177px));
+    bottom: max(17px, env(safe-area-inset-bottom));
+    font-size: 13px;
+    padding: 5px 10px;
+    gap: 6px;
+    text-wrap: balance;
+  }
+}
+
+/* A single discreet title remains tappable beside the running camera.
+   The regular reader reappears at the position that prompted the tap. */
+.season-reading {
+  position: fixed;
+  z-index: var(--z-chrome);
+  bottom: max(var(--space-6), env(safe-area-inset-bottom));
+  left: max(var(--space-6), env(safe-area-inset-left));
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(22rem, calc(100vw - 126px));
+  min-height: 50px;
+  padding: 9px 15px;
+  border: 1px solid rgb(246 249 234 / 30%);
+  border-radius: 17px;
+  background: linear-gradient(117deg, #142c37b8, #091a24a3);
+  color: #fffefa;
+  box-shadow: 0 5px 20px #06192926;
+  backdrop-filter: blur(14px);
+  text-align: left;
+  cursor: pointer;
+}
+.season-reading span {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.season-reading svg {
+  color: #ffdf9f;
+  flex: none;
+}
+.season-reading small,
+.season-reading strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.season-reading small {
+  font: 500 12px/1.22 var(--sans);
+  color: #ffe8b6;
+}
+.season-reading strong {
+  font: 500 15px/1.41 var(--serif);
+}
+.season-reading:is(:hover, :focus-visible) {
+  background: #112634e3;
+  border-color: #ffeeccac;
+}
+.season-reading:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+body:has(.scene-reading, dialog[open], .snav.is-menu, .snav.is-more, .season-landing) .season-reading,
+html:is([data-passage='travel'], [data-passage='prepare']) .season-reading {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .season-reading {
+    animation: landscape-arrive 0.34s both;
+  }
+}

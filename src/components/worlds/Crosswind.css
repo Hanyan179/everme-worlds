@@ -1,0 +1,117 @@
+/* The cover, title strip, margins and the paper stub share two printing inks. */
+.earth-landscape[data-look="look-crosswind"] {
+  --comic-paper: #fff9e9;
+  --comic-ink: #101820;
+  --comic-red: #c53223;
+  --chapter-color: #a32519;
+  --note-ink: var(--comic-ink);
+  --note-body: #25292f;
+  --note-muted: #393834;
+  --note-line: rgb(16 24 32 / 18%);
+  --note-soft: rgb(16 24 32 / 7%);
+  --note-glass: var(--comic-paper);
+  --note-border: var(--comic-ink);
+  --note-shadow: 5px 5px 0 var(--comic-ink);
+}
+.earth-landscape[data-look="look-crosswind"][data-quiet="false"] {
+  background: linear-gradient(0deg, rgb(9 16 25 / 94%), rgb(9 16 25 / 68%) 9%, transparent 23%);
+}
+.earth-landscape[data-look="look-crosswind"] .landscape-caption .world-breadcrumb {
+  color: var(--comic-ink);
+  font-weight: 600;
+  text-shadow: none;
+  isolation: isolate;
+}
+.earth-landscape[data-look="look-crosswind"] .world-breadcrumb::before {
+  content: "";
+  position: absolute;
+  inset: 8% -12%;
+  background: var(--comic-paper);
+  border: 1px solid currentColor;
+  box-shadow: 2px 2px 0 var(--comic-ink);
+  transform: skewX(-9deg);
+  z-index: -1;
+}
+.earth-landscape[data-look="look-crosswind"] .world-breadcrumb:hover {
+  color: var(--chapter-color);
+}
+.earth-landscape[data-place="coast"][data-look="look-crosswind"] .landscape-caption h1 {
+  inset: clamp(115px, 18svh, 204px) clamp(22px, 3.6vw, 84px) auto auto;
+  background: var(--comic-paper);
+  border: 2px solid var(--comic-ink);
+  box-shadow: 3px 4px 0 var(--comic-ink);
+  text-shadow: none;
+  font: 700 clamp(22px, 4.14svh, 44px)/1.05 var(--serif);
+  color: var(--comic-ink);
+  letter-spacing: var(--ls-12);
+  white-space: nowrap;
+  padding: .4em .25em .21em;
+  writing-mode: vertical-rl;
+  max-width: none;
+}
+.earth-landscape[data-look="look-crosswind"] .landscape-caption h1::after {
+  content: "";
+  display: inline-block;
+  inline-size: .85em;
+  block-size: .86em;
+  margin-inline-start: .21em;
+  background:
+    linear-gradient(-19deg, transparent 37%, var(--comic-paper) 39% 41%, transparent 43%),
+    radial-gradient(circle at 48% 40%, var(--comic-paper) 0 16%, transparent 19%),
+    var(--comic-red);
+}
+.earth-landscape[data-place="coast"][data-look="look-crosswind"] .landscape-caption h1:lang(en) {
+  font: 700 clamp(18px, 3.28svh, 33px)/1.05 var(--sans);
+  letter-spacing: var(--ls-2);
+  padding-block: .28em;
+}
+.earth-landscape[data-look="look-crosswind"] .collection[data-active]::before {
+  background: linear-gradient(90deg, rgb(11 18 25 / 47%), transparent 67%);
+}
+.earth-landscape[data-look="look-crosswind"] :is(.scene-note.dw-root, dialog.collection-sheet) {
+  border-radius: 0;
+  border-width: 2px;
+  background:
+    radial-gradient(circle, rgb(26 28 31 / 6%) 13%, transparent 17%) 0 0 / 4px 4px,
+    var(--comic-paper);
+  backdrop-filter: none;
+}
+.earth-landscape[data-look="look-crosswind"] :is(.scene-note, .collection-sheet) button:not(.collection-row) {
+  border-radius: 0;
+}
+.earth-landscape[data-look="look-crosswind"] .collection .scene-note-content footer .collection-source {
+  border-radius: 0;
+  background: var(--chapter-color);
+  color: var(--comic-paper);
+  box-shadow: none;
+}
+.earth-landscape[data-look="look-crosswind"] :is(.walk-control, .open-journey, .collection-index) {
+  color: var(--comic-paper);
+  text-shadow: 0 1px 4px var(--comic-ink);
+}
+.earth-landscape[data-look="look-crosswind"] .collection-target .cue-caption {
+  background: var(--comic-ink);
+  border-radius: 0;
+  color: var(--comic-paper);
+}
+@media (max-aspect-ratio: 47 / 50) {
+  .earth-landscape[data-look="look-crosswind"][data-quiet="false"] {
+    background: linear-gradient(0deg, rgb(9 16 25 / 96%), rgb(9 16 25 / 67%) 11%, transparent 24%);
+  }
+  .earth-landscape[data-place="coast"][data-look="look-crosswind"] .landscape-caption h1 {
+    top: max(94px, 13svh);
+    font-size: clamp(18px, 5.6vw, 32px);
+  }
+  .earth-landscape[data-look="look-crosswind"] .collection[data-active]::before {
+    background: linear-gradient(0deg, rgb(11 18 25 / 54%), transparent 54%);
+  }
+}
+@media (max-height: 550px) {
+  .earth-landscape[data-place="coast"][data-look="look-crosswind"] .landscape-caption h1 {
+    top: 92px;
+    font-size: var(--fs-18);
+  }
+  .earth-landscape[data-place="coast"][data-look="look-crosswind"] .landscape-caption h1:lang(en) {
+    font-size: var(--fs-14);
+  }
+}

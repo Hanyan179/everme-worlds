@@ -1,0 +1,14 @@
+{
+  "label": "출처",
+  "unknown": "미지정",
+  "url": "원문 링크 (선택)",
+  "showUrl": "방문자에게 원문 링크 표시",
+  "platform": {
+    "site": "이 사이트",
+    "x": "X",
+    "feishu": "페이슈",
+    "douyin": "더우인",
+    "xiaohongshu": "샤오홍슈",
+    "other": "기타"
+  }
+}

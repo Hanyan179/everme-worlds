@@ -1,0 +1,4 @@
+interface:
+  display_name: "Everme · X 私有同步"
+  short_description: "把本人发布的 X 帖子和文章按来源同步到 Everme 私有草稿"
+  default_prompt: "使用 $everme-x-sync 将我的 X 动态和文章同步到 Everme，仅保存为私人内容。"

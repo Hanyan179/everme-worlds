@@ -1,0 +1,103 @@
+{
+  "settings": {
+    "title": "站台設定",
+    "latin": "Site",
+    "identityHead": "網站資訊",
+    "localesHead": "網站語言",
+    "pagesHead": "欄目管理",
+    "saved": "網站設定已儲存",
+    "invalid": "請先檢查標示的欄位再儲存",
+    "descriptionsHead": "欄目名稱與簡介",
+    "confirmTitle": "變更預設語言？",
+    "confirmDesc": "預設語言將從{{from}}改為{{to}}。{{host}}/blog 等無語言前綴的連結將顯示{{to}}。原{{from}}頁面將使用 /{{fromPrefix}}/，原 /{{toPrefix}}/ 連結將重新導向無前綴網址。",
+    "confirmOk": "確認並儲存",
+    "cancel": "取消",
+    "displayName": "顯示名稱",
+    "summary": "簡介",
+    "englishName": "英文顯示名稱",
+    "editEntries": "維護{{name}}內容",
+    "area": "設定分區",
+    "overview": "設定概覽",
+    "section": "選擇欄目",
+    "enabled": "已啟用欄目",
+    "openLocales": "已啟用語言",
+    "changes": "待儲存修改",
+    "pending": "{{count}} 個分區有修改",
+    "draft": "未儲存",
+    "legacy": "舊版草稿已保留，不隨本次設定提交。",
+    "clean": "設定已儲存"
+  },
+  "descriptions": {
+    "home": "首頁",
+    "aboutLead": "個人導覽簡介",
+    "notes": "文件",
+    "moments": "動態紀錄",
+    "works": "產品",
+    "collection": "收藏",
+    "about": "關於我",
+    "setup": "資源庫",
+    "log": "網站歷程",
+    "messages": "留言板",
+    "photos": "文件圖片",
+    "friends": "友情連結",
+    "colophon": "關於本站",
+    "filled": "寫了 {{count}} 頁",
+    "chronicle": "紀事"
+  },
+  "lang": {
+    "defaultLabel": "預設語系",
+    "othersLabel": "附加語言"
+  },
+  "identity": {
+    "name": "網站名稱",
+    "author": "作者",
+    "authorHint": "預設使用網站名稱",
+    "url": "網址",
+    "description": "網站簡介",
+    "email": "公開信箱",
+    "github": "GitHub 帳號名",
+    "optional": "選填",
+    "shareCard": "分享卡片預覽",
+    "launchPad": "地圖參考座標",
+    "launchPadHint": "地理視覺化的參考座標，公開精度為小數一位。",
+    "lat": "緯度",
+    "lon": "經度",
+    "locate": "用目前的位置",
+    "locating": "定位中…",
+    "locateFailed": "拿不到位置（瀏覽器沒給權限，或這個網址不是 https）。手動填經緯度也一樣",
+    "errors": {
+      "nameRequired": "站名不能是空的",
+      "nameTooLong": "站名最多 {{max}} 個字",
+      "authorTooLong": "作者名最多 {{max}} 個字",
+      "descriptionTooLong": "介紹最多 {{max}} 個字",
+      "email": "信箱的格式不對",
+      "github": "GitHub 帳號名只能有英數字與連字號，最多 39 個字",
+      "launchPad": "緯度要在 -{{max}}～{{max}} 之間，經度在 -180～180 之間"
+    }
+  },
+  "pages": {
+    "groupContent": "內容展示",
+    "groupProfile": "個人站欄目",
+    "groupSite": "網站與互動",
+    "desc": {
+      "moments": "短篇文字與日常觀察",
+      "works": "產品與互動作品",
+      "collection": "閱讀、影視與音樂收藏",
+      "setup": "閱讀資料、推薦網站與外部資源",
+      "log": "依日期整理重要事件",
+      "messages": "訪客留言與回覆",
+      "photos": "已發布文件的配圖",
+      "friends": "推薦網站與友鏈申請",
+      "colophon": "網站說明與常見問題"
+    }
+  },
+  "sky": {
+    "preview": "預覽",
+    "standby": "預覽",
+    "yourHome": "你的首頁",
+    "note": "訪客可瀏覽啟用的欄目。文章與關於頁一律開放。",
+    "menuAbout": "關於",
+    "menuMore": "更多",
+    "off": "關"
+  }
+}

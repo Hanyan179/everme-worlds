@@ -1,0 +1,46 @@
+{
+  "title": "대시보드",
+  "writeThought": "게시물 작성",
+  "writePost": "새 글 쓰기",
+  "go": {
+    "review": "검토하기 →",
+    "look": "보기 →",
+    "continue": "이어 쓰기 →",
+    "list": "목록 보기 →"
+  },
+  "todo": {
+    "heading": "처리할 항목",
+    "headingCount": "처리할 일 · {{count}}건",
+    "loading": "처리할 일을 확인하는 중",
+    "empty": "대기 항목이 없습니다",
+    "comments": "승인 대기 댓글",
+    "newestCommentOnPost": "최신 댓글: {{author}}, 〈{{title}}〉",
+    "newestCommentElsewhere": "최신 댓글: {{author}}, 단상 또는 방명록",
+    "friends": "링크 요청",
+    "newestFriend": "최신 신청: 〈{{name}}〉, {{date}} 접수",
+    "drafts": "문서 초안",
+    "stalestDraft": "가장 오래된 업데이트 · {{date}} · {{title}}",
+    "gaps": "번역 대기",
+    "gapsDetail": "누락: EN {{en}} · JA {{ja}} · KO {{ko}} (간체 중국어는 번체에서 변환하므로 제외)"
+  },
+  "tiles": {
+    "label": "사이트 숫자",
+    "posts": "글",
+    "postsSub": "발행됨 · 임시 글 {{drafts}}",
+    "postsSubScheduled": "발행됨 · 임시 글 {{drafts}} · 다음 예약 {{when}}",
+    "recent": "최근 30일",
+    "recentSub": "새로 쓴 글",
+    "comments": "댓글",
+    "commentsSub": "최근 7일 · 검토 대기 {{pending}}",
+    "views": "조회수",
+    "viewsSub": "전체 글 합계"
+  },
+  "recent": {
+    "heading": "최근 편집",
+    "all": "모든 문서",
+    "allLabel": "모든 문서 보기",
+    "empty": "문서가 없습니다",
+    "meta": "글 · {{category}} · {{when}}",
+    "uncategorized": "미분류"
+  }
+}

@@ -1,0 +1,410 @@
+/* Everme 產品、資源庫與文檔圖片共用外框（無底色卡片，純宋體與 1px 細線） */
+
+.profile-public {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin-inline: max(var(--space-6), calc(50% - 540px)) auto;
+  padding: var(--page-top) var(--space-6) calc(var(--page-bottom) + var(--space-12));
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  font-family: var(--serif);
+  color: var(--ink);
+  transition: opacity var(--dur-250) ease;
+}
+
+.profile-public::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--world-hero-scrim);
+  pointer-events: none;
+}
+
+.profile-public.is-leaving {
+  opacity: 0;
+}
+
+.profile-page-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 44rem;
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-7);
+  border-bottom: 1px solid var(--line);
+}
+
+.ev-realm-kicker {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  line-height: var(--lh-120);
+  letter-spacing: var(--ls-18);
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.ev-realm-dot {
+  width: var(--space-3-5);
+  height: 1px;
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+  flex-shrink: 0;
+}
+
+.profile-page-titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3-5);
+}
+
+.profile-page-head h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: var(--lh-110);
+  letter-spacing: var(--ls-n2);
+  color: var(--ink);
+  text-shadow: 0 2px 18px var(--black-50);
+}
+
+.profile-page-latin {
+  font-family: var(--latin-display);
+  font-size: var(--fs-24);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.profile-page-head > p:not(.ev-realm-kicker) {
+  margin: 0;
+  font-size: var(--fs-16);
+  line-height: var(--lh-170);
+  color: var(--ink-muted);
+  text-shadow: 0 1px 12px var(--black-50);
+}
+
+/* ── 分類篩選列（資源庫 / 產品類型）──────────────────────────────────────── */
+.ev-showcase-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2-5) var(--space-6);
+  font-size: var(--fs-13);
+  color: var(--ink-muted);
+}
+
+.ev-showcase-filters button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: color var(--dur-200) ease;
+}
+
+.ev-showcase-filters button:focus-visible {
+  outline: 1px solid var(--ink-muted);
+  outline-offset: 3px;
+}
+
+.ev-showcase-filters button::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-round);
+  transition:
+    background-color var(--dur-200) ease,
+    border-color var(--dur-200) ease;
+}
+
+.ev-showcase-filters button:hover,
+.ev-showcase-filters button.is-on {
+  color: var(--ink);
+}
+
+.ev-showcase-filters button.is-on::before {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.ev-showcase-filters em {
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  font-style: normal;
+  color: var(--ink-subtle);
+}
+
+/* ── 條目索引列表（編號 + 類型標記 + 標題 + 摘要）──────────────────────── */
+.profile-public-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-public-list article {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  column-gap: var(--space-5);
+  align-items: baseline;
+  padding: var(--space-6) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: var(--space-24);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: background-image var(--dur-200) ease;
+}
+
+.profile-public-list article:hover {
+  background: var(--corner-frame);
+}
+
+.ev-item-num {
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-8);
+  color: var(--ink-subtle);
+  transition: color var(--dur-200) ease;
+}
+
+.profile-public-list article:hover .ev-item-num {
+  color: var(--signal);
+}
+
+.ev-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.profile-public-list small {
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-8);
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.profile-public-list h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 600;
+  line-height: var(--lh-130);
+  color: var(--ink);
+}
+
+.profile-public-list h2 button {
+  all: unset;
+  cursor: pointer;
+}
+
+.profile-public-list h2 a,
+.profile-public-list h2 button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--ink);
+  transition: color var(--dur-200) ease;
+}
+
+.profile-public-list h2 a:hover,
+.profile-public-list h2 button:hover {
+  color: var(--signal);
+}
+
+.profile-public-list p {
+  margin: 0;
+  max-width: 44em;
+  font-size: var(--fs-16);
+  line-height: var(--lh-185);
+  color: var(--ink-body);
+  white-space: pre-line;
+  text-shadow: 0 1px 12px var(--black-50);
+}
+
+/* ── 空狀態陪伴提示 ──────────────────────────────────────────────────────── */
+.ev-showcase-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-7);
+  background: var(--corner-frame);
+}
+
+.ev-showcase-empty-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.ev-showcase-empty-copy b {
+  font-size: var(--fs-18);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ev-showcase-empty-copy p {
+  margin: 0;
+  font-size: var(--fs-14);
+  line-height: var(--lh-170);
+  color: var(--ink-muted);
+}
+
+/* ── 外鏈與分頁導覽 ──────────────────────────────────────────────────────── */
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-6);
+  color: var(--ink-muted);
+}
+
+.profile-links a,
+.profile-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  color: var(--ink);
+  transition: color var(--dur-200) ease;
+}
+
+.profile-links button {
+  all: unset;
+  cursor: pointer;
+}
+
+.profile-links button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.profile-links a:hover,
+.profile-links button:not(:disabled):hover {
+  color: var(--signal);
+}
+
+/* ── 產品詳情頁 ──────────────────────────────────────────────────────────── */
+.ev-back-link {
+  align-self: flex-start;
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-8);
+  color: var(--ink-muted);
+  transition: color var(--dur-200) ease;
+}
+
+.ev-back-link:hover {
+  color: var(--signal);
+}
+
+.product-detail section,
+.product-detail .profile-links {
+  margin-top: var(--space-4);
+}
+
+.ev-related-docs {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ev-related-docs h2 {
+  margin: 0;
+  font-size: var(--fs-20);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ev-related-docs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ev-related-docs a {
+  color: var(--ink-body);
+  transition: color var(--dur-200) ease;
+}
+
+.ev-related-docs a:hover {
+  color: var(--signal);
+}
+
+.product-detail .article-content {
+  overflow-wrap: anywhere;
+}
+
+.product-detail .article-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .profile-public {
+    margin-inline: 0;
+    padding: var(--page-top) var(--space-5) var(--page-bottom);
+    gap: var(--space-8);
+  }
+
+  .profile-public-list article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-5) 0;
+  }
+}
+
+.shelf-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin-top: var(--space-3);
+}
+.shelf-links a {
+  display: inline-flex;
+  gap: var(--space-2);
+  min-height: 44px;
+  align-items: center;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  font: var(--fs-13) var(--sans);
+}
+.shelf-links a:is(:hover, :focus-visible) {
+  border-color: currentColor;
+}
+.shelf-links a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: var(--space-1);
+}
+@media (max-width: 470px) {
+  .profile-library .ev-showcase-empty {
+    padding-inline: var(--space-2);
+    gap: var(--space-2);
+    align-items: flex-start;
+  }
+  .shelf-links {
+    gap: 0 var(--space-3);
+  }
+}

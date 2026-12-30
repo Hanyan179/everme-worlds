@@ -1,0 +1,34 @@
+{
+  "title": "个人站内容",
+  "meta": "维护个人介绍、产品、观点选编和阅读资源。",
+  "sectionLabel": "页面内容",
+  "tab": {
+    "about": "关于我",
+    "products": "产品",
+    "perspectives": "观点选编",
+    "library": "资源库",
+    "worlds": "空间"
+  },
+  "localeName": {
+    "zh-TW": "繁中",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어",
+    "zh-CN": "简中"
+  },
+  "whichLocale": "编辑语言",
+  "required": "{{lang}}必填",
+  "fallsBack": "留空则显示{{lang}}",
+  "staleCount": "{{count}} 句可能过期",
+  "stale": "{{lang}}原文已更新，译文待复核",
+  "markSynced": "已核对",
+  "moveUp": "{{name}}上移",
+  "moveDown": "{{name}}下移",
+  "remove": "删除{{name}}",
+  "unsaved": "尚未保存",
+  "inSync": "已保存",
+  "projectDocuments": "项目文档",
+  "editSectionCopy": "栏目设置",
+  "privateSaved": "仅自己可见，未改变访客视角",
+  "visitorSaved": "与访客选编一致"
+}

@@ -1,0 +1,147 @@
+.personal-page > section.project-evidence {
+  white-space: normal;
+}
+.personal-page > section.project-evidence[data-filtered="true"] {
+  min-height: min(60svh, 46rem);
+}
+.project-evidence h3 {
+  scroll-margin-block-start: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.project-evidence h3:focus {
+  outline: none;
+}
+.project-evidence :is(select,input,button,summary,output,.evidence-link) {
+  font: var(--fs-13) / var(--lh-150) var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-body);
+}
+.project-evidence output {
+  color: var(--ink-muted);
+}
+.project-evidence :is(select,input,button) {
+  border: none;
+  padding: 0;
+  min-width: 0;
+  min-height: 42px;
+  background: transparent;
+}
+.project-evidence :is(summary,button,select,.evidence-link) {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.project-evidence :is(select,input,button,summary,.evidence-link):focus-visible {
+  outline: 2px solid #935526;
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.project-evidence button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.evidence-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-1);
+  border-block: 1px solid var(--line);
+}
+.evidence-filters > label {
+  display: flex;
+  flex: 1 1 10rem;
+  gap: var(--space-2);
+  min-width: 0;
+  align-items: center;
+  color: var(--ink-muted);
+}
+.evidence-filters input {
+  flex: 1;
+}
+.evidence-filters select {
+  max-width: 100%;
+}
+.evidence-filters input::placeholder {
+  color: var(--ink-muted);
+}
+.project-evidence :is(.evidence-link, .evidence-note summary, .evidence-next, .evidence-pages, .evidence-pages button) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+.evidence-pages {
+  justify-content: space-between;
+  width: 100%;
+  padding-block: var(--space-1);
+}
+.evidence-pages button {
+  justify-content: center;
+  min-width: 42px;
+}
+.evidence-pages select {
+  padding: 0 var(--space-1);
+  text-align: center;
+}
+.evidence-pages + .personal-steps {
+  margin-top: 0;
+}
+.project-evidence :is(.evidence-note summary,.evidence-link,.evidence-next) {
+  min-height: 36px;
+  color: #885022;
+}
+.evidence-note summary::-webkit-details-marker {
+  display: none;
+}
+.evidence-note summary svg {
+  transition: transform var(--dur-200) var(--easing-out);
+}
+.evidence-note[open] summary svg {
+  transform: rotate(180deg);
+}
+.evidence-note small {
+  border-inline-start: 1px solid var(--line-strong);
+  padding-inline-start: var(--space-3);
+  margin-block: var(--space-2);
+  white-space: pre-wrap;
+}
+.evidence-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+.evidence-link > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.personal-steps .evidence-link {
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--space-1);
+}
+.evidence-link svg {
+  flex-shrink: 0;
+}
+.evidence-link {
+  max-width: 100%;
+}
+.project-evidence .evidence-next {
+  min-height: 44px;
+  padding-inline-start: var(--space-3);
+  margin-left: auto;
+  display: flex;
+}
+.project-evidence :is(.evidence-link,summary,button:not(:disabled)):hover {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+@media (pointer:coarse) {
+  .project-evidence :is(input, select) {
+    font-size: var(--fs-16);
+  }
+  .project-evidence :is(.evidence-link,summary) {
+    min-height: 44px;
+  }
+}

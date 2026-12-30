@@ -1,0 +1,14 @@
+{
+  "label": "Source",
+  "unknown": "Unspecified",
+  "url": "Original URL (optional)",
+  "showUrl": "Show original link to visitors",
+  "platform": {
+    "site": "This site",
+    "x": "X",
+    "feishu": "Feishu",
+    "douyin": "Douyin",
+    "xiaohongshu": "RedNote",
+    "other": "Other"
+  }
+}

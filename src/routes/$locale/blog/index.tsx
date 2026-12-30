@@ -1,0 +1,20 @@
+import { createFileRoute, notFound } from '@tanstack/react-router';
+import { defaultLocale } from '@/lib/locales';
+import { localePagePrefixed, localeWrap } from '@/i18n/localePage';
+import Notes from '@/components/blog/Notes';
+import { prefetchDocumentPages } from '@/data/blogList';
+import { localeFromPrefix } from '@/i18n/start-i18n';
+
+export const Route = createFileRoute('/$locale/blog/')({
+  ...localePagePrefixed('blog'),
+  component: localeWrap(Notes),
+  // 覆蓋 localePagePrefixed 的守門 loader:保留前綴驗證,再預取「該語系」的首屏資料
+  // (兩個 API 都吃 lang;不帶會 SSR 出 zh-TW 內容到 /en/blog 之類的頁面)。
+  // 分類跟著預取的理由見 routes/blog/index.tsx。這裡用 params 推出的 locale，跟元件端
+  // useLocale() 同值，key 才對得上。
+  loader: async ({ context, params, location }) => {
+    const locale = localeFromPrefix(params.locale);
+    if (!locale || locale === defaultLocale()) throw notFound();
+    await prefetchDocumentPages(context.queryClient, locale, location.search);
+  },
+});

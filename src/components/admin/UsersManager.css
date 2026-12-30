@@ -1,0 +1,181 @@
+.adm-main > .adm-access {
+  max-width: 1460px;
+  gap: var(--space-5);
+}
+.access-session,
+.access-session dl,
+.access-heading,
+.access-user,
+.adm-access h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.access-user {
+  min-width: 0;
+}
+.access-user strong {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.access-session,
+.access-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.access-heading {
+  gap: var(--space-4);
+}
+.access-session dl {
+  gap: var(--space-12);
+  margin: 0;
+}
+.access-user > div,
+.access-session dl > div {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+.access-session dl > div {
+  min-width: 104px;
+}
+.access-session dd {
+  margin: 0;
+  font-size: var(--fs-14);
+  font-weight: 550;
+}
+.access-session dt,
+.access-user div > span {
+  color: var(--adm-quiet);
+  font-size: var(--fs-12);
+}
+.access-avatar,
+.access-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-12);
+  width: 44px;
+  height: 44px;
+  background: color-mix(in srgb, var(--adm-data-a) 9%, transparent);
+  color: var(--adm-data-a);
+}
+.access-avatar {
+  font-size: var(--fs-13);
+  border-radius: var(--r-round);
+  width: 32px;
+  height: 32px;
+}
+.adm-access h2 {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  gap: var(--space-2-5);
+  margin: 0;
+}
+.access-roles {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.access-roles svg {
+  color: var(--adm-data-b);
+}
+.access-roles [data-role="ADMIN"] svg {
+  color: var(--adm-data-a);
+}
+.access-roles [data-role="USER"] svg {
+  color: var(--adm-data-c);
+}
+.access-roles p,
+.access-empty {
+  font-size: var(--fs-13);
+  color: var(--adm-quiet);
+  line-height: var(--lh-160);
+  margin: var(--space-2) 0 0;
+}
+.access-directory {
+  display: grid;
+  gap: var(--space-4);
+}
+.access-directory > .adm-form-note {
+  margin: 0;
+}
+.access-empty {
+  margin: 0;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--adm-stroke);
+}
+.access-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 146px;
+  gap: var(--space-3);
+  width: min(100%, 450px);
+}
+.access-scroll {
+  overflow-x: auto;
+}
+.access-scroll .adm-table :is(td, th):last-child {
+  box-shadow: none;
+  position: static;
+}
+.access-scroll .adm-table td:last-child {
+  background: transparent;
+}
+.access-scroll .adm-table th,
+.access-scroll .adm-table th:last-child {
+  background: var(--adm-shade);
+  color: var(--adm-quiet);
+  font-weight: 550;
+}
+.access-scroll .adm-account-email .adm-meta {
+  display: block;
+  white-space: nowrap;
+  max-width: 26ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container admin-content (width < 1020px) {
+  .access-scroll .adm-table :is(th, td):not(:first-child) {
+    padding-inline: var(--space-2);
+  }
+  .access-scroll .adm-table .adm-cell-title {
+    min-width: 136px;
+  }
+  .access-session dl {
+    gap: var(--space-4);
+  }
+}
+@container admin-content (width < 760px) {
+  .access-roles {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .access-roles .adm-sheet {
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .access-roles h2 {
+    font-size: var(--fs-14);
+    min-width: 84px;
+  }
+  .access-roles p {
+    margin: 0;
+  }
+  .access-filters {
+    grid-template-columns: minmax(0, 1fr) 114px;
+    gap: var(--space-2);
+  }
+  .access-scroll .adm-account-email .adm-meta {
+    max-width: 100%;
+  }
+  .access-session dl {
+    width: 100%;
+    border-top: 1px solid var(--adm-stroke);
+    padding-top: var(--space-3);
+    justify-content: space-between;
+  }
+}

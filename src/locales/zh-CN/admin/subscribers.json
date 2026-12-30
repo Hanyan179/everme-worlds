@@ -1,0 +1,29 @@
+{
+  "tabs": {
+    "active": "订阅中",
+    "unsubscribed": "已退订"
+  },
+  "unsubscribeFailed": "退订失败",
+  "unsubscribed": "已将 {{email}} 标记为退订",
+  "meta": "订阅中 {{active}} · 已退订 {{unsubscribed}}",
+  "refresh": "刷新",
+  "exportCsv": "导出 CSV",
+  "listLabel": "订阅名单",
+  "searchLabel": "搜索订阅者",
+  "searchPlaceholder": "邮箱或姓名",
+  "noMatch": "无匹配订阅者",
+  "emptyActive": "暂无订阅者",
+  "emptyUnsubscribed": "暂无退订记录",
+  "col": {
+    "email": "邮箱",
+    "name": "姓名",
+    "subscribed": "订阅",
+    "unsubscribed": "退订",
+    "actions": "操作"
+  },
+  "markLabel": "将 {{email}} 标为已退订",
+  "mark": "标记退订",
+  "confirmTitle": "标记为退订？",
+  "confirmDesc": "{{email}} 退订后将停止接收订阅邮件。",
+  "cancel": "取消"
+}

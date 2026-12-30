@@ -1,0 +1,64 @@
+.st-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+.st-stack > * {
+  min-width: 0;
+}
+.st-preview,
+.st-safety {
+  display: flex;
+  gap: var(--space-2-5);
+  align-items: center;
+}
+.st-preview {
+  background: var(--adm-plot);
+  border-radius: var(--r-12);
+  padding: var(--space-4);
+  color: var(--ink);
+  line-height: var(--lh-150);
+  font-size: var(--fs-14);
+}
+.st-preview > div {
+  display: grid;
+  gap: var(--space-1);
+}
+.st-preview svg,
+.st-safety svg,
+.st-safety > button {
+  flex: none;
+}
+.st-preview span,
+.st-safety,
+.st-json {
+  font-size: var(--fs-13);
+  color: var(--adm-quiet);
+  line-height: var(--lh-160);
+}
+.st-json summary {
+  cursor: pointer;
+  color: var(--ink);
+  padding-block: var(--space-2);
+}
+.st-json pre {
+  user-select: text;
+  font-family: var(--mono-font);
+  background: var(--adm-shade);
+  border-radius: var(--r-10);
+  margin: var(--space-1) 0 0;
+  padding: var(--space-3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-12);
+  max-height: min(230px, 34dvh);
+  overflow: auto;
+}
+.st-stack p {
+  margin: 0;
+}
+.st-error {
+  font-size: var(--fs-13);
+  color: var(--danger);
+}

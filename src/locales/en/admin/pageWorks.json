@@ -1,0 +1,18 @@
+{
+  "saved": "Works page updated",
+  "noNumbers": "No numbers yet",
+  "noLanguages": "No language data",
+  "pick": "Pick from your GitHub",
+  "pickAs": "Pick from your GitHub ({{account}})",
+  "noAccount": "No GitHub account in the site settings yet; you can only add repos by pasting a URL below.",
+  "added": "Added",
+  "addArrow": "Add →",
+  "paste": "Repository URL or owner/name",
+  "add": "Add",
+  "listHead": "Project list",
+  "empty": "Select or paste a GitHub repository to add a project.",
+  "origin": "First item",
+  "name": "Display name · leave empty to use the repo name",
+  "what": "Project description",
+  "setOrigin": "Move to first"
+}

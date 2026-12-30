@@ -1,0 +1,80 @@
+# Everme local source edition. Always run with the generated .env from this directory.
+name: ${EVERME_INSTANCE:?Run node scripts/local-site.mjs init first}
+services:
+  caddy:
+    image: caddy:2.11.7-alpine
+    environment:
+      CADDY_ADDRESS: ":80"
+    ports:
+      - "127.0.0.1:14998:80"
+    volumes:
+      - ./.config/Caddyfile:/etc/caddy/Caddyfile:ro
+      - uploads:/srv/uploads:ro
+      - gallery:/srv/gallery:ro
+      - proxy-state:/data
+      - proxy-config:/config
+    depends_on:
+      frontend: { condition: service_healthy }
+      backend-rs: { condition: service_healthy }
+
+  frontend:
+    platform: linux/amd64
+    build:
+      context: ./.output
+      dockerfile_inline: |
+        FROM ghcr.io/koimsurai/sora-to-ki/frontend:0.2.2
+        WORKDIR /app/everme
+        COPY . ./.output/
+        RUN test -s .output/server/index.mjs && test -s .output/nitro.json
+        CMD ["node",".output/server/index.mjs"]
+    environment:
+      TZ: ${TZ:-UTC}
+      SITE_URL: http://127.0.0.1:14998
+      BACKEND_URL: http://backend-rs:3002
+      REVALIDATE_SECRET_FILE: /run/revalidate/secret
+    volumes:
+      - revalidate-key:/run/revalidate:ro
+    depends_on:
+      backend-rs: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:13579/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 8
+      start_period: 10s
+
+  backend-rs:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: [ .env.backend ]
+    environment:
+      DATABASE_URL: sqlite:///usr/src/app/db/db.sqlite
+      BIND_ADDR: 0.0.0.0:3002
+      TZ: ${TZ:-UTC}
+      SITE_URL: http://127.0.0.1:14998
+      EVERME_DAILY_CONVERSATION_ID: ${EVERME_DAILY_CONVERSATION_ID:-}
+      SITE_NAME: Everme
+      SITE_AUTHOR: ""
+      SITE_DESCRIPTION: A universe of your own.
+      SITE_DEFAULT_LOCALE: zh-CN
+      SITE_LOCALES: zh-CN
+      FRONTEND_REVALIDATE_URL: http://frontend:13579/_revalidate
+      REVALIDATE_SECRET_FILE: /run/revalidate/secret
+    volumes:
+      - database:/usr/src/app/db
+      - uploads:/usr/src/app/storage/uploads
+      - gallery:/usr/src/app/storage/gallery
+      - revalidate-key:/run/revalidate
+      - ./docs:/usr/src/app/project-docs:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 8
+      start_period: 10s
+volumes:
+  database: {}
+  uploads: {}
+  gallery: {}
+  revalidate-key: {}
+  proxy-state: {}
+  proxy-config: {}

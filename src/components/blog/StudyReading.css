@@ -1,0 +1,388 @@
+/* The sea stays visible at the outer edge. Text gets a quiet, nearly
+   opaque ground. Switching to paper changes neither line nor page width. */
+.ar-page:not(.is-preview) {
+  --page-base: 9 17 28;
+  --page-toc: 19 30 46;
+  --outline-edge: rgb(224 237 255 / 15%);
+  --outline-hover: rgb(195 221 253 / 8%);
+  --sheet-shadow: 0 16px 56px #020a1929, inset 0 1px 0 #ffffff0c;
+  --quiet-screen: linear-gradient(
+    90deg,
+    rgb(var(--page-base)/98%) 0%,
+    rgb(var(--page-base)/96%) 50%,
+    rgb(var(--page-base)/74%) 61%,
+    rgb(var(--page-base)/21%) 73%,
+    transparent 82%
+  );
+}
+.ar-page:not(.is-preview)[data-reading-tone="warm"] {
+  --page-base: 28 20 16;
+  --page-toc: 41 30 25;
+  --outline-edge: rgb(255 228 187 / 18%);
+  --outline-hover: rgb(255 215 163 / 9%);
+}
+.ar-page:not(.is-preview)::before {
+  width: 100%;
+  background: var(--quiet-screen);
+}
+.ar-page:not(.is-preview) .ar-stage {
+  --ink-subtle: #aab5c2;
+  --ink-muted: #bfcad6;
+  --ink-body: #e1e6ea;
+  --signal: #eec582;
+  --folio-ribbon: var(--signal);
+  --outline-color: #dee4ec;
+  --outline-muted: #afbdcb;
+  --outline-accent: #f3d5a3;
+  box-sizing: border-box;
+}
+.ar-page:not(.is-preview)[data-reading-tone="warm"] .ar-stage {
+  --ink-subtle: #cabba7;
+  --ink-muted: #dfceba;
+  --ink-body: #efe5d5;
+  --outline-color: #f1e5d5;
+  --outline-muted: #cec0ae;
+  --outline-accent: #ffd49a;
+}
+.ar-page:not(.is-preview) .ar-col {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.ar-page:not(.is-preview) .ar-head {
+  margin-bottom: clamp(29px, 4svh, 48px);
+  gap: var(--space-3);
+}
+.ar-journey,
+.ar-journey .world-breadcrumb,
+.ar-journey .ar-kick,
+.ar-paper-switch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font: var(--fs-13)/1.55 var(--sans);
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+.ar-journey .world-breadcrumb {
+  padding: 0;
+  margin: 0;
+  letter-spacing: 0;
+}
+.ar-journey .ar-kick a {
+  color: inherit;
+}
+.ar-journey > svg {
+  color: var(--ink-subtle);
+}
+.ar-paper-switch {
+  background: transparent;
+  cursor: pointer;
+  min-height: 40px;
+  padding-inline: var(--space-3);
+  border-radius: var(--r-full);
+  margin-left: auto;
+  transition:
+    background var(--dur-250),
+    color var(--dur-250);
+  border: 1px solid var(--line);
+}
+.ar-paper-switch:focus-visible,
+.ar-journey a:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+.ar-paper-switch:is(:hover, :focus-visible) {
+  background: var(--outline-hover);
+  color: var(--ink);
+}
+.ar-page:not(.is-preview) .ar-head h1 {
+  font-size: clamp(29px, 2.39vw, 42px);
+  line-height: var(--lh-140);
+  font-weight: 600;
+  letter-spacing: var(--ls-n2);
+  margin: var(--space-2) 0 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.ar-page:not(.is-preview) .ar-head h1 span {
+  display: inline-block;
+  max-width: 100%;
+}
+.ar-page:not(.is-preview) .ar-meta {
+  color: var(--ink-subtle);
+  font: var(--fs-13)/1.6 var(--sans);
+  letter-spacing: var(--ls-2);
+  font-variant-numeric: tabular-nums;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  align-items: center;
+}
+.ar-page:not(.is-preview) .ar-meta :is(.ac-lang, .ac-tone) {
+  font: var(--fs-12)/1.56 var(--sans);
+  color: var(--ink-muted);
+}
+.ar-page:not(.is-preview) .ar-meta > .ac-lang {
+  margin-left: auto;
+  gap: 0;
+}
+.ar-page:not(.is-preview) .ar-meta .ac-lang button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  min-height: 36px;
+}
+.ar-page:not(.is-preview) .ar-meta .ac-lang button.is-na {
+  opacity: 0.6;
+}
+.ar-page:not(.is-preview) .ar-head:after {
+  content: "";
+  height: 1px;
+  display: block;
+  margin-top: var(--space-2);
+  background: linear-gradient(90deg, var(--signal) 0 44px, var(--line) 44px);
+}
+.ar-page:not(.is-preview) .post-content {
+  font-size: clamp(16px, 1.17vw, 18px);
+  line-height: var(--lh-185);
+  letter-spacing: var(--ls-1);
+  overflow-wrap: anywhere;
+  font-kerning: normal;
+}
+.ar-page:not(.is-preview) article.post-content > p {
+  margin-block: 0 1.25em;
+  text-wrap: pretty;
+}
+.ar-page:not(.is-preview) article.post-content > :is(h2, h3) {
+  line-height: var(--lh-150);
+  scroll-margin-top: calc(var(--page-top) + var(--space-2));
+  text-wrap: pretty;
+}
+.ar-page:not(.is-preview) article.post-content > h2 {
+  margin-top: 2.37em;
+  margin-bottom: 0.85em;
+  font-size: clamp(22px, 1.64vw, 28px);
+}
+.ar-page:not(.is-preview) article.post-content > h2::before {
+  display: none;
+}
+.ar-page:not(.is-preview) article.post-content > hr {
+  margin-block: 2.27em;
+}
+.ar-page:not(.is-preview) article.post-content > hr + h2 {
+  margin-top: 0;
+}
+.ar-page:not(.is-preview) article.post-content > p img {
+  border-radius: var(--r-12);
+}
+.ar-page:not(.is-preview) :is(.ar-side, .orbit-toc) {
+  min-width: 0;
+}
+.ar-page:not(.is-preview) .ar-side-a span {
+  opacity: 1;
+  transform: none;
+}
+.ar-page:not(.is-preview) .ar-side-a {
+  line-height: var(--lh-170);
+}
+.ar-page:not(.is-preview) .ar-side-hd {
+  font-size: var(--fs-12);
+  color: var(--ink-muted);
+}
+.ar-page:not(.is-preview) .ar-side-a:hover {
+  color: var(--signal);
+}
+.ar-page:not(.is-preview) .ar-side li.is-on .ar-side-a {
+  color: var(--signal);
+}
+.ar-page:not(.is-preview) .ar-side li.is-on::before {
+  background: var(--signal);
+}
+@media (min-width: 1024px) {
+  .ar-page:not(.is-preview) .ar-stage {
+    width: 72%;
+    gap: clamp(18px, 2vw, 36px);
+    padding-inline: clamp(30px, 4.75vw, 97px) 0;
+    grid-template-columns: minmax(0, 1fr) clamp(215px, 17vw, 286px);
+  }
+  .ar-page:not(.is-preview) .ar-col {
+    padding-inline: 0;
+  }
+  .ar-page:not(.is-preview) .ar-meta .ac-tone {
+    display: none;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .ar-page:not(.is-preview) .ar-stage {
+    width: 77%;
+    padding-left: 3.3vw;
+  }
+  .ar-page:not(.is-preview) .ar-head h1 {
+    font-size: clamp(26px, 2.49vw, 31px);
+  }
+}
+@media (min-width: 1640px) {
+  .ar-page:not(.is-preview) .ar-stage {
+    grid-template-columns: minmax(182px, 225px) minmax(0, 1fr) minmax(600px, 782px) minmax(221px, 270px);
+    gap: clamp(22px, 1.97vw, 46px);
+    width: min(74%, 1580px);
+    padding-left: clamp(29px, 2.91vw, 89px);
+  }
+}
+@media (max-width: 1023px) {
+  .ar-page:not(.is-preview)::before {
+    background: rgb(var(--page-base) / 96%);
+  }
+  .ar-page:not(.is-preview) .ar-col {
+    padding-inline: 0;
+    width: min(676px, calc(100vw - 42px));
+  }
+  .ar-page:not(.is-preview) .ar-meta .ac-lang {
+    margin-left: 0;
+  }
+  .ar-page:not(.is-preview) .ar-meta .ac-tone {
+    font-size: var(--fs-13);
+    min-height: 40px;
+  }
+  .ar-page:not(.is-preview) .ar-journey .ar-paper-switch {
+    min-height: 40px;
+  }
+}
+@media (max-width: 600px) {
+  .ar-page:not(.is-preview) .ar-meta {
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--fs-12);
+  }
+  .ar-page:not(.is-preview) .ar-head {
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+  .ar-page:not(.is-preview) .ar-head h1 {
+    font-size: clamp(23px, 6.36vw, 30px);
+    text-wrap: balance;
+  }
+  .ar-page:not(.is-preview) .ar-head h1 span {
+    display: inline;
+  }
+  .ar-page:not(.is-preview) .ar-journey {
+    gap: var(--space-1);
+    align-items: center;
+  }
+  .ar-page:not(.is-preview) .ar-journey :is(a, button) {
+    font-size: var(--fs-12);
+  }
+  .ar-page:not(.is-preview) .ar-journey .ar-paper-switch {
+    padding: 0 var(--space-2);
+  }
+  .ar-page:not(.is-preview) .ar-meta > .ac-lang {
+    order: 3;
+    margin-right: auto;
+  }
+  .ar-page:not(.is-preview) .ar-meta > .ac-tone {
+    order: 4;
+    margin-left: 0;
+  }
+  .ar-page:not(.is-preview) .ar-meta .ac-lang button {
+    min-width: 36px;
+    min-height: 42px;
+  }
+  .ar-page:not(.is-preview) .post-content {
+    font-size: var(--fs-16);
+    line-height: var(--lh-185);
+  }
+}
+@media (max-width: 355px) {
+  .ar-page:not(.is-preview) .ar-journey .ar-kick,
+  .ar-page:not(.is-preview) .ar-journey > svg {
+    display: none;
+  }
+  .ar-page:not(.is-preview) .ar-meta .ac-lang button {
+    min-width: 29px;
+  }
+}
+
+/* Daylight paper reuses the site's light reading palette. */
+.App[data-surface="study"]:has(.ar-page[data-paper="true"]),
+.ar-page:not(.is-preview)[data-reading-tone][data-paper="true"] .ar-stage {
+  --ground: #fbfaf6;
+  --ground-rgb: 251, 250, 246;
+  --paper: #202830;
+  --paper-rgb: 32, 40, 48;
+  --ink: #162532;
+  --ink-body: #293844;
+  --ink-muted: #53616d;
+  --ink-subtle: #5e6972;
+  --signal: #854421;
+  --amber: #854421;
+  --amber-rgb: 133, 68, 33;
+  --signal-wash: #ebdfd2;
+  --line: #dcdedc;
+  --line-strong: #a5afb2;
+  --wash: #eeeae1;
+  --wash-strong: #e5e1d6;
+  --veil-3: #fffefa;
+  --world-ink: #162532;
+  --world-ink-body: #34414b;
+  --world-nav-scrim: linear-gradient(#fbfaf6 40%, #fbfaf6f2 78%, transparent);
+  --world-nav-slim-scrim: var(--world-nav-scrim);
+  --outline-hover: #88623b11;
+  --outline-edge: #e3ded5;
+  --outline-color: #364652;
+  --outline-muted: #5a6266;
+  --outline-accent: #884120;
+  --folio-rail: #d5c8b6;
+  --folio-bead-idle: #b8a893;
+  --folio-code-ink: #e1e7ef;
+  --folio-code-muted: #c1c9d4;
+  --folio-code-subtle: #939fa6;
+  --folio-code-bg: #162632;
+  --sheet-shadow: 0 18px 52px #46341c0a, inset 0 1px 1px white;
+  --folio-image-glow: 0 9px 36px #5436150a, 0 0 0 1px #48331822;
+  color: var(--ink);
+  color-scheme: light;
+}
+.App[data-surface="study"]:has(.ar-page[data-paper]) .snav {
+  color: var(--ink);
+  text-shadow: none;
+}
+.ar-page:not(.is-preview)[data-paper="true"] .ar-stage {
+  --page-toc: 255 254 250;
+  margin-inline: auto;
+}
+.ar-page:not(.is-preview)[data-paper="true"]::before {
+  background: #fbfaf6;
+}
+.ar-page[data-paper="true"]::after,
+.ar-page[data-paper] .study-hud {
+  display: none;
+}
+.ar-page[data-paper="true"] .ar-col {
+  color: var(--ink);
+}
+.ar-page[data-paper="true"] .ar-progress-filament {
+  background: #955125;
+  box-shadow: none;
+}
+
+.ar-page .ar-peek-exit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  white-space: nowrap;
+  padding-inline: var(--space-5);
+  text-shadow: none;
+  font: var(--fs-13) var(--sans);
+}
+html:has(.ar-page[data-sky-peek="true"]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-page .ar-stage,
+  .ar-page::before,
+  .ar-page::after,
+  .ar-paper-switch,
+  .ar-page .ar-peek-exit {
+    transition: none;
+  }
+}

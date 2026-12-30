@@ -1,0 +1,20 @@
+{
+  "saved": "Site history saved",
+  "level": {
+    "0": "Normal",
+    "1": "Important",
+    "2": "Major milestone"
+  },
+  "startHead": "Start date",
+  "startHint": "Leave blank to use the publication date of the first article.",
+  "date": "Date",
+  "startDate": "Start date",
+  "milestonesHead": "Milestones",
+  "milestoneDate": "Date of milestone {{n}}",
+  "what": "Event description",
+  "milestone": "Milestone",
+  "size": "Importance",
+  "milestoneSize": "Importance of event {{n}}",
+  "milestoneN": "milestone {{n}}",
+  "add": "＋ Add event"
+}

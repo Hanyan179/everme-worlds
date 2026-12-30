@@ -1,0 +1,189 @@
+/* 留言（about/Messages）：頁首下面是收訊的頻道（畫布 about/messagesWave），底下是瀑布圖（blog/SignalLog）。
+   發送台（blog/CommentForm）在這一頁黏在視窗底部 */
+
+.msg {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 1280px;
+  padding: var(--page-top) var(--space-10) 0;
+  margin: 0 auto;
+  font-family: var(--serif);
+  color: var(--ink);
+}
+
+.msg-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.msg-title h1 {
+  margin: 0;
+  font-size: var(--fs-40);
+  font-weight: 600;
+  line-height: var(--lh-110);
+}
+
+.msg-latin {
+  font-family: var(--latin-display);
+  font-size: var(--fs-24);
+  color: var(--ink-muted);
+}
+
+.msg-head p {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-14);
+  color: var(--ink-muted);
+}
+
+/* 收：字退掉，只剩頻道收進天線 */
+.msg-head,
+.msg-fall,
+.msg-tx,
+.msg-status {
+  transition: opacity var(--dur-300) ease;
+}
+
+.msg.is-leaving :is(.msg-head, .msg-fall, .msg-tx, .msg-status) {
+  opacity: 0;
+}
+
+/* ── 頻道 ── */
+.msg-strip {
+  position: relative;
+  height: 180px;
+}
+
+.msg-strip canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.msg-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  letter-spacing: var(--ls-12);
+  color: var(--ink-subtle);
+}
+
+/* ── 瀑布圖 ── */
+.msg-fall {
+  display: grid;
+  margin-top: calc(-1 * var(--space-6));
+}
+
+.msg-empty {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.msg-empty b {
+  font-size: var(--fs-24);
+  font-weight: 600;
+}
+
+.msg-empty p {
+  margin: 0;
+  font-size: var(--fs-14);
+  color: var(--ink-muted);
+}
+
+/* ── 發送台：黏在視窗底部，墊一層半透明的紙色，往下捲時壓在瀑布圖上 ── */
+.msg-tx {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 0 var(--space-10) var(--space-3);
+  margin: var(--space-8) calc(-1 * var(--space-10)) 0;
+  background: var(--veil-3);
+  backdrop-filter: blur(var(--blur-12));
+}
+
+@media (max-width: 760px) {
+  .msg {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .msg-strip {
+    height: 140px;
+  }
+
+  .msg-tx {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+    margin-right: calc(-1 * var(--space-4));
+    margin-left: calc(-1 * var(--space-4));
+  }
+}
+
+/* ── 摺疊機摺起來 ──
+   書本式（左右兩半）：頁首、頻道、瀑布圖在左半捲動，發送台住在右半；
+   筆電式（上下兩半）：瀑布圖在上半捲動，發送台佔滿摺痕以下那一半，像鍵盤。
+   兩種都讓發送台一直展開（署名、規則都攤開），那一半是一整座發報台，不是一條輸入框配一片空白 */
+@media (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2) {
+  .msg-tx .cf-panel {
+    grid-template-rows: 1fr;
+    border-top: 1px solid var(--line);
+  }
+
+  .msg-tx .cf-fields {
+    padding-top: var(--space-4);
+    overflow-y: auto;
+  }
+}
+
+@media (horizontal-viewport-segments: 2) {
+  .msg {
+    grid-template-columns: env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);
+    column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+    max-width: none;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .msg > * {
+    grid-column: 1;
+    margin-inline: var(--space-10) var(--space-6);
+  }
+
+  .msg > .msg-tx {
+    position: sticky;
+    top: var(--page-top);
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    align-self: start;
+    padding: 0 var(--space-10) 0 var(--space-6);
+    margin: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .msg-tx .cf-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (vertical-viewport-segments: 2) {
+  .msg {
+    padding-bottom: 0;
+  }
+
+  .msg-tx {
+    box-sizing: border-box;
+    /* 發送台本身是 grid：撐高之後多的空間不要分給每一列 */
+    align-content: start;
+    height: calc(100dvh - env(viewport-segment-top 0 1));
+    padding-top: var(--space-6);
+    overflow-y: auto;
+    border-top: 1px solid var(--line);
+    /* 下半整片是發送台，不透出底下捲過去的瀑布圖 */
+    background: rgb(var(--ground-rgb));
+  }
+}

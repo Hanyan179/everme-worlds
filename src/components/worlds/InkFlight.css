@@ -1,0 +1,121 @@
+/* The parchment is the reading surface. Keep all controls in the same ink family. */
+.App[data-scene="look-ink-flight"] .snav:not(.is-more, .is-menu) .snav-bar,
+.earth-landscape[data-look="look-ink-flight"] {
+  --world-ink: #132c2b;
+  --ink-paper: #faf5e8;
+  --ink-mist: color-mix(in srgb, var(--ink-paper) 81%, transparent);
+  --ink-water: color-mix(in srgb, var(--ink-paper) 54%, transparent);
+  --world-ink-body: #283f3d;
+  --world-ink-muted: #435b56;
+  --world-line-strong: #26494475;
+  --world-nav-scrim: linear-gradient(180deg, var(--ink-paper), var(--ink-water) 60%, transparent);
+  --world-nav-slim-scrim: var(--world-nav-scrim);
+}
+.App[data-scene="look-ink-flight"] .snav:not(.is-more, .is-menu) .snav-bar,
+.earth-landscape[data-look="look-ink-flight"] .scene-reading {
+  --ink: var(--world-ink);
+  --ink-muted: var(--world-ink-body);
+  --ink-body: var(--world-ink-body);
+  --ink-subtle: var(--world-ink-muted);
+  --signal: #902d21;
+}
+.App[data-scene="look-ink-flight"] .snav:not(.is-more, .is-menu) .snav-logo {
+  filter: brightness(0.16);
+}
+.earth-landscape[data-look="look-ink-flight"][data-quiet="false"] {
+  background:
+    radial-gradient(ellipse 19rem 9rem at var(--edge) 128px, var(--ink-paper), transparent),
+    linear-gradient(0deg, var(--ink-mist), var(--ink-water) 12%, transparent 31%);
+}
+.earth-landscape[data-look="look-ink-flight"] :is(.landscape-caption a, .landscape-edition, .landscape-quiet,
+  .landscape-depth a, .collection-index, .walk-control, .landscape-caption h1) {
+  color: var(--world-ink);
+  text-shadow: 0 1px 6px #fffaf0, 0 0 16px #fffdf4;
+}
+.earth-landscape[data-look="look-ink-flight"] .landscape-quiet {
+  filter: none;
+}
+.earth-landscape[data-look="look-ink-flight"] .scene-reading h2 {
+  color: var(--world-ink);
+}
+.earth-landscape[data-look="look-ink-flight"] .landscape-depth a {
+  color: #862f23;
+}
+.earth-landscape[data-look="look-ink-flight"] .landscape-caption h1::after {
+  content: '';
+  display: inline-block;
+  width: .29em;
+  height: .29em;
+  border-radius: 23% 13% 21% 16%;
+  margin-inline-start: .2em;
+  background: #ab3528;
+  border: 1px solid #ad3a26;
+  box-shadow: inset 0 0 0 2px #efe4c7, inset 0 0 0 3px #ac372a;
+  transform: rotate(-6deg) translateY(-.041em);
+}
+.earth-landscape[data-look="look-ink-flight"] .walk-control input::-webkit-slider-runnable-track {
+  background: var(--world-line-strong);
+}
+.earth-landscape[data-look="look-ink-flight"] .walk-control input::-webkit-slider-thumb {
+  background: #a43223;
+  box-shadow: 0 0 0 4px #9f4c3724;
+}
+.earth-landscape[data-look="look-ink-flight"] :is(.walk-control,.collection-index)::before {
+  content: '';
+  position: absolute;
+  inset: -60% -34%;
+  z-index: -1;
+  background: radial-gradient(ellipse, var(--ink-paper), transparent 73%);
+  pointer-events: none;
+}
+.earth-landscape[data-look="look-ink-flight"] .cue-light {
+  width: 5px;
+  height: 5px;
+  background: #8b2c1a;
+  box-shadow: 0 0 0 1px #faf4e9, 0 0 9px 3px #ffeda5;
+}
+.earth-landscape[data-look="look-ink-flight"] .collection[data-active]::before {
+  background: linear-gradient(90deg, var(--ink-paper), var(--ink-mist) 34%, transparent 61%);
+}
+.earth-landscape[data-look="look-ink-flight"] .scene-reading {
+  color: var(--world-ink);
+  text-shadow: 0 1px 8px #fff8e6;
+}
+.earth-landscape[data-look="look-ink-flight"] :is(.scene-reading .collection-paths small, button.collection-branches,
+  .scene-links [aria-current="page"], .scene-reading .collection-phrase) {
+  color: #882d1c;
+}
+.earth-landscape[data-look="look-ink-flight"] :is(.scene-reading, .collection-index, .landscape-caption, .walk-control) :is(button,a):hover {
+  color: #912e1a;
+}
+.earth-landscape[data-look="look-ink-flight"] .collection-sheet {
+  --world-ink: #fffcf4;
+  --world-ink-body: #e7e4d9;
+  --world-line-strong: #e7e4d94b;
+  background: color-mix(in srgb, #102925 96%, transparent);
+}
+@media (max-aspect-ratio: 47/50) {
+  .earth-landscape[data-look="look-ink-flight"] .collection[data-active]::before {
+    background: linear-gradient(0deg, var(--ink-paper), var(--ink-paper) 34%, var(--ink-mist) 48%, transparent 62%);
+  }
+  .earth-landscape[data-look="look-ink-flight"][data-quiet="false"] {
+    background:
+      radial-gradient(ellipse 9rem 8rem at var(--edge) 78px, var(--ink-paper), transparent),
+      linear-gradient(0deg, var(--ink-paper), var(--ink-water) 18%, transparent 36%);
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 47/50) {
+  .earth-landscape[data-look="look-ink-flight"]:has(.collection) .walk-control {
+    right: var(--edge);
+    bottom: calc(var(--bottom) + 48px);
+  }
+  .earth-landscape[data-look="look-ink-flight"] .landscape-caption h1 {
+    font-size: var(--fs-20);
+    letter-spacing: var(--ls-4);
+  }
+  .earth-landscape[data-look="look-ink-flight"][data-quiet="false"] {
+    background:
+      linear-gradient(180deg, var(--ink-mist), var(--ink-water) 22%, transparent 39%),
+      linear-gradient(0deg, var(--ink-paper), var(--ink-water) 28%, transparent 55%);
+  }
+}

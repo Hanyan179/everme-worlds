@@ -1,0 +1,5 @@
+# Everme 创作工程
+
+用户要实现自己的画面或交互时，阅读[场景技能](.agents/skills/everme-scenes/SKILL.md)，进入 [scene-kit](scene-kit/AGENTS.md) 执行 `node scripts/everme-scenes.mjs inspect`。在本人的构想上完成代码与试走，给出可进入的场景。只有缺少关键意图时才问本人。不要求浏览首页、先选模板或提供个人资料。不存储用户的提示词和聊天。
+
+仅当用户明确要求连接自己的站点或编排已有资料时才使用 [owner-client](owner-client/README.md)。按授权范围预演、保存并回读。两个子目录都不含站点服务，不将离线试走描述为已接入、已发布或本人已验收。

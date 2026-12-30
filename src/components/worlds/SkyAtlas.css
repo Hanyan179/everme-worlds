@@ -1,0 +1,167 @@
+.sky-atlas .atlas-heading {
+  position: absolute;
+  top: max(14svh, 84px);
+  left: 6vw;
+}
+.sky-atlas .atlas-heading h1 {
+  font: 400 clamp(28px, 3.2vw, 56px)/1.34 var(--serif);
+  letter-spacing: var(--ls-6);
+  margin: 0;
+}
+.universe-portal {
+  position: absolute;
+  width: 216px;
+  transform: translateX(-50%);
+  padding: var(--space-3) var(--space-4);
+  color: var(--world-ink);
+  text-decoration: none;
+  border: 0;
+  background: none;
+}
+.universe-portal::before {
+  content: "";
+  position: absolute;
+  top: var(--body-y, calc(-0.5 * var(--portal-size, 18vh)));
+  left: calc(50% + var(--body-x, 0px));
+  transform: translate(-50%, -50%);
+  width: var(--portal-size, 18vh);
+  height: var(--portal-size, 18vh);
+  border-radius: var(--r-round);
+}
+.universe-portal::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--space-4);
+  width: var(--space-6);
+  height: 1px;
+  background: var(--line-strong);
+  transition: width var(--dur-250) var(--easing-out);
+}
+.universe-portal:hover::after,
+.universe-portal:focus-visible::after {
+  width: var(--space-12);
+  background: currentColor;
+}
+.universe-portal .world-eyebrow {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.universe-portal strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font: 400 var(--fs-20) / var(--lh-150) var(--serif);
+  margin-top: var(--space-1);
+  padding-right: var(--space-4);
+}
+.portal-action {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: flex;
+  color: var(--ink-muted);
+}
+.portal-earth {
+  left: 32%;
+  top: min(86%, calc(100% - 128px));
+  --portal-size: 40vh;
+}
+.portal-comet {
+  left: 79%;
+  top: 24%;
+  --portal-size: 10vh;
+}
+.portal-blackhole {
+  left: 55%;
+  top: 32%;
+  --portal-size: 13vh;
+}
+.portal-saturn {
+  left: 76%;
+  top: 60%;
+  --portal-size: 22vh;
+}
+
+@media (max-width: 767px) {
+  .universe-portal {
+    width: min(188px, 49vw);
+    padding: var(--space-2) var(--space-3);
+  }
+  .universe-portal strong {
+    font-size: var(--fs-18);
+  }
+  .portal-earth {
+    left: 32%;
+    top: min(84%, calc(100% - 116px));
+    --portal-size: 28vh;
+  }
+  .portal-blackhole {
+    left: 22%;
+    top: 37%;
+    --portal-size: 10vh;
+  }
+  .portal-comet {
+    left: 69%;
+    top: 29%;
+    --portal-size: 8vh;
+  }
+  .portal-saturn {
+    left: 76%;
+    top: 54%;
+    --portal-size: 15vh;
+  }
+  .portal-action {
+    right: var(--space-3);
+    bottom: var(--space-3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .universe-portal::after {
+    transition: none;
+  }
+}
+@media (max-width: 767px) {
+  .sky-atlas .atlas-heading {
+    top: 62px;
+  }
+  .sky-atlas .atlas-heading h1 {
+    font-size: var(--fs-20);
+  }
+  .sky-atlas .world-breadcrumb {
+    margin-bottom: var(--space-1);
+  }
+  .sky-atlas .universe-edition {
+    left: auto;
+    right: var(--space-4);
+    transform: none;
+  }
+}
+@media (max-height: 550px) {
+  .sky-atlas .atlas-heading {
+    top: 56px;
+  }
+  .sky-atlas .atlas-heading h1 {
+    display: none;
+  }
+  .sky-atlas .universe-portal {
+    width: min(164px, 24vw);
+    padding: var(--space-1) var(--space-2);
+  }
+  .sky-atlas .universe-portal strong {
+    font-size: var(--fs-14);
+  }
+  .sky-atlas .portal-action {
+    display: none;
+  }
+  .sky-atlas .universe-edition {
+    font-size: var(--fs-12);
+    left: var(--space-4);
+    right: auto;
+    bottom: var(--space-2);
+  }
+}

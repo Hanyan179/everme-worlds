@@ -1,0 +1,27 @@
+{
+  "expand": "サイドバーを展開",
+  "collapse": "サイドバーを折りたたむ",
+  "profileMenu": "設定と個人設定",
+  "personalization": "個人設定",
+  "siteSettings": "サイト設定",
+  "accounts": "アカウント",
+  "viewSite": "サイトを表示",
+  "preferencesDescription": "管理画面の外観と言語を変更します。",
+  "appearance": "外観",
+  "appearanceDescription": "すぐに適用され、公開サイトの外観には影響しません。",
+  "languageDescription": "管理画面の表示言語のみを変更します。公開済みの内容は変わりません。",
+  "light": "ライト",
+  "dark": "ダーク",
+  "system": "システム",
+  "savedAutomatically": "変更はこのブラウザーに自動保存されます",
+  "accent": "テーマカラー",
+  "accentDescription": "明暗モード共通のアクセント色を保存します。",
+  "accents": {
+    "graphite": "グラファイト",
+    "blue": "ブルー",
+    "violet": "バイオレット",
+    "teal": "ティール",
+    "amber": "アンバー",
+    "rose": "ローズ"
+  }
+}

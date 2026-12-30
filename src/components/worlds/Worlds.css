@@ -1,0 +1,934 @@
+/* The typography rests below the binary. The chapter itself is the progress indicator. */
+.universe-home {
+  height: 100dvh;
+  min-height: 280px;
+  touch-action: pinch-zoom;
+  user-select: none;
+  position: relative;
+  overflow: clip;
+  color: var(--world-ink);
+}
+.universe-home.opening[inert] > * {
+  visibility: hidden;
+}
+.universe-intro {
+  position: absolute;
+  bottom: max(6.8svh, env(safe-area-inset-bottom), var(--space-6));
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  color: #fcf8f1;
+  text-shadow: 0 2px 21px #030619;
+}
+.universe-intro h1 {
+  font: 400 clamp(26px, 3.18vw, 54px)/1.25 var(--latin-display);
+  letter-spacing: var(--ls-n2);
+  margin: 0 var(--space-5) var(--space-3);
+  text-wrap: balance;
+}
+.universe-intro[data-arriving="true"] h1 {
+  font: 400 clamp(23px, 2.43vw, 39px)/1.3 var(--serif);
+  letter-spacing: var(--ls-4);
+}
+.world-eyebrow {
+  font: var(--fs-10)/var(--lh-150) var(--mono-font);
+  letter-spacing: var(--ls-18);
+  color: var(--ink-muted);
+}
+.universe-home .voyage-start {
+  pointer-events: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font: var(--fs-13)/1.4 var(--sans);
+  letter-spacing: var(--ls-12);
+  text-decoration: none;
+  color: var(--world-ink);
+  position: relative;
+  opacity: 0.9;
+}
+.voyage-start::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: center;
+  transform: scaleX(calc(0.16 + 0.84 * var(--travel, 0)));
+  transition: transform var(--dur-300) var(--easing-out);
+}
+.voyage-start:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+.voyage-start:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voyage-start svg,
+  .walk-hint svg {
+    animation: voyage-mark 3.2s ease-in-out infinite;
+  }
+  .universe-intro h1 {
+    animation: voyage-arrive 0.84s var(--easing-out) both;
+  }
+  @keyframes voyage-mark {
+    0%,
+    100% {
+      translate: 0 -2px;
+    }
+    46% {
+      translate: 0 3px;
+    }
+  }
+  @keyframes voyage-arrive {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+      letter-spacing: var(--ls-6);
+    }
+  }
+}
+.world-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-muted);
+  font: var(--fs-12) var(--sans);
+  margin-bottom: var(--space-4);
+  text-decoration: none;
+}
+/* The public source owns the text. Scenery and the controls for observing it occupy the same viewport. */
+.scene-product.profile-public {
+  max-width: none;
+  min-height: 100svh;
+  margin: 0;
+  padding: max(var(--space-24), 14svh) 8vw var(--space-16);
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+.scene-product.profile-public::before {
+  background: var(--world-hero-scrim);
+}
+.scene-product .profile-page-head {
+  width: min(39vw, 33rem);
+  min-height: 51svh;
+  border: 0;
+  padding: 0;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+.scene-product .profile-page-head h1 {
+  font: 400 clamp(52px, 7.5vw, 120px) / var(--lh-110) var(--latin-display);
+  letter-spacing: var(--ls-n2);
+  overflow-wrap: anywhere;
+  text-shadow: none;
+}
+.scene-product .profile-page-head > p:not(.ev-realm-kicker) {
+  color: var(--world-ink-body);
+  max-width: 28em;
+  text-shadow: none;
+}
+.scene-product .ev-realm-kicker {
+  color: var(--world-ink-muted);
+}
+.scene-product .ev-realm-dot {
+  background: currentColor;
+  box-shadow: none;
+}
+.scene-product .profile-page-head > .scene-focus {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--world-ink);
+  border: 0;
+  border-bottom: 1px solid var(--world-line-strong);
+  padding: var(--space-2) 0;
+  background: transparent;
+  font: var(--fs-13) var(--sans);
+  cursor: pointer;
+}
+.App:has(.everme-world-canvas) .scene-product .profile-page-head > .scene-focus {
+  display: inline-flex;
+}
+.App[data-surface="world"] .product-detail > .article-content {
+  box-sizing: border-box;
+  width: min(100%, 46rem);
+  min-width: 0;
+  padding: clamp(var(--space-5), 3vw, var(--space-8));
+  background: var(--world-surface-strong);
+  color: var(--world-ink-body);
+  line-height: var(--lh-185);
+}
+
+/* Reserve the right side of the orbit for the comet and its project formation. */
+.App[data-surface="world"] .profile-products {
+  max-width: none;
+  min-height: 100svh;
+  margin: 0;
+  padding: max(var(--page-top), 17svh) 8vw var(--page-bottom);
+  gap: var(--space-6);
+}
+.App[data-surface="world"] .profile-products > :is(.profile-page-head, .ev-showcase-filters, .profile-public-list) {
+  width: min(36vw, 36rem);
+}
+.App[data-surface="world"] .profile-products :is(h1, p) {
+  text-shadow: none;
+}
+.App[data-scene="prairie-aurora"] .profile-products::before {
+  background: linear-gradient(
+    90deg,
+    rgb(9 24 26 / 77%),
+    rgb(10 29 27 / 61%) 30%,
+    rgb(17 33 29 / 12%) 57%,
+    transparent 77%
+  );
+}
+.scene-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font: var(--fs-13) / var(--lh-150) var(--sans);
+}
+.scene-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-10);
+  border-bottom: 1px solid transparent;
+  color: var(--world-ink-body);
+  text-decoration: none;
+}
+.scene-links a:is([aria-current="page"], :hover) {
+  color: var(--world-ink);
+  border-color: currentColor;
+}
+.scene-links a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: var(--space-1);
+}
+
+@media (max-width: 767px) {
+  .App[data-surface="world"] .profile-products {
+    padding: var(--page-top) var(--space-6) var(--page-bottom);
+  }
+  .App[data-surface="world"] .profile-products > :is(.profile-page-head, .ev-showcase-filters, .profile-public-list) {
+    width: 100%;
+  }
+  .App[data-surface="world"] .profile-products > .profile-page-head {
+    margin-top: 32svh;
+  }
+  .App[data-scene="prairie-aurora"] .profile-products::before {
+    background: linear-gradient(0deg, rgb(8 21 24 / 78%), rgb(8 23 23 / 66%) 46%, transparent 78%);
+  }
+}
+.scene-resource-detail,
+.scene-status {
+  max-width: 660px;
+  margin: 0;
+  padding: max(var(--space-24), 18svh) var(--space-6) var(--space-12) 8vw;
+}
+.scene-resource-detail h1 {
+  font: 500 clamp(42px, 6vw, 84px) / var(--lh-120) var(--serif);
+  margin: var(--space-4) 0;
+}
+.scene-resource-detail p {
+  color: var(--ink-body);
+  line-height: var(--lh-185);
+  white-space: pre-line;
+}
+.scene-resource-detail a {
+  color: var(--ink);
+}
+.scene-paper {
+  position: relative;
+  margin-top: clamp(100px, 24svh, 250px);
+  min-height: 76svh;
+}
+.App[data-bound-world] .ev-about,
+.App[data-bound-world] .ev-about :is(.ev-about-title, .ev-about-lead) {
+  text-shadow: none;
+}
+.App[data-bound-world] .ev-about-hero {
+  min-height: 48svh;
+  align-content: center;
+}
+.App[data-bound-world] :is(.scene-product .profile-page-head, .ev-about-hero-main, .scene-resource-detail header) {
+  animation: scene-land var(--dur-700) var(--easing-out) both;
+}
+@keyframes scene-land {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (min-width: 768px) {
+  .scene-product[data-close-up] .profile-page-head {
+    max-width: 31vw;
+  }
+}
+@media (max-width: 767px) {
+  .scene-product.profile-public {
+    padding: var(--space-20) var(--space-6) var(--space-8);
+  }
+  .scene-product .profile-page-head {
+    width: min(100%, 26rem);
+    min-height: 0;
+    margin-top: 40svh;
+    gap: var(--space-3);
+  }
+  .scene-product .profile-page-head h1 {
+    font-size: clamp(42px, 13vw, 68px);
+  }
+  .scene-resource-detail {
+    padding-inline: var(--space-6);
+  }
+  .App[data-bound-world] .ev-about-hero {
+    min-height: 52svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .App[data-bound-world] :is(.scene-product .profile-page-head, .ev-about-hero-main, .scene-resource-detail header) {
+    animation: none;
+  }
+}
+
+/* Object hit areas share the camera's projection. Captions appear on inspection. */
+.comet-targets {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  overflow: clip;
+  pointer-events: none;
+}
+.comet-target {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--space-12);
+  height: var(--space-12);
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  pointer-events: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--world-ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+.comet-target[data-visible] {
+  visibility: visible;
+  pointer-events: auto;
+}
+.comet-target:is(:hover, :focus-visible) {
+  outline: 1px solid var(--world-line-strong);
+  border-radius: var(--r-round);
+}
+.comet-target-name {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 13ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  font: var(--fs-12) / var(--lh-150) var(--sans);
+  opacity: 0;
+  background: var(--black-65);
+  padding-inline: var(--space-1);
+}
+.comet-target:is(:hover, :focus-visible) .comet-target-name {
+  opacity: 1;
+}
+.comet-formation-nav {
+  width: 100%;
+  max-width: 29rem;
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--world-line);
+  font: var(--fs-13) / var(--lh-150) var(--sans);
+}
+.comet-formation-head,
+.comet-flight-paging,
+.comet-formation-nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.comet-formation-head {
+  justify-content: space-between;
+  color: var(--world-ink-muted);
+  font-size: var(--fs-12);
+}
+.comet-flight-paging {
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+.comet-flight-paging a {
+  display: inline-grid;
+  place-items: center;
+  min-height: var(--space-8);
+  min-width: var(--space-8);
+}
+.comet-formation-nav ul {
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.comet-formation-nav li {
+  min-width: 0;
+  max-width: 100%;
+}
+.comet-formation-nav li :is(a, span) {
+  display: inline-block;
+  padding-block: var(--space-1);
+  color: var(--world-ink-muted);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.comet-formation-nav li [aria-current],
+.comet-formation-nav li a:hover {
+  color: var(--world-ink);
+  border-color: currentColor;
+}
+.comet-formation-nav a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: var(--space-1);
+}
+.comet-all {
+  justify-self: start;
+  color: var(--world-ink-muted);
+  font-size: var(--fs-12);
+}
+
+.universe-edition {
+  position: absolute;
+  left: 7vw;
+  bottom: max(6svh, var(--space-6));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--fs-13)/1.6 var(--sans);
+  color: var(--world-ink);
+  text-decoration: none;
+  padding: var(--space-2) 0;
+  text-shadow: 0 1px 7px #0009;
+  border-bottom: 1px solid var(--world-line-strong);
+}
+.universe-edition:hover,
+.universe-edition:focus-visible {
+  border-color: currentColor;
+}
+@media (max-width: 620px) {
+  .universe-edition {
+    font-size: var(--fs-12);
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 736px) {
+  .universe-intro {
+    bottom: 16svh;
+  }
+  .universe-home .universe-edition {
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}
+@media (max-height: 540px) {
+  .universe-intro {
+    bottom: var(--space-2);
+  }
+  .universe-intro h1 {
+    font-size: var(--fs-20);
+    margin-block-end: 0;
+  }
+  .universe-home .universe-edition {
+    bottom: var(--space-3);
+    left: var(--space-5);
+    transform: none;
+  }
+}
+
+.opening .flight-steps {
+  position: absolute;
+  inset: max(8svh, var(--space-16)) clamp(22px, 5vw, 98px) auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  transition: opacity var(--dur-400) var(--easing-out);
+}
+.opening .flight-steps button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  color: var(--world-ink);
+  font: var(--fs-13)/1.4 var(--sans);
+  text-shadow: 0 1px 4px rgb(5 18 32 / 96%), 0 2px 10px rgb(5 18 32 / 64%);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.opening .flight-steps button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: var(--space-1);
+}
+html[data-passage] .opening .flight-steps {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening .flight-steps svg {
+    transition: transform var(--dur-250) var(--easing-out);
+  }
+  .opening .return-earth:is(:hover,:focus-visible) svg {transform: translateY(-2px)}
+  .opening .continue-flight:is(:hover,:focus-visible) svg {transform: translateY(2px)}
+}
+.opening .universe-intro {
+  transition:
+    opacity var(--dur-400) ease,
+    translate var(--dur-500) var(--easing-out);
+}
+.opening:is([data-stage="descent"], [data-stage="inside"]) .universe-intro {
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 8px;
+}
+.opening:is([data-stage="descent"], [data-stage="inside"]) .universe-intro * {
+  pointer-events: none;
+}
+.opening .landing-choice {
+  text-decoration: none;
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--world-ink-body);
+  font: var(--fs-13) var(--sans);
+  letter-spacing: var(--ls-4);
+  pointer-events: auto;
+  margin-right: var(--space-6);
+}
+.opening .landing-choice:hover {
+  color: var(--world-ink);
+}
+.opening .orbit-tip {
+  display: block;
+  font: var(--fs-12)/1.5 var(--sans);
+  letter-spacing: var(--ls-6);
+  color: var(--world-ink-muted);
+  margin-bottom: var(--space-2);
+}
+.opening .universe-intro[data-arriving="true"] {
+  bottom: max(4.6svh, var(--space-6));
+  left: 6vw;
+  width: fit-content;
+  max-width: 88vw;
+  text-align: left;
+  z-index: 1;
+}
+.opening .universe-intro[data-arriving="true"] h1 {
+  margin: 0 0 var(--space-2);
+}
+.opening .universe-intro[data-arriving="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -69% -58%;
+  background: radial-gradient(ellipse, rgb(3 10 24 / 66%) 13%, transparent 67%);
+  pointer-events: none;
+  z-index: -1;
+}
+.opening .universe-edition {
+  right: 6vw;
+  left: auto;
+  transform: none;
+  opacity: 0.8;
+  border: none;
+}
+.landing-points {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.arrival-point {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: var(--world-ink);
+  user-select: none;
+  pointer-events: auto;
+  border-radius: var(--r-round);
+  will-change: transform;
+}
+.arrival-point[hidden] {
+  display: none;
+}
+.arrival-point i {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-round);
+  background: #fff9ed;
+  box-shadow:
+    0 0 8px 2px #ffda9daa,
+    0 0 22px #ff824f,
+    0 0 1px 3px #5929014d;
+}
+.arrival-point::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: inherit;
+  border: 1px solid var(--world-line-strong);
+  transition: scale var(--dur-300) var(--easing-out);
+}
+.arrival-point span {
+  position: absolute;
+  pointer-events: none;
+  left: calc(100% + 3px);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+  font: var(--fs-13)/1.5 var(--sans);
+  padding: var(--space-2) var(--space-3);
+  opacity: 0;
+  letter-spacing: var(--ls-4);
+  background: linear-gradient(136deg, rgb(251 227 189 / 9%), transparent 57%), rgb(11 19 32 / 64%);
+  backdrop-filter: blur(var(--blur-16)) saturate(1.19);
+  border-radius: var(--r-full);
+  color: var(--earth-text-primary);
+  box-shadow: var(--earth-inset-pill), 0 6px 24px rgb(5 14 29 / 13%);
+  text-shadow: 0 1px 5px var(--black-50);
+  translate: -6px;
+  transition:
+    opacity var(--dur-300),
+    translate var(--dur-300) var(--easing-out);
+}
+.opening[data-stage="port"] .arrival-point span {
+  pointer-events: auto;
+}
+.arrival-point span svg {
+  opacity: 0.7;
+  transition: translate var(--dur-300) var(--easing-out), opacity var(--dur-300);
+}
+.arrival-point:is(:focus-visible, :hover) span svg {
+  translate: 1px -1px;
+  opacity: 1;
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .opening[data-stage="port"] .arrival-point span {
+    animation: mooring-light var(--dur-400) var(--easing-out) backwards;
+  }
+  .opening[data-stage="port"] .arrival-point[data-mark="station"] span {
+    animation-delay: 0.116s;
+  }
+  .opening[data-stage="port"] .arrival-point[data-mark="bay"] span {
+    animation-delay: 0.214s;
+  }
+  @keyframes mooring-light {
+    from { opacity: 0; transform: translateY(4px); }
+  }
+}
+.opening .arrival-point[data-mark="bay"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: max(44px, var(--hull, 44px));
+  height: max(44px, calc(var(--hull, 44px) * 0.21));
+}
+.opening .arrival-point[data-mark="bay"] i::after {
+  content: "";
+  position: absolute;
+  right: 50%;
+  bottom: 50%;
+  width: max(28px, calc(var(--hull, 44px) * 0.243));
+  height: calc(var(--hull, 44px) * 0.61);
+}
+@media (min-width: 768px) {
+  .opening .arrival-point[data-mark="bay"][data-side="left"] span {
+    right: calc(50% + var(--hull) * 0.5 + var(--space-4));
+  }
+  .opening .arrival-point[data-mark="bay"][data-side="right"] span {
+    left: calc(50% + var(--hull) * 0.5 + var(--space-4));
+  }
+  .opening .arrival-point[data-mark="bay"] span::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: calc(var(--hull) * 0.5 + var(--space-1));
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--world-line-strong) 83%);
+  }
+  .opening .arrival-point[data-mark="bay"][data-side="left"] span::before {
+    left: 100%;
+    rotate: 180deg;
+  }
+  .opening .arrival-point[data-mark="bay"][data-side="right"] span::before {right:100%;}
+}
+.opening[data-aboard] :is(.landing-points, .universe-intro) {
+  display: none;
+}
+.harbor-ride {
+  position: absolute;
+  inset: 0;
+  touch-action: pinch-zoom;
+  background: linear-gradient(0deg, rgb(1 12 28 / 42%), transparent 24%);
+}
+.harbor-ride[data-rest] {
+  --still: url("/worlds/low-power/launch-bow.webp");
+  background: linear-gradient(0deg,rgb(1 12 28 / 45%),transparent 26%), var(--still) center/cover;
+}
+.harbor-ride[data-rest="1"] { --still: url("/worlds/low-power/launch-bay.webp"); }
+.harbor-ride[data-rest="2"] { --still: url("/worlds/low-power/launch-pier.webp"); }
+.harbor-ride[data-rest] .oar-line { transition:none; }
+@media (max-aspect-ratio: 47/50) {
+  .harbor-ride[data-rest] { --still: url("/worlds/low-power/launch-bow-phone.webp"); }
+  .harbor-ride[data-rest="1"] { --still: url("/worlds/low-power/launch-bay-phone.webp"); }
+  .harbor-ride[data-rest="2"] { --still: url("/worlds/low-power/launch-pier-phone.webp"); }
+}
+.harbor-ride button,
+.opening .skip-return {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  min-height: 44px;
+  border: 0;
+  color: var(--earth-text-primary);
+  font: var(--fs-13)/1.4 var(--sans);
+  letter-spacing: var(--ls-4);
+  background: none;
+  cursor: pointer;
+  text-shadow: 0 1px 7px #071321;
+}
+.harbor-ride button:focus-visible,
+.opening .skip-return:focus-visible {
+  outline: 1px solid var(--earth-text-primary);
+  outline-offset: var(--space-1);
+  border-radius: var(--r-full);
+}
+html.no-gpu .opening .skip-return,
+html:not(.no-gpu) .opening[data-returning] > :not(.skip-return) {
+  display: none;
+}
+.opening .skip-return {
+  right: max(env(safe-area-inset-right), clamp(8px, 4vw, 80px));
+}
+.harbor-ride .moor-back {
+  left: clamp(8px, 4vw, 80px);
+}
+.harbor-ride .moor-back,
+.opening .skip-return {
+  position: absolute;
+  background: rgb(12 30 51 / 49%);
+  backdrop-filter: blur(var(--blur-16));
+  box-shadow: var(--earth-inset-pill);
+  border-radius: var(--r-full);
+  top: max(var(--space-16), 8svh);
+}
+.harbor-ride .oar-row {
+  position: absolute;
+  bottom: max(5svh, calc(env(safe-area-inset-bottom) + var(--space-4)));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--world-line-strong);
+  border-radius: var(--r-full);
+  background: linear-gradient(122deg,rgb(28 61 82 / 63%),rgb(5 19 35 / 54%));
+  backdrop-filter: blur(var(--blur-16)) saturate(1.25);
+  box-shadow: var(--earth-inset-pill), 0 6px 28px rgb(1 12 23 / 18%);
+}
+.harbor-ride .moor-land::before {
+  content:"";
+  border-left: 1px solid var(--world-line-strong);
+  height: var(--space-4);
+  translate: calc(-1 * var(--space-2)) 0;
+}
+.oar-line {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg,transparent, #fff3d5 25%, #a6e2ff);
+  transform-origin:left;
+  scale:var(--crossed) 1;
+  transition: scale var(--dur-500) var(--easing-out);
+}
+@media (prefers-reduced-motion:no-preference) {
+ .harbor-ride .oar-row { animation: scene-land var(--dur-700) var(--easing-out) both; }
+ .harbor-ride button svg { transition: transform var(--dur-300) var(--easing-out); }
+ .harbor-ride button:hover svg { transform: translateY(-2px); }
+ .harbor-ride button:active svg { transform: translateY(3px); }
+}
+.arrival-point[data-side="left"] span {
+  left: auto;
+  right: calc(100% + 3px);
+  translate: 6px;
+}
+.arrival-point:is(:focus-visible, :hover) {
+  outline: 1px solid var(--world-ink);
+  z-index: 1;
+}
+.arrival-point:is(:focus-visible, :hover) span,
+.arrival-point[data-mark="room"] span,
+.arrival-point[data-mark="station"] span,
+.arrival-point[data-mark="bay"] span {
+  opacity: 1;
+  translate: 0;
+}
+.arrival-point:is(:focus-visible, :hover)::before {
+  scale: 1.42;
+}
+@media (max-width: 767px) {
+  .universe-home.opening .universe-edition {
+    font-size: var(--fs-11);
+    right: var(--space-5);
+    bottom: var(--space-4);
+  }
+  .opening .universe-intro[data-arriving="true"] {
+    text-align: center;
+    width: 88vw;
+    bottom: 12svh;
+  }
+  .opening[data-stage="port"] .arrival-point[data-mark] span {
+    pointer-events: none;
+    opacity: 0;
+  }
+  .opening[data-stage="port"] .arrival-point[data-mark]:is(:focus-visible, :hover) span {
+    opacity: 1;
+  }
+}
+@media (max-height: 580px) {
+  .opening .orbit-tip {
+    display: none;
+  }
+  .opening .universe-intro[data-arriving="true"] {
+    bottom: var(--space-3);
+    text-align: left;
+    width: fit-content;
+  }
+  .opening .universe-intro[data-arriving="true"] h1 {
+    font-size: var(--fs-20);
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening .universe-intro,
+  .arrival-point span svg,
+  .arrival-point span,
+  .arrival-point::before {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .opening[data-stage="port"]:has(.arrival-point[data-mark="station"]:not([hidden]))
+    .landing-choice[data-choice="station"],
+  .opening[data-stage="port"]:has(.arrival-point[data-mark="bay"]:not([hidden])) .landing-choice[data-choice="bay"] {
+    display: none;
+  }
+}
+html.no-gpu .opening[data-stage="earth"] {
+  background:
+    linear-gradient(0deg, var(--world-surface-hover), transparent 36%),
+    url("/worlds/low-power/earth-orbit.webp") center/cover;
+}
+html.no-gpu .opening[data-stage="port"], .opening[data-waiting-for-port] {
+  background:
+    linear-gradient(0deg, var(--world-surface-hover), transparent 36%),
+    url("/worlds/low-power/arrival-port.webp") center/cover;
+}
+html.no-gpu .opening .orbit-tip {
+  display: none;
+}
+@media (max-aspect-ratio: 47/50) {
+  html.no-gpu .opening[data-stage="earth"] {
+    background-image:
+      linear-gradient(0deg, var(--world-surface-hover), transparent 36%),
+      url("/worlds/low-power/earth-orbit-phone.webp");
+  }
+  html.no-gpu .opening[data-stage="port"], .opening[data-waiting-for-port] {
+    background-image:
+      linear-gradient(0deg, var(--world-surface-hover), transparent 36%),
+      url("/worlds/low-power/arrival-port-phone.webp");
+  }
+}
+
+/* The route and WebGL camera finish a frame apart. On the way in the
+   globe is already visible. Coming home by night the live harbour is
+   already behind the controls. Keep both while the entrances settle. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-passage]:not(.no-gpu) .App:has(.everme-world-stage[data-scene="orbital-cosmos"]) .opening[data-waiting-for-port],
+  html:is([data-passage], [data-pt]):not(.no-gpu) .App:has(.everme-world-stage[data-scene="hearth-ridge"]) .opening[data-waiting-for-port] {
+    visibility: hidden;
+    background-image: none;
+  }
+}
+/* One line from the current profile stays below the house. Keep the pier
+   and its landmarks still when a different route comes into focus. */
+.universe-home .harbor-note {
+  width: min(32vw, 27rem);
+  height: 1.7em;
+  margin: 0 0 var(--space-1);
+  font: var(--fs-14)/var(--lh-170) var(--sans);
+  color: var(--world-ink);
+  text-shadow: 0 1px 5px var(--black-65);
+}
+.harbor-note > span {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.harbor-note > span > span {
+  color: var(--world-ink-body);
+  font-size: var(--fs-12);
+  margin-right: var(--space-1);
+}
+.opening[data-stage="port"] .universe-intro h1 {
+  max-width: min(88vw, 27rem);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .universe-home .harbor-note {
+    width: 100%;
+    font-size: var(--fs-13);
+  }
+}
+@media (max-height: 580px) {
+  .universe-home .harbor-note {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .harbor-note > span { animation: landscape-arrive var(--dur-400) var(--easing-out) both; }
+}

@@ -1,0 +1,182 @@
+{
+  "periods": {
+    "today": "今天",
+    "3d": "3 天",
+    "7d": "7 天",
+    "30d": "30 天",
+    "6mo": "半年"
+  },
+  "periodWord": {
+    "today": "今日",
+    "3d": "近 3 天",
+    "7d": "近 7 天",
+    "30d": "近 30 天",
+    "6mo": "近半年"
+  },
+  "prev": {
+    "today": "昨天同时段",
+    "other": "上期"
+  },
+  "unit": {
+    "sec": "秒",
+    "min": "分"
+  },
+  "duration": {
+    "sec": "{{s}} 秒",
+    "minSec": "{{m}} 分 {{s}} 秒"
+  },
+  "unknownCountry": "未知",
+  "direct": "直接访问",
+  "device": {
+    "Desktop": "台式机",
+    "Laptop": "笔记本电脑",
+    "Mobile": "手机",
+    "Tablet": "平板"
+  },
+  "live": "当前访客 {{count}} 人",
+  "source": "数据来源 · Plausible",
+  "openPlausible": "访问统计平台 ↗",
+  "loadFailed": "访问统计读取失败（{{message}}）",
+  "noData": "暂无数据",
+  "compare": {
+    "noPrev": "{{than}}访客数为零",
+    "times": "是{{than}}的 {{n}} 倍",
+    "more": "比{{than}}多 {{pct}}%",
+    "less": "比{{than}}少 {{pct}}%",
+    "same": "与{{than}}基本持平"
+  },
+  "summary": {
+    "plain": "{{period}}访客 <b>{{count}}</b> 人。",
+    "compared": "{{period}}访客 <b>{{count}}</b> 人，{{cmp}}。"
+  },
+  "from": {
+    "allDirect": "主要来源为直接访问（{{count}} 人）。",
+    "allSource": "主要来源为 {{source}}（{{count}} 人）。",
+    "partDirect": "直接访问 {{count}} 人，约占 {{tenths}} 成。",
+    "partSource": "来自 {{source}} 的访客 {{count}} 人，约占 {{tenths}} 成。"
+  },
+  "delta": {
+    "noData": "{{than}}无可比基数",
+    "plain": "{{arrow}} {{than}} {{prev}}",
+    "better": "{{arrow}} {{than}} {{prev}} · 改善",
+    "worse": "{{arrow}} {{than}} {{prev}} · 恶化"
+  },
+  "tiles": {
+    "label": "访问指标",
+    "visitors": "独立访客数",
+    "visitorsSub": "同一访客在同一天内去重",
+    "pages": "每次访问浏览页数",
+    "pagesSub": "页面浏览量 ÷ 访问次数",
+    "bounce": "跳出率",
+    "bounceSub": "仅浏览一个页面的访问占比",
+    "duration": "平均访问时长",
+    "durationSub": "每次访问的平均停留时间"
+  },
+  "series": {
+    "heading": {
+      "hour": "每小时访客数",
+      "day": "每日访客数",
+      "week": "每周访客数"
+    },
+    "caption": {
+      "hour": "每小时访客数与浏览量",
+      "day": "每日访客数与浏览量",
+      "week": "每周访客数与浏览量"
+    },
+    "tip": "{{date}} · 访客 {{visitors}} · 浏览 {{pageviews}}",
+    "tipWeek": "{{date}} 当周 · 访客 {{visitors}} · 浏览 {{pageviews}}",
+    "date": "日期",
+    "visitors": "访客",
+    "pageviews": "浏览",
+    "empty": "所选周期暂无数据"
+  },
+  "more": {
+    "summary": "热门页面、国家与设备",
+    "pages": "热门页面",
+    "countries": "国家和地区",
+    "devices": "设备",
+    "note": "地区按网络出口位置统计，代理或虚拟专用网络会影响结果。"
+  },
+  "langName": {
+    "zh-TW": "繁中",
+    "zh-CN": "简中",
+    "en": "英文",
+    "ja": "日文",
+    "ko": "韩文"
+  },
+  "pageName": {
+    "suffix": "（{{lang}}）",
+    "home": "首页{{suffix}}",
+    "blog": "文档{{suffix}}",
+    "post": "《{{title}}》{{suffix}}"
+  },
+  "posts": {
+    "heading": "文档表现",
+    "note": "合并统计同一文档的各语言版本。滚动深度按最远位置计算，阅读时长按字数估算。点赞和评论为累计值。",
+    "empty": "所选周期暂无文档访问记录",
+    "col": {
+      "post": "文档",
+      "visitors": "访客数",
+      "scroll": "滚动深度",
+      "time": "平均停留时长",
+      "read": "预计阅读时长",
+      "hearts": "点赞数",
+      "comments": "评论数"
+    },
+    "readMinutes": "{{n}} 分"
+  },
+  "sources": {
+    "heading": "访问来源与入口页",
+    "note": "直接访问包含未提供来源信息的访问。",
+    "people": "{{count}} 人"
+  },
+  "search": {
+    "heading": "Google 搜索表现",
+    "setup": "未接入 Search Console。请在服务器配置服务账号文件路径 <code>GSC_SERVICE_ACCOUNT_FILE</code>。",
+    "error": "搜索统计读取失败（{{error}}）",
+    "note": "搜索数据存在延迟，最近几天的统计可能不完整。",
+    "empty": "所选周期暂无搜索数据",
+    "col": {
+      "query": "搜索词",
+      "clicks": "点击",
+      "impressions": "展示",
+      "ctr": "点击率",
+      "position": "平均排名"
+    }
+  },
+  "reactions": {
+    "heading": "互动明细",
+    "note": "最近 50 条互动，包含新增和取消。来源、地区和设备以实际记录为准。",
+    "loadFailed": "互动记录读取失败（{{message}}）",
+    "deleted": "（已删除）",
+    "post": "在《{{title}}》点了 {{value}}",
+    "postUndo": "收回了 {{value}}，在《{{title}}》",
+    "site": "在首页留下印记",
+    "commentThought": "给动态记录「{{title}}」底下的一条留言点赞",
+    "commentMessages": "给留言页的一条留言点赞",
+    "commentDeleted": "给一条已删除的留言点赞",
+    "commentPost": "给《{{title}}》的一条留言点赞",
+    "commentOther": "给 /{{on}} 的一条留言点赞",
+    "thoughtLike": "喜欢动态记录「{{title}}」",
+    "thoughtDislike": "不喜欢动态记录「{{title}}」",
+    "thoughtUnlike": "收回了对动态记录「{{title}}」的喜欢",
+    "thoughtUndislike": "收回了对动态记录「{{title}}」的不喜欢",
+    "unknownCountry": "地区未知",
+    "from": "从 {{referrer}}",
+    "direct": "直接访问",
+    "device": {
+      "mobile": "手机",
+      "desktop": "电脑"
+    },
+    "beforeLog": "开始记录之前",
+    "current": "目前",
+    "totals": "文档获赞 {{hearts}} 次，首页印记 {{marks}} 次，暂无逐条记录。"
+  },
+  "setup": {
+    "intro": "配置 Plausible 统计接口",
+    "step1": "在 Plausible 的 <b>Account Settings</b> → <b>API Keys</b> → <b>New API Key</b> 创建 <b>Stats API</b> 密钥。",
+    "step2": "在服务器的 <code>.env.backend</code> 配置 <code>PLAUSIBLE_API_KEY</code>。若统计平台的站点标识与主站域名不同，还需设置 <code>PLAUSIBLE_SITE_ID</code>。",
+    "step3": "重新创建后端容器并刷新统计页面。",
+    "keyNote": "密钥仅保存在服务器端。"
+  }
+}

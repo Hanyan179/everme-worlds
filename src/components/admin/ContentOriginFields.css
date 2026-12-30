@@ -1,0 +1,15 @@
+.adm-origin-fields {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	gap: var(--space-4);
+	align-items: start;
+}
+.adm-origin-visibility {
+	grid-column: 1 / -1;
+	justify-self: start;
+}
+@container admin-content (max-width: 580px) {
+	.adm-origin-fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

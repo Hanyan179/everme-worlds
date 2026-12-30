@@ -1,0 +1,20 @@
+{
+  "saved": "網站歷程已儲存",
+  "level": {
+    "0": "一般",
+    "1": "重要",
+    "2": "主要里程碑"
+  },
+  "startHead": "起始日期",
+  "startHint": "留空時使用第一篇文章的發佈日期。",
+  "date": "日期",
+  "startDate": "起點日期",
+  "milestonesHead": "重要事件",
+  "milestoneDate": "第 {{n}} 個里程碑的日期",
+  "what": "事件說明",
+  "milestone": "里程碑",
+  "size": "重要程度",
+  "milestoneSize": "第 {{n}} 個事件的重要程度",
+  "milestoneN": "第 {{n}} 個里程碑",
+  "add": "＋ 新增事件"
+}

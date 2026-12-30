@@ -1,0 +1,14 @@
+{
+  "label": "出典",
+  "unknown": "未設定",
+  "url": "原文リンク（任意）",
+  "showUrl": "訪問者に原文リンクを表示",
+  "platform": {
+    "site": "このサイト",
+    "x": "X",
+    "feishu": "Feishu",
+    "douyin": "抖音（Douyin）",
+    "xiaohongshu": "小紅書",
+    "other": "その他"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Everme 内容关联"
+  short_description: "核对资料、项目和场景的关系，预演后依授权保存并回读"
+  default_prompt: "用 $everme-links 帮我判断应该怎样关联指定的两份资料，先给出依据与预演结果。"

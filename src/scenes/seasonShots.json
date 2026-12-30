@@ -1,0 +1,7 @@
+[
+  { "scene": "alpine-peaks", "name": "ice-flower", "at": 1 },
+  { "scene": "cascade-falls", "name": "water-lily", "at": 0.734 },
+  { "scene": "prairie-aurora", "name": "butterfly", "at": 1 },
+  { "scene": "mirror-bay", "name": "maple-leaf", "at": 0.47 },
+  { "scene": "mirror-bay", "name": "lighthouse", "at": 1 }
+]

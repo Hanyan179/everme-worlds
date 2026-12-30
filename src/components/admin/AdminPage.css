@@ -1,0 +1,1284 @@
+/* 后台共用布局：清楚的标题、列表和数据卡片，独立于公开站点的场景表现。 */
+.adm-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-10) var(--space-10) var(--space-12);
+  animation: none;
+}
+
+/* 一列一筆的清單頁（標籤、分類、帳號…）：拉到兩千寬只會讓名字跟按鈕隔一整個螢幕，
+   收成一欄放在右邊置中 */
+.adm-page-narrow {
+  max-width: 1200px;
+}
+
+/* 分页切换保持即时，不为后台操作增加装饰性进场。 */
+.adm-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  animation: none;
+}
+
+/* ── 頁首 ── */
+.adm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.adm-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.adm-head-text > .adm-caps {
+  font-size: var(--fs-13);
+  line-height: var(--lh-150);
+}
+
+.adm-h1 {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3-5);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-28);
+  font-weight: 600;
+  line-height: var(--lh-130);
+  color: var(--ink);
+}
+
+.adm-latin {
+  display: none;
+  font-family: var(--latin-display);
+  font-size: var(--fs-28);
+  color: var(--ink-subtle);
+}
+
+.adm-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2-5);
+}
+
+/* 分段用字号和留白区分，避免每个标题都拉出装饰线。 */
+.adm-section-head {
+  margin: 0 0 var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.adm-rule {
+  flex: 1;
+}
+
+.adm-page .adm-section-head a {
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.adm-page .adm-section-head a:hover,
+.adm-page .adm-section-head a:focus-visible {
+  color: var(--ink);
+}
+
+/* ── 列：點線分隔 ── */
+.adm-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-row {
+  box-sizing: border-box;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.adm-page a.adm-row {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.adm-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.adm-row-title {
+  overflow: hidden;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--dur-150) ease;
+}
+
+.adm-page a.adm-row:hover .adm-row-title,
+.adm-page a.adm-row:focus-visible .adm-row-title {
+  color: var(--signal);
+}
+
+.adm-row-sub {
+  font-size: var(--fs-13);
+  color: var(--ink-subtle);
+}
+
+.adm-meta {
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-12);
+  color: var(--ink-subtle);
+}
+
+/* 列首的記號：空心圓是等著處理，朱色叉號是壞了（不單靠顏色，形狀也不同） */
+.adm-mark {
+  flex: none;
+  width: 14px;
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  text-align: center;
+  color: var(--ink-subtle);
+}
+
+.adm-mark[data-tone="flare"] {
+  color: var(--danger);
+}
+
+.adm-page .adm-row-action {
+  flex: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-12);
+  letter-spacing: 0;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.adm-page .adm-row-action:hover,
+.adm-page .adm-row-action:focus-visible {
+  color: var(--ink);
+}
+
+.adm-empty {
+  padding: var(--space-5) 0;
+  font-size: var(--fs-14);
+  color: var(--ink-subtle);
+}
+
+/* 数字用浅底内容区组织，保持主次清楚。 */
+.adm-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 1100px) {
+  .adm-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.adm-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  padding: var(--space-5) var(--space-5-5);
+  background: var(--admin-glass-panel);
+  border: var(--space-px) solid var(--admin-glass-border);
+  border-radius: var(--r-20);
+  box-shadow: var(--admin-glass-card-shadow);
+}
+
+.adm-tile-num {
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-28);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-110);
+  color: var(--ink);
+}
+
+.adm-tile-sub {
+  font-size: var(--fs-13);
+  color: var(--ink-subtle);
+}
+
+/* 一組靠得比較近的東西（工具列＋表格＋頁尾）：頁面層的間距是 48px，組內用小一點的 */
+.adm-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ── 工具列：左邊是分頁，右邊是搜尋 ── */
+.adm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-1);
+}
+
+.adm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* 页签用稳定的选中底色，圆点只表达尚未保存的修改。 */
+.adm-tab {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3-5);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  color: var(--ink-muted);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+  cursor: pointer;
+  transition:
+    color var(--dur-150) ease,
+    background-color var(--dur-150) ease,
+    border-color var(--dur-150) ease;
+}
+
+.adm-tab:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+
+.adm-tab[aria-pressed="true"],
+.adm-tab[aria-selected="true"] {
+  color: var(--ink);
+  background: var(--signal-wash);
+  border-color: var(--admin-glass-active-border);
+  box-shadow: inset 0 1px 0 var(--admin-glass-specular);
+  font-weight: 600;
+}
+
+.adm-tab-dot {
+  display: none;
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-round);
+  transition:
+    background-color var(--dur-250) ease,
+    border-color var(--dur-250) ease,
+    box-shadow var(--dur-400) var(--easing-out);
+}
+
+.adm-tab[aria-pressed="true"] .adm-tab-dot,
+.adm-tab[aria-selected="true"] .adm-tab-dot {
+  background: var(--signal);
+  border-color: var(--signal);
+  box-shadow: none;
+}
+
+/* 這個分頁有改了還沒存的東西：點是空心的琥珀 */
+.adm-tab[data-dirty] .adm-tab-dot {
+  display: block;
+  border-color: var(--signal);
+}
+
+/* 小格子的切換（語系）：跟站台設定的「預設語系」同一種長相。
+   分頁是圓點、這是格子，同一頁上下兩層才分得開 */
+.adm-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--admin-glass-panel);
+  border: 1px solid var(--admin-glass-border-subtle);
+  border-radius: var(--r-full);
+  box-shadow: inset 0 1px 0 var(--admin-glass-specular);
+}
+
+.adm-seg-item {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: 0 var(--space-3);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-full);
+  color: var(--ink-muted);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-13);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color var(--dur-150) ease,
+    background-color var(--dur-150) ease;
+}
+
+.adm-seg-item:last-child {
+  border-right: 0;
+}
+
+.adm-seg-item:hover {
+  color: var(--ink);
+}
+
+.adm-seg-item[aria-pressed="true"] {
+  background: var(--signal);
+  box-shadow: var(--admin-glass-field-shadow);
+  color: var(--on-signal);
+  font-weight: 600;
+}
+
+.adm-seg-item:focus-visible {
+  outline: none;
+  box-shadow: var(--admin-glass-focus-ring);
+}
+
+/* 格子旁的小數字（寫了幾頁、幾句可能過期） */
+.adm-seg-count {
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  color: var(--ink-subtle);
+}
+
+/* 搜索与输入使用统一的玻璃边框与胶囊圆角。 */
+.adm-prompt {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--admin-glass-input);
+  backdrop-filter: blur(var(--blur-8)) saturate(1.4);
+  transition:
+    border-color var(--dur-200) ease,
+    background-color var(--dur-200) ease;
+}
+
+.adm-prompt:focus-within {
+  border-color: var(--admin-glass-focus-border);
+  background: var(--admin-glass-panel-hover);
+  box-shadow: var(--admin-glass-focus-ring);
+}
+
+.adm-prompt-mark {
+  display: none;
+}
+
+.adm-prompt input,
+.adm-prompt textarea {
+  flex: 1;
+  width: 180px;
+  min-width: 140px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+}
+
+/* ── 表單（對話框裡的新增／編輯）：每一欄上面一行等寬小字，下面一個細框 ── */
+.adm-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+/* 框的顏色与圆角由 AdminTheme 与 AdminGlass 控件共同决定 */
+.adm-field :is(input:not(.adm-glass-input-inner), textarea, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3-5);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--admin-glass-border-subtle);
+  border-radius: var(--r-16);
+  background: var(--admin-glass-input);
+  backdrop-filter: blur(var(--blur-8)) saturate(1.4);
+  box-shadow: var(--admin-glass-field-shadow);
+  outline: none;
+  color: var(--ink);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+  line-height: var(--lh-150);
+  transition:
+    border-color var(--dur-150) ease,
+    background-color var(--dur-150) ease,
+    box-shadow var(--dur-150) ease;
+}
+
+.adm-field input:not([type="checkbox"], [type="radio"], [type="file"], .adm-glass-input-inner) {
+  height: 40px;
+  padding: 0 var(--space-3-5);
+  border-radius: var(--r-full);
+}
+
+.adm-field :is(input:not(.adm-glass-input-inner), textarea):hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--admin-glass-panel-hover);
+}
+
+.adm-field :is(input:not(.adm-glass-input-inner), textarea):focus-visible {
+  border-color: var(--admin-glass-focus-border);
+  background: var(--admin-glass-panel-hover);
+  box-shadow: var(--admin-glass-focus-ring);
+}
+
+.adm-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.adm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+/* 表單裡的一段（例如「各語系的譯名」）：上面一條點線隔開 */
+.adm-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.adm-form-note {
+  margin: 0;
+  font-size: var(--fs-12);
+  line-height: var(--lh-170);
+  color: var(--ink-subtle);
+}
+
+.adm-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2-5);
+}
+
+/* 當成標籤用的等寬小字：AdminTheme 給 label 的字級與顏色要蓋回來 */
+.admin-layout label.adm-caps {
+  font-size: var(--fs-13);
+  color: var(--ink-muted);
+}
+
+/* 多行的（回覆框）：提示符停在第一行 */
+.adm-prompt-multi {
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-3-5);
+}
+
+.adm-prompt-multi .adm-prompt-mark {
+  line-height: var(--lh-170);
+}
+
+.adm-prompt-multi textarea {
+  width: auto;
+  font-size: var(--fs-16);
+  line-height: var(--lh-170);
+  resize: vertical;
+}
+
+.adm-prompt select {
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+}
+
+/* 一排的小表單（封鎖名單、關鍵字）：輸入框＋按鈕 */
+.adm-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2-5);
+}
+
+.adm-grow {
+  flex: 1 1 220px;
+}
+
+.adm-mono {
+  font-family: var(--mono-font);
+}
+
+/* 按鈕上的快捷鍵提示 */
+:is(.adm-btn, .adm-glass-btn) kbd {
+  margin-left: var(--space-0-5);
+  font-family: var(--mono-font);
+  font-size: var(--fs-11);
+  color: currentColor;
+  opacity: 0.8;
+}
+
+.adm-btn:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.adm-btn:disabled:hover {
+  border-color: var(--line);
+}
+
+/* 分頁器 */
+.adm-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+/* 標籤片：細線框，後面一顆拿掉的 × */
+.adm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-chip {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: 0 var(--space-1) 0 var(--space-3);
+  border: var(--space-px) solid var(--admin-glass-border);
+  border-radius: var(--r-full);
+  background: var(--admin-glass-panel);
+  box-shadow: var(--admin-glass-field-shadow);
+  font-size: var(--fs-13);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.adm-chip-x {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--r-full);
+  color: var(--ink-subtle);
+  font-family: var(--mono-font);
+  font-size: var(--fs-12);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-150) ease,
+    color var(--dur-150) ease;
+}
+
+.adm-chip-x:hover,
+.adm-chip-x:focus-visible {
+  background: var(--admin-glass-danger-soft-bg);
+  color: var(--admin-glass-danger-soft-ink);
+}
+
+/* 對話框裡的多行輸入（編輯留言） */
+.adm-dialog-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 140px;
+  padding: var(--space-3) var(--space-3-5);
+  border: 1px solid var(--admin-glass-border-subtle);
+  border-radius: var(--r-16);
+  background: var(--admin-glass-input);
+  box-shadow: var(--admin-glass-field-shadow);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-14);
+  line-height: var(--lh-170);
+  resize: vertical;
+}
+
+/* ── 表格：半透玻璃卡片与毛玻璃表头 ── */
+.adm-table-wrap {
+  overflow-x: auto;
+  background: var(--admin-glass-panel);
+  border: var(--space-px) solid var(--admin-glass-border);
+  border-radius: var(--r-20);
+  backdrop-filter: blur(var(--blur-12)) saturate(1.5);
+  box-shadow: var(--admin-glass-card-shadow);
+}
+
+.adm-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+}
+
+.adm-table th {
+  padding: var(--space-3) var(--space-4);
+  background: var(--wash);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  color: var(--ink-subtle);
+}
+
+.adm-table td {
+  padding: var(--space-3-5) var(--space-4);
+  vertical-align: middle;
+}
+
+.adm-table :is(th, td):first-child {
+  padding-left: var(--space-4);
+}
+
+.adm-table :is(th, td):last-child {
+  padding-right: var(--space-4);
+  position: sticky;
+  right: 0;
+  background: var(--admin-surface-solid);
+  box-shadow: var(--admin-sticky-shadow);
+}
+
+.adm-table th:last-child {
+  background: var(--admin-surface-solid);
+  box-shadow: var(--admin-sticky-shadow);
+}
+
+.adm-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+/* 標題欄吃掉剩下的寬度，其他欄縮到內容的寬度 */
+.adm-table :is(th, td):not(:first-child) {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.adm-cell-title {
+  min-width: 180px;
+}
+
+.adm-page .adm-title-link {
+  display: block;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color var(--dur-150) ease;
+}
+
+.adm-page .adm-title-link:hover,
+.adm-page .adm-title-link:focus-visible {
+  color: var(--signal);
+}
+
+.adm-tags {
+  display: block;
+  margin-top: var(--space-1);
+}
+
+/* ── 封面（書架）：2:3 的細框；沒有封面就是一個點線框 ── */
+.adm-cover {
+  flex: none;
+  box-sizing: border-box;
+  width: 46px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.adm-cover-empty {
+  border-style: dotted;
+  border-color: var(--line-strong);
+}
+
+.adm-cover-large {
+  width: 96px;
+}
+
+.adm-book-rating {
+  flex: none;
+  width: 52px;
+  text-align: right;
+}
+
+.adm-book-cover-field {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+/* 外部書目的搜尋結果：可以點的列 */
+.adm-hits {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-16);
+  background: var(--admin-glass-panel);
+  box-shadow: var(--admin-glass-card-shadow);
+}
+
+.adm-hit {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-2-5) var(--space-3);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--admin-ui-font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.adm-hit:hover,
+.adm-hit:focus-visible {
+  background: var(--wash);
+}
+
+/* 帳號：頭像（圓形，只有這裡用圓） */
+.adm-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.adm-avatar {
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-round);
+  object-fit: cover;
+}
+
+.adm-avatar-empty {
+  border-style: dotted;
+  border-color: var(--line-strong);
+}
+
+/* 表格裡的小下拉（改角色） */
+.adm-prompt-compact {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+}
+
+/* 不是連結的名稱（標籤、分類、書名） */
+.adm-cell-name {
+  display: block;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.adm-cell-text {
+  font-size: var(--fs-14);
+  color: var(--ink-muted);
+}
+
+.adm-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* 行操作使用轻量化玻璃胶囊，悬停和聚焦时高亮。 */
+.adm-icon-btn {
+  box-sizing: border-box;
+  min-width: 32px;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  background: var(--admin-glass-panel);
+  border: var(--space-px) solid var(--admin-glass-border-subtle);
+  border-radius: var(--r-full);
+  box-shadow: inset 0 1px 0 var(--admin-glass-specular);
+  color: var(--ink-muted);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-200) ease,
+    background-color var(--dur-200) ease,
+    color var(--dur-200) ease;
+}
+
+.admin-layout a.adm-icon-btn {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.adm-icon-btn:hover,
+.adm-icon-btn:focus-visible,
+.admin-layout a.adm-icon-btn:hover,
+.admin-layout a.adm-icon-btn:focus-visible {
+  background: var(--admin-glass-panel-hover);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.adm-icon-btn-flare {
+  color: var(--ink-subtle);
+}
+
+.adm-icon-btn-flare:hover,
+.adm-icon-btn-flare:focus-visible {
+  background: var(--admin-glass-danger-soft-bg);
+  border-color: transparent;
+  color: var(--admin-glass-danger-soft-ink);
+}
+
+/* ── 左右兩欄（總覽的「最近動過」與「訊號」）：窄的時候疊起來 ── */
+.adm-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.adm-split-main {
+  flex: 3 1 420px;
+  min-width: 0;
+}
+
+.adm-split-side {
+  flex: 2 1 300px;
+  min-width: 0;
+}
+
+.adm-meta[data-tone="flare"] {
+  color: var(--danger);
+}
+
+/* ── 語系點：有的實心、缺的空心 ── */
+.adm-locs {
+  flex: none;
+  display: inline-flex;
+  gap: var(--space-2);
+  font-family: var(--mono-font);
+  font-size: var(--fs-10);
+  color: var(--ink-subtle);
+}
+
+.adm-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.adm-loc-dot {
+  box-sizing: border-box;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--ink-subtle);
+  border-radius: var(--r-round);
+}
+
+.adm-loc[data-has] .adm-loc-dot {
+  background: var(--ink-muted);
+}
+
+/* 狀態：已發佈是實墨，其他退一階 */
+.adm-status {
+  flex: none;
+  font-size: var(--fs-13);
+  color: var(--ink-subtle);
+}
+
+.adm-status[data-status="published"] {
+  color: var(--ink);
+}
+
+/* 排程是「等一下會發生」的訊號，用琥珀 */
+.adm-status[data-status="scheduled"] {
+  color: var(--signal);
+}
+
+/* 回收裡的：標題退成淡墨，一眼分得出不是活著的文章 */
+.adm-table tr[data-status="trashed"] .adm-title-link {
+  color: var(--ink-subtle);
+}
+
+@container admin-content (max-width: 960px) {
+  .adm-page {
+    padding: var(--space-7) var(--space-6) var(--space-10);
+  }
+  .adm-table th,
+  .adm-table td {
+    padding: var(--space-3);
+  }
+}
+
+@media (max-width: 768px) {
+  .adm-page {
+    gap: var(--space-6);
+    padding: var(--space-6) var(--space-4) var(--space-12);
+  }
+
+  .adm-h1 {
+    font-size: var(--fs-28);
+  }
+
+  .adm-latin {
+    font-size: var(--fs-28);
+  }
+}
+
+.adm-panel {
+  min-width: 0;
+  padding: var(--space-6);
+  border: var(--space-px) solid var(--adm-stroke);
+  border-radius: var(--r-16);
+  background: var(--adm-surface);
+  box-shadow: var(--adm-elevation);
+}
+.adm-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.adm-panel-heading h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-18);
+  font-weight: 600;
+  color: var(--ink);
+}
+.adm-panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.adm-panel-row .adm-select {
+  width: min(100%, 400px);
+}
+
+.adm-title-icon {
+  display: inline-flex;
+  align-self: center;
+  color: var(--signal);
+}
+.adm-title-icon svg {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.adm-category-node {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.adm-category-node > svg {
+  flex: none;
+  color: var(--ink-muted);
+  margin-inline: var(--space-2-5);
+}
+.adm-tag-suggestions {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  margin-top: var(--space-1-5);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  max-height: 12rem;
+  overflow-y: auto;
+  padding: var(--space-2-5);
+  background: var(--veil-3);
+  backdrop-filter: blur(var(--blur-24)) saturate(1.8);
+  border: 1px solid var(--admin-glass-border);
+  border-radius: var(--r-16);
+  box-shadow:
+    inset 0 1px 0 var(--admin-glass-specular),
+    var(--admin-glass-elev);
+}
+.adm-tag-picker,
+.adm-tag-picker .adm-chip,
+.adm-tag-option {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.adm-tag-option {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--admin-glass-border-subtle);
+  border-radius: var(--r-full);
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--admin-ui-font);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-150) ease,
+    border-color var(--dur-150) ease,
+    color var(--dur-150) ease;
+}
+.adm-tag-option:hover,
+.adm-tag-option:focus-visible {
+  background: var(--signal-wash);
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.adm-tag-filter {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.adm-tag-filter > .adm-tag-picker {
+  flex: 1 1 14rem;
+}
+.adm-tag-picker .adm-chip-x {
+  flex: none;
+}
+.adm-tag-picker .adm-tag-option[aria-selected="true"],
+.adm-tag-picker .adm-chip-x:focus-visible {
+  outline: var(--space-px) solid var(--signal);
+  outline-offset: var(--space-px);
+  background: var(--signal-wash);
+}
+
+.adm-tag-suggestions {
+  overscroll-behavior: contain;
+}
+.adm-chip-x:disabled {
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .adm-tag-picker .adm-tag-suggestions {
+    animation: adm-suggest-in var(--dur-150) var(--easing-out);
+  }
+  .adm-tag-picker .adm-chip {
+    animation: adm-chip-in var(--dur-200) var(--easing-out);
+  }
+  @keyframes adm-suggest-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-1));
+    }
+  }
+  @keyframes adm-chip-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+}
+@media (pointer: coarse) {
+  .adm-chip-x {
+    width: var(--space-9);
+    height: var(--space-9);
+  }
+  .adm-tag-option {
+    min-height: 44px;
+  }
+}
+
+.adm-role-choice {
+  min-width: 8rem;
+}
+.adm-column-caption {
+  display: none;
+}
+@container admin-content (width < 740px) {
+  .adm-stack-table,
+  .adm-stack-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .adm-stack-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: var(--space-px);
+    height: var(--space-px);
+    overflow: hidden;
+  }
+  .adm-stack-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-bottom: var(--space-px) solid var(--line);
+  }
+  .adm-table.adm-stack-table tbody tr td {
+    position: static;
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .adm-table.adm-stack-table tbody tr td:first-child {
+    flex: 1 0 100%;
+    white-space: normal;
+  }
+  .adm-stack-table .adm-category-node > div {
+    min-width: 0;
+  }
+  .adm-stack-table .adm-cell-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .adm-column-caption {
+    display: inline;
+  }
+  .adm-stack-table tbody td:last-child {
+    margin-inline-start: auto;
+  }
+}
+
+@container admin-content (width < 740px) {
+  .adm-stack-table .adm-user,
+  .adm-stack-table .adm-user > .adm-cell-name {
+    min-width: 0;
+  }
+  .adm-table.adm-stack-table tr td:is(.adm-account-email, .adm-cell-title) {
+    flex-basis: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .adm-stack-table .adm-column-caption {
+    color: var(--ink-muted);
+    font-size: var(--fs-12);
+  }
+  .adm-stack-table .adm-row-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Shared surface for the management tables and editable sections. */
+.adm-sheet {
+  min-width: 0;
+  padding: var(--space-5) var(--space-6);
+  border: var(--space-px) solid var(--adm-stroke);
+  border-radius: var(--r-16);
+  background: var(--adm-surface);
+  box-shadow: var(--adm-elevation);
+}
+@container admin-content (width < 890px) {
+  .adm-sheet {
+    padding: var(--space-4);
+  }
+}
+@container admin-content (width < 520px) {
+  .adm-sheet {
+    padding: var(--space-3);
+  }
+}
+
+.adm-main > .document-list {
+  max-width: 1640px;
+}
+.adm-sheet .adm-table-wrap {
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: var(--r-6);
+  box-shadow: none;
+}
+.adm-sheet .adm-table-wrap .adm-table th {
+  font-size: var(--fs-12);
+  font-weight: 550;
+  color: var(--adm-quiet);
+  background: var(--adm-plot);
+}
+.adm-sheet .adm-table-wrap .adm-table td:last-child {
+  background: var(--adm-surface);
+  box-shadow: none;
+}
+.adm-sheet .adm-table-wrap .adm-table th:last-child {
+  box-shadow: none;
+  text-align: end;
+}
+.adm-sheet .adm-table-wrap .adm-table tbody tr:hover {
+  background: var(--adm-shade);
+}
+.adm-sheet .adm-table-wrap .adm-table :is(td, th) {
+  padding-inline: var(--space-3);
+}
+.adm-sheet .adm-table-wrap .adm-table td {
+  padding-block: var(--space-3);
+}
+.adm-sheet .adm-table .adm-row-actions {
+  justify-content: flex-end;
+}
+.adm-sheet .adm-table-wrap .adm-table .adm-title-link {
+  color: var(--ink);
+}
+.adm-sheet .adm-table-wrap .adm-table a.adm-title-link:hover {
+  color: var(--adm-data-a);
+}
+@container admin-content (width < 740px) {
+  .adm-sheet .adm-table-wrap .adm-table.adm-stack-table tbody td {
+    padding: 0;
+  }
+  .adm-sheet .adm-table-wrap .adm-table.adm-stack-table tbody tr {
+    padding-inline: 0;
+  }
+  .adm-sheet .adm-table.adm-stack-table .adm-title-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

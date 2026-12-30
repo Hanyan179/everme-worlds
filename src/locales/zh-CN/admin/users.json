@@ -1,0 +1,46 @@
+{
+  "role": {
+    "owner": "站长",
+    "admin": "管理员",
+    "reader": "读者"
+  },
+  "roleChanged": "已把 {{name}} 改为{{role}}",
+  "roleChangeFailed": "更改角色失败",
+  "meta": "站长 {{owner}} · 管理员 {{admin}} · 读者 {{reader}}",
+  "refresh": "刷新",
+  "listLabel": "账号列表",
+  "hint": "仅列出通过第三方登录的账号。角色变更需站长确认。",
+  "searchLabel": "搜索账号",
+  "searchPlaceholder": "名字、邮箱、登录方式",
+  "noMatch": "没有找到匹配的账号。",
+  "empty": "暂无第三方登录记录。本地账号单独管理。",
+  "col": {
+    "name": "账号名称",
+    "email": "邮箱",
+    "provider": "登录方式",
+    "role": "角色",
+    "joined": "首次登录",
+    "changeRole": "角色管理"
+  },
+  "you": "你",
+  "roleSelectLabel": "{{name}}的角色",
+  "someone": "这位",
+  "confirmTitle": "更改角色？",
+  "confirmDesc": "把 {{name}} 从{{from}}改为{{to}}。",
+  "confirmDescAdmin": "将「{{name}}」的角色从{{from}}更改为{{to}}。管理员可进入后台、编辑文档和审核评论。",
+  "cancel": "取消",
+  "confirm": "确认更改",
+  "session": "当前登录",
+  "local": "本地账号",
+  "directory": "第三方登录账号",
+  "summary": "查看登录身份与角色权限",
+  "allRoles": "全部角色",
+  "filterRole": "按角色筛选",
+  "permission": "角色权限",
+  "scope": {
+    "OWNER": "管理全站、私有资料和账号权限",
+    "ADMIN": "维护站点内容，处理评论和订阅",
+    "USER": "浏览公开内容，无后台访问权限"
+  },
+  "readOnly": "不可修改"
+}

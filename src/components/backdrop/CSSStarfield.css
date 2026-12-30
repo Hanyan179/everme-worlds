@@ -1,0 +1,187 @@
+/* 全站季節暮色底層與後備星點 —— 首屏 SSR 即呈現當季天光漸層，不再出現純黑底閃屏 */
+.css-starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--world-ssr-sky);
+}
+.landscape-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* First paint and devices without WebGL see the same two tails entering from the right. */
+.css-starfield[data-scene="comet-orbit"] {
+  --comet-x: 59%;
+  --comet-y: 39%;
+  background:
+    radial-gradient(
+      circle at var(--comet-x) var(--comet-y),
+      #edf6ef 0 1px,
+      #b6dfdf 2px,
+      rgb(123 193 207 / 58%) 4px,
+      rgb(77 151 172 / 18%) 10px,
+      transparent 23px
+    ),
+    radial-gradient(ellipse at 78% 44%, #162531 0%, #0c151e 43%, #080f17 90%);
+}
+.css-starfield[data-scene="hearth-ridge"] {
+  background:
+    radial-gradient(ellipse 46% 42% at 72% 76%, rgb(233 176 108 / 16%), rgb(146 96 48 / 5%) 55%, transparent),
+    radial-gradient(ellipse 68% 54% at 56% 32%, #132238 0%, #09101d 54%, #06090f 100%);
+}
+.css-starfield[data-scene="comet-orbit"]::before,
+.css-starfield[data-scene="comet-orbit"]::after {
+  content: "";
+  position: absolute;
+  left: var(--comet-x);
+  top: var(--comet-y);
+  width: min(52vw, 78svh);
+  height: clamp(8px, 1.6vw, 24px);
+  transform-origin: left center;
+  transform: translateY(-50%) rotate(12deg);
+  background: radial-gradient(
+    ellipse farthest-side at left,
+    rgb(158 223 230 / 72%),
+    rgb(83 171 193 / 24%) 55%,
+    transparent
+  );
+}
+.css-starfield[data-scene="comet-orbit"]::after {
+  height: clamp(12px, 2.2vw, 36px);
+  width: min(42vw, 66svh);
+  transform: translateY(-50%) rotate(24deg);
+  background: radial-gradient(
+    ellipse farthest-side at left,
+    rgb(208 222 223 / 40%),
+    rgb(139 169 185 / 14%) 55%,
+    transparent
+  );
+}
+@media (max-width: 767px) {
+  .css-starfield[data-scene="comet-orbit"] {
+    --comet-x: 29%;
+    --comet-y: 29%;
+  }
+  .css-starfield[data-scene="comet-orbit"]::before {
+    width: 75vw;
+  }
+  .css-starfield[data-scene="comet-orbit"]::after {
+    width: 62vw;
+  }
+}
+
+/* 全站持久地球多地貌自然舞台（位於後備星空之上、主內容容器 z-index 10 之下） */
+.everme-world-stage,
+.everme-horizon-world {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.everme-world-canvas,
+.everme-world-fg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.css-stars {
+  position: absolute;
+  inset: -50%;
+  background-repeat: repeat;
+  will-change: transform;
+  /* 2026-10 翻新：星空退到底下當紙的紋理，讓各頁自己的星軌、彗星浮出來 */
+  opacity: 0.5;
+}
+
+/* 遠景：細密小星，慢漂 */
+.css-stars--far {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, var(--ink-muted), transparent),
+    radial-gradient(1px 1px at 80px 120px, var(--ink-subtle), transparent),
+    radial-gradient(1px 1px at 160px 60px, var(--line-strong), transparent),
+    radial-gradient(1px 1px at 230px 180px, var(--ink-subtle), transparent),
+    radial-gradient(1px 1px at 300px 90px, var(--line-strong), transparent);
+  background-size: 340px 240px;
+  animation: starfield-drift 140s linear infinite;
+  opacity: 0.7;
+}
+
+/* 近景：稀疏亮星，稍快、帶呼吸 */
+.css-stars--near {
+  background-image:
+    radial-gradient(1.6px 1.6px at 50px 80px, var(--ink), transparent),
+    radial-gradient(1.6px 1.6px at 200px 150px, var(--ink-body), transparent),
+    radial-gradient(2px 2px at 320px 40px, var(--ink-body), transparent);
+  background-size: 420px 320px;
+  animation:
+    starfield-drift 90s linear infinite,
+    starfield-twinkle 6s ease-in-out infinite;
+}
+
+@keyframes starfield-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-340px, -240px, 0);
+  }
+}
+
+@keyframes starfield-twinkle {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .css-stars {
+    animation: none;
+  }
+}
+
+/* 頁面自己畫背景時（hooks/useBareSky）讓位 */
+.css-starfield {
+  transition: opacity var(--dur-700) ease;
+}
+
+html[data-sky="bare"] .css-starfield {
+  opacity: 0;
+}
+
+/* 換主題的那幾秒（html[data-stage]，layout/ThemeSwitchDot）：燈暗下來，跟 3D 的星空一起淡出 */
+.css-stars {
+  transition: opacity var(--dur-500) ease;
+}
+html[data-stage] .css-stars {
+  opacity: 0;
+}
+
+/* Do not request stills on devices where the live canvas is available. */
+html.no-gpu .world-still{
+  position: absolute;
+  inset: 0;
+  background: center center / cover no-repeat var(--screen);
+}
+html.no-gpu .everme-world-stage,
+html.no-gpu .earth-orbit-stage :is(.camera-dock,.cta-icon-pill,.spatial-callout-layer) {
+  display: none;
+}
+html.no-gpu[data-passage] .main-content-container > main :is(.earth-landscape,.earth-orbit-stage,.universe-home){
+  opacity:1;
+}
+@media(max-aspect-ratio: 47/50){
+  html.no-gpu .world-still{background-image:var(--portrait)}
+}

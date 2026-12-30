@@ -1,0 +1,306 @@
+import { infiniteQueryOptions, keepPreviousData, queryOptions, type QueryClient } from '@tanstack/react-query';
+import type {
+  CategoriesResponse,
+  CategoryRow,
+  PostDetailResponse,
+  PostListItem,
+  PostsListResponse,
+  ReactionRow,
+  ReactionsResponse,
+  SeriesDetailResponse,
+  SeriesPostRow,
+  TagRow,
+  TagsResponse,
+} from '@everme/api-types';
+import { apiUrl } from '@/lib/api';
+import { compileMarkdown, compileMdx } from '@/lib/mdx/mdx-compile';
+import { renderMermaidSvgs } from '@/lib/mdx/mermaidRender';
+import { extractHeadings, type TocHeading } from '@/lib/mdx/blogContent';
+import { readMinutes } from '@/lib/readTime';
+import { articleCalendarDay } from '@/lib/serverDate';
+type Post = PostListItem;
+
+// 文章多帶 server 端編譯好的內文（序列化的 hast，MDX 與 markdown 都有）與 mermaid／Sketch 的 SVG 對照表。
+// 編好之後原文（content）就換成空字串：瀏覽器端用得到原文的只有閱讀時間與目錄，這兩個在這裡先算好。
+// 原文會跟著 dehydrate 進每一篇文章頁的 HTML（長文一篇 10KB 以上），而內文已經在 compiledMdx 裡了。
+// 編譯失敗的那條路不換：BodyFallback 要拿原文自己畫。
+export type PostDetail = PostDetailResponse & {
+  compiledMdx?: string;
+  mermaidSvgs?: Record<string, string>;
+  readMinutes?: number;
+  headings?: TocHeading[];
+};
+
+const compiled = (data: PostDetailResponse, compiledMdx: string, mermaidSvgs: Record<string, string> | undefined) => ({
+  ...data,
+  content: '',
+  readMinutes: readMinutes(data.content),
+  headings: extractHeadings(data.content),
+  compiledMdx,
+  mermaidSvgs,
+});
+
+// 單篇文章（/api/posts/:id?lang=）。route loader 用 ensureQueryData 預取 → SSR head +
+// dehydrate；BlogPost（ClientOnly）hydrate 後 useQuery 讀同一份快取，消掉「loader + 元件
+// 各抓一次」的雙抓。404 = 該語系無此文（LOCALE_NOT_AVAILABLE），queryFn throw 讓 loader
+// 轉 notFound()、元件顯示語系缺失。
+export const postDetailQueryOptions = (id: string | number, lang: string) =>
+  queryOptions({
+    queryKey: ['post', 'detail', String(id), lang],
+    queryFn: async (): Promise<PostDetail> => {
+      // lang 空字串 = 取原文（不帶 lang 參數，對齊舊 articleCache/preview 的 no-lang 行為）。
+      const url = lang ? `/api/posts/${id}?lang=${encodeURIComponent(lang)}` : `/api/posts/${id}`;
+      const res = await fetch(apiUrl(url));
+      if (res.status === 404) throw new Error('LOCALE_NOT_AVAILABLE');
+      if (!res.ok) throw new Error('Post not found');
+      const data = (await res.json()) as PostDetailResponse;
+      if (data.message !== 'success') throw new Error('Post not found');
+      // 內文在 server 端編譯成 hast（compiler 不進 client bundle），結果隨 query dehydrate 到 client。
+      // MDX 與純 markdown 兩種格式都是；MDX 編譯失敗（Agent 寫錯語法，如 prose 裡有裸 <Tag>）→
+      // 不 404 整篇，改用 markdown 模式編（至少可讀，標籤會以文字出現）。
+      // mermaid 圖同樣在 server 端渲染（渲染器不進 client bundle），對照表隨 query dehydrate 到 client；
+      // 兩種格式都要，所以放在分支之前。
+      let mermaidSvgs: Record<string, string> | undefined;
+      try {
+        mermaidSvgs = await renderMermaidSvgs({ data: data.content });
+      } catch (e) {
+        console.error('[mermaid] 伺服器渲染失敗：', e);
+      }
+      if (data.format === 'mdx') {
+        try {
+          return compiled(data, await compileMdx({ data: data.content }), mermaidSvgs);
+        } catch (e) {
+          console.error('[mdx] 編譯失敗，退回 markdown 模式：', e);
+        }
+      }
+      try {
+        return compiled(data, await compileMarkdown({ data: data.content }), mermaidSvgs);
+      } catch (e) {
+        console.error('[markdown] 編譯失敗：', e);
+        return { ...data, mermaidSvgs };
+      }
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+
+// 列表頁資料改由 TanStack Query 管理。loader 用 prefetchQuery 預取 → SSR baked。
+// posts query 依 (locale, sortBy) 參數化：切換排序 = 換 queryKey 自動 refetch，
+// 且**帶著 locale**（舊的 client refetch 漏了 lang，/en/blog 切排序會抓成 zh-TW）。
+const STALE = 5 * 60 * 1000;
+
+export const postsListQueryOptions = (locale: string, sortBy: string) =>
+  queryOptions({
+    queryKey: ['posts', 'list', locale, sortBy],
+    // ⚠ 沒有這行的話，按「最新／最舊／熱門」會**整頁閃一下**。
+    //
+    // sortBy 進了 queryKey，換排序就是一個全新的 query：沒有快取 → `isPending` 為 true
+    // → Blog.tsx 的 `if (loading)` 直接把整頁換成全螢幕載入畫面 → 資料回來再換回去。
+    // 而且只有**第一次**按會閃，之後那個 key 有快取（staleTime 5 分鐘）就不閃了，
+    // 所以很容易被當成偶發或錯覺。
+    //
+    // keepPreviousData 讓舊資料留在畫面上直到新的回來：`isPending` 保持 false，
+    // 改由 `isPlaceholderData` 表示「這是上一份、新的還在路上」。
+    placeholderData: keepPreviousData,
+    queryFn: async (): Promise<Post[]> => {
+      const res = await fetch(apiUrl(`/api/posts?sortBy=${sortBy}&limit=100&lang=${locale}`));
+      if (!res.ok) throw new Error(`GET /api/posts ${res.status}`);
+      const data = (await res.json()) as PostsListResponse;
+      return data.posts;
+    },
+    staleTime: STALE,
+  });
+
+async function documentPage(locale: string, page: number, signal: AbortSignal, category = '', tag = '') {
+  const query = new URLSearchParams({ sortBy: 'newest', page: String(page), limit: '20', lang: locale });
+  if (category) query.set('category', category);
+  if (tag) query.set('tag', tag);
+  const response = await fetch(apiUrl('/api/posts?' + query.toString()), { signal });
+  if (!response.ok) throw new Error(`GET /api/posts ${response.status}`);
+  return (await response.json()) as PostsListResponse;
+}
+
+/** Keep the same first page for SSR and the browser. The server resolves
+ * publication, translation availability and descendant categories before paging. */
+export function documentPages(locale: string, category = '', tag = '') {
+  return infiniteQueryOptions({
+    queryKey: ['posts', 'list', locale, 'newest', 'pages', category, tag] as const,
+    initialPageParam: 1,
+    queryFn: ({ pageParam, signal }) => documentPage(locale, pageParam, signal, category, tag),
+    getNextPageParam: ({ pagination }) => (pagination.page < pagination.totalPages ? pagination.page + 1 : undefined),
+    staleTime: STALE,
+  });
+}
+
+const monthOf = (post?: Post) => articleCalendarDay(post?.created_at).slice(0, 7);
+
+/** Seek a month in the same newest-first public list, without loading every
+ * intervening page or moving the document library's own paging cursor. */
+export function olderDocumentsInMonth(locale: string, date: string, last?: PostsListResponse) {
+  const { page = 0, totalPages = 0 } = last?.pagination ?? {};
+  const tail = monthOf(last?.posts.at(-1));
+  return queryOptions({
+    queryKey: ['posts', 'month', locale, date, page, totalPages, tail] as const,
+    enabled: /^\d{4}-(0[1-9]|1[0-2])$/.test(date) && page < totalPages && tail >= date,
+    staleTime: 0,
+    gcTime: 0,
+    queryFn: async ({ signal }) => {
+      let first = page + 1;
+      let end = totalPages;
+      const pages = new Map<number, Post[]>();
+      async function load(n: number) {
+        const cached = pages.get(n);
+        if (cached) return cached;
+        const { posts } = await documentPage(locale, n, signal);
+        pages.set(n, posts);
+        return posts;
+      }
+      // The desired month may span several pages. Find its first possible
+      // page by the oldest date on each page, then read to its lower edge.
+      while (first < end && tail !== date) {
+        const mid = Math.floor((first + end) / 2);
+        if (monthOf((await load(mid)).at(-1)) > date) first = mid + 1;
+        else end = mid;
+      }
+      const found: Post[] = [];
+      for (let n = first; n <= totalPages; n++) {
+        const rows = await load(n);
+        found.push(...rows.filter((row) => monthOf(row) === date));
+        if (monthOf(rows.at(-1)) !== date) break;
+      }
+      return found;
+    },
+  });
+}
+
+export function documentFilters(search: Record<string, unknown>) {
+  const text = (v: unknown) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '');
+  return { category: text(search.category), tag: text(search.tag) };
+}
+
+export async function prefetchDocumentPages(client: QueryClient, locale: string, search: Record<string, unknown>) {
+  const { category, tag } = documentFilters(search);
+  await Promise.all([
+    client.prefetchQuery(blogCategoriesQueryOptions(locale)),
+    client.prefetchInfiniteQuery(documentPages(locale)),
+    category || tag ? client.prefetchInfiniteQuery(documentPages(locale, category, tag)) : undefined,
+  ]);
+}
+
+// 文章 emoji 反應。POST toggle 後由元件 setQueryData 更新快取（optimistic）。
+export const postReactionsQueryOptions = (postId: string | number) =>
+  queryOptions({
+    queryKey: ['post', 'reactions', String(postId)],
+    queryFn: async (): Promise<ReactionRow[]> => {
+      const res = await fetch(apiUrl(`/api/posts/${postId}/reactions`));
+      if (!res.ok) throw new Error(`GET /api/posts/${postId}/reactions ${res.status}`);
+      const data = (await res.json()) as ReactionsResponse;
+      return data.reactions;
+    },
+    staleTime: 60 * 1000,
+  });
+
+// 系列文導覽（某系列下所有文章，精簡欄位）。
+export const seriesQueryOptions = (seriesName: string) =>
+  queryOptions({
+    queryKey: ['series', seriesName],
+    queryFn: async (): Promise<SeriesPostRow[]> => {
+      const res = await fetch(apiUrl(`/api/series/${encodeURIComponent(seriesName)}`));
+      if (!res.ok) throw new Error(`GET /api/series ${res.status}`);
+      const data = (await res.json()) as SeriesDetailResponse;
+      return data.posts;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+
+/** 文章清單少了摘要與內文預覽（見 recentPostsQueryOptions） */
+export type PostNavItem = Omit<PostListItem, 'excerpt' | 'content_preview'>;
+
+const fetchRecentPosts = async (limit: number, locale?: string): Promise<PostListItem[]> => {
+  const res = await fetch(apiUrl(`/api/posts?limit=${limit}${locale ? `&lang=${encodeURIComponent(locale)}` : ''}`));
+  if (!res.ok) throw new Error(`GET /api/posts ${res.status}`);
+  const data = (await res.json()) as PostsListResponse;
+  return data.posts;
+};
+
+// mega-menu「手記」與文章頁側欄用：最新 N 篇（menu 自己在 client 依 hover 分類過濾）。
+// 帶 lang → 後端回該語系的標題（沒譯文自動 fallback 回原文）；locale 進 queryKey 才會換語系重抓。
+// 摘要與內文預覽拿掉：文章頁 SSR 時這份會整份 dehydrate 進 HTML（29 篇約 40KB），而用這份的
+// 上下篇導覽、側欄、頂欄選單、站內連結卡都只看標題、日期、分類。要搜摘要的用 recentPostsFullQueryOptions
+export const recentPostsQueryOptions = (limit: number, locale?: string) =>
+  queryOptions({
+    queryKey: ['posts', 'recent', limit, locale ?? ''],
+    queryFn: async (): Promise<PostNavItem[]> =>
+      (await fetchRecentPosts(limit, locale)).map(({ excerpt: _excerpt, content_preview: _preview, ...rest }) => rest),
+    staleTime: STALE,
+  });
+
+/** 帶摘要與內文預覽的完整版：命令面板與後台的文章挑選器拿摘要來搜，都是打開才抓、不進 SSR */
+export const recentPostsFullQueryOptions = (limit: number, locale?: string) =>
+  queryOptions({
+    queryKey: ['posts', 'recent-full', limit, locale ?? ''],
+    queryFn: () => fetchRecentPosts(limit, locale),
+    staleTime: STALE,
+  });
+
+/** 同一個標籤的文章（文章頁點標籤時就地展開的那幾篇） */
+export const postsByTagQueryOptions = (tag: string, locale?: string) =>
+  queryOptions({
+    queryKey: ['posts', 'tag', tag, locale ?? ''],
+    queryFn: async (): Promise<PostListItem[]> => {
+      const res = await fetch(
+        apiUrl(
+          `/api/posts?limit=8&tag=${encodeURIComponent(tag)}${locale ? `&lang=${encodeURIComponent(locale)}` : ''}`,
+        ),
+      );
+      if (!res.ok) throw new Error(`GET /api/posts?tag ${res.status}`);
+      const data = (await res.json()) as PostsListResponse;
+      return data.posts;
+    },
+    staleTime: STALE,
+  });
+
+// 分類／標籤的 post_count 一定要帶跟 /api/posts 同一個 lang：文章清單會濾掉沒該語系譯文的
+// 文章，計數不濾就會出現「側欄寫 4 篇、點進去 0 篇」。locale 也必須進 queryKey，否則切語系
+// 會拿到上一個語系的快取計數。
+const langQuery = (locale: string) => (locale ? `?lang=${encodeURIComponent(locale)}` : '');
+
+export const blogTagsQueryOptions = (locale: string) =>
+  queryOptions({
+    queryKey: ['tags', locale],
+    queryFn: async (): Promise<TagRow[]> => {
+      const res = await fetch(apiUrl(`/api/tags${langQuery(locale)}`));
+      if (!res.ok) throw new Error(`GET /api/tags ${res.status}`);
+      const data = (await res.json()) as TagsResponse;
+      return data.tags;
+    },
+    staleTime: STALE,
+  });
+
+export const blogCategoriesQueryOptions = (locale: string) =>
+  queryOptions({
+    queryKey: ['categories', locale],
+    queryFn: async (): Promise<CategoryRow[]> => {
+      const res = await fetch(apiUrl(`/api/categories${langQuery(locale)}`));
+      if (!res.ok) throw new Error(`GET /api/categories ${res.status}`);
+      const data = (await res.json()) as CategoriesResponse;
+      return data.categories;
+    },
+    staleTime: STALE,
+  });
+
+// 分類詳情（含 description / short_description，文章頁 tooltip 用）。
+// 型別改吃後端 specta 生成的 CategoryRow —— 原本手寫的那份只列了 16 個欄位、
+// 而且全標成可選；實際回應有 20 個欄位，id / name / slug / post_count 一定在。
+export type CategoryInfo = CategoryRow;
+// 同樣帶 locale：這份的 post_count 會出現在文章頁的分類 tooltip，要跟部落格側欄同一個數字。
+export const blogCategoriesDetailQueryOptions = (locale: string) =>
+  queryOptions({
+    queryKey: ['categories', 'detail', locale],
+    queryFn: async (): Promise<CategoryInfo[]> => {
+      const res = await fetch(apiUrl(`/api/categories${langQuery(locale)}`));
+      if (!res.ok) throw new Error(`GET /api/categories ${res.status}`);
+      const data = (await res.json()) as CategoriesResponse;
+      return data.categories;
+    },
+    staleTime: STALE,
+  });

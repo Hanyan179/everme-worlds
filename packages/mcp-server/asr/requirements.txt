@@ -1,0 +1,4 @@
+av==17.1.0
+numpy==2.4.6
+sherpa-onnx==2.0.1
+sherpa-onnx-core==2.0.1

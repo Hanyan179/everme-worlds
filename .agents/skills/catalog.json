@@ -1,0 +1,110 @@
+[
+  {
+    "id": "everme-links",
+    "title": "内容关联",
+    "topic": "linking",
+    "audience": "both",
+    "input": "两份已有资料、所在项目或地点、关联的理由",
+    "output": "关联建议、引用编号与变更预演",
+    "example": "把溪谷里的一篇文档和海岸的一条动态关联起来。先核对两端是否存在，给出一句连接说明和预演结果，暂不保存。",
+    "related": ["everme-maintain", "everme-scenes", "everme-studio"],
+    "tools": ["everme_list_resources", "everme_get_resource", "everme_read_private_place", "everme_plan_private_connections", "everme_save_private_connections"],
+    "files": ["references/preview.md"]
+  },
+  {
+    "id": "everme-studio",
+    "title": "文档创作",
+    "topic": "writing",
+    "audience": "owner",
+    "input": "素材、读者、核心判断和表达偏好",
+    "output": "可审阅的文稿、图表或交互组件",
+    "example": "将这份项目复盘写成一篇面向新同事的文档，保留原始数字和出处，把三个方案的差异放进对照表。",
+    "related": ["everme-sources", "everme-upload", "everme-links"],
+    "tools": [],
+    "files": ["references/external-authoring.md"]
+  },
+  {
+    "id": "everme-maintain",
+    "title": "站点内容维护",
+    "topic": "management",
+    "audience": "both",
+    "input": "站点、指定的内容和允许修改的范围",
+    "output": "查重结果、变更清单与私人草稿回执",
+    "example": "检查指定项目是否已有同主题的笔记。只列出匹配项、当前版本和使用位置，不重复创建。",
+    "related": ["everme-start", "everme-links", "everme-upload"],
+    "tools": ["everme_get_started", "everme_get_inventory", "everme_ensure_category", "everme_plan_organization", "everme_organize_resources", "everme_list_resources", "everme_plan_draft", "everme_create_draft", "everme_update_draft"],
+    "files": []
+  },
+  {
+    "id": "everme-scenes",
+    "title": "场景创作与选编",
+    "topic": "scenes",
+    "audience": "both",
+    "input": "本人想要的画面、使用方式或指定的资料范围",
+    "output": "可进入的场景、已验证的操作与返回路径，或私人选编回执",
+    "example": "按我描述的画面在当前工程里做场景。保留原有资料，验证打开和返回，给我本机入口。",
+    "related": ["everme-links", "everme-develop", "everme-maintain"],
+    "tools": ["everme_list_scenes", "everme_get_scene", "everme_plan_scene", "everme_save_scene", "everme_export_scene_template", "everme_plan_scene_from_template", "everme_get_prompt", "everme_find_place_sources", "everme_read_private_place", "everme_plan_private_place", "everme_save_private_place", "everme_list_film_plans", "everme_get_film_plan", "everme_plan_film", "everme_save_film"],
+    "files": ["references/scene.md", "references/data.md"]
+  },
+  {
+    "id": "everme-upload",
+    "title": "资料上传",
+    "topic": "sources",
+    "audience": "both",
+    "input": "本人指定的来源、稳定编号、来源版本和可选的私人场景",
+    "output": "预演结果、入库回执、入选情况和冲突项",
+    "example": "用我的旅行日志预演上传，列出新建、更新、重复和冲突项。检查海岸场景的条件，暂不写入。",
+    "related": ["everme-scenes", "everme-maintain", "everme-studio", "everme-links"],
+    "tools": ["everme_get_prompt", "everme_plan_upload", "everme_upload_resources", "everme_list_uploads", "everme_get_upload", "everme_stage_image", "everme_plan_recording", "everme_import_recording", "everme_plan_note", "everme_save_note", "everme_get_resource"],
+    "files": ["references/scene-intake.md"]
+  },
+  {
+    "id": "everme-sources",
+    "title": "个人资料整理",
+    "topic": "sources",
+    "audience": "owner",
+    "input": "经本人指定的来源、时间范围和可见范围",
+    "output": "可追溯的事实、待核对项和导入预览",
+    "example": "只从我提供的两份材料提取项目经历。标明每条信息的出处，把日期冲突单独列出。",
+    "related": ["everme-maintain", "everme-studio", "everme-x-sync"],
+    "tools": [],
+    "files": ["references/person.md", "references/sources.md", "references/dimensions.json"]
+  },
+  {
+    "id": "everme-x-sync",
+    "title": "X 内容同步",
+    "topic": "sources",
+    "audience": "owner",
+    "input": "获准使用的个人账号或归档与时间范围",
+    "output": "按首版编号去重的动态、文章草稿和覆盖缺口",
+    "example": "核对我指定的帖子归档，区分本人动态、回复和独立文章。先列出重复项与待确认项，不联网、不写入。",
+    "related": ["everme-sources", "everme-maintain"],
+    "tools": [],
+    "files": []
+  },
+  {
+    "id": "everme-start",
+    "title": "安装与连接",
+    "topic": "setup",
+    "audience": "both",
+    "input": "当前工程目录、目标站点和使用目的",
+    "output": "安装状态、可用入口、连接条件与验证结果",
+    "example": "检查手上的 Everme 工程是否已启动，分清源码、个人站和演示环境，列出可用入口与尚未接通的能力。",
+    "related": ["everme-maintain", "everme-develop"],
+    "tools": ["everme_get_started"],
+    "files": []
+  },
+  {
+    "id": "everme-develop",
+    "title": "开发协作",
+    "topic": "development",
+    "audience": "developer",
+    "input": "目标功能、工程版本与验收条件",
+    "output": "调用路径、变更范围、验证结果和未覆盖项",
+    "example": "从写作框的风格选择追踪到后台服务。列出接口、权限、版本校验与回归用例，再说明如何增加一个新的项目技能。",
+    "related": ["everme-start", "everme-scenes", "everme-links"],
+    "tools": ["everme_list_skills", "everme_get_skill"],
+    "files": ["references/integration.md"]
+  }
+]
